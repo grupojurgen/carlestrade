@@ -32,10 +32,6 @@ function renderSubnav(isHelp: boolean): string {
         <div class="kicker">Sistema · v${APP_VERSION}</div>
         <h1>${isHelp ? 'Ayuda y funcionamiento' : 'Configuración e investigación'}</h1>
       </div>
-      <div class="seg-tabs" role="tablist">
-        <a role="tab" aria-selected="${!isHelp}" class="seg-tab ${!isHelp ? 'active' : ''}" href="#/system">Configuración</a>
-        <a role="tab" aria-selected="${isHelp}" class="seg-tab ${isHelp ? 'active' : ''}" href="#/system/ayuda">Ayuda</a>
-      </div>
     </div>
   `;
 }

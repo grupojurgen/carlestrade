@@ -145,14 +145,6 @@ function renderSubnav(isWork: boolean): string {
         <div class="kicker">Document Operations · ${esc(studioData.caseData.id)}</div>
         <h1>${isWork ? 'Taller de documentos' : 'Operación integral (DAM)'}</h1>
       </div>
-      <div class="seg-tabs" role="tablist" aria-label="Vista de Document Operations">
-        <a role="tab" aria-selected="${!isWork}" class="seg-tab ${!isWork ? 'active' : ''}" href="#/studio">
-          Operación DAM (6 etapas)
-        </a>
-        <a role="tab" aria-selected="${isWork}" class="seg-tab ${isWork ? 'active' : ''}" href="#/studio/taller">
-          Taller de documentos (3)
-        </a>
-      </div>
     </div>
   `;
 }

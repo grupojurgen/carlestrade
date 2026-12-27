@@ -3,7 +3,7 @@ import type { GlossaryTerm } from '../data/schemas/glossary';
 import type { StorageLike } from './storage';
 export type { StorageLike };
 
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '2.0.1';
 export const INSTRUMENT_VERSION = '2.0.0';
 export const APP_STATE_KEY = 'carlestrade-v2-state';
 export const EDU_SCHEMA = 3;

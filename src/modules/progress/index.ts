@@ -24,11 +24,6 @@ function renderSubnav(tab: 'skills' | 'hist' | 'linkedin'): string {
         <div class="kicker">Desempeño y trazabilidad</div>
         <h1>${tab === 'skills' ? 'Competencias y evidencias' : tab === 'hist' ? 'Historial inmutable' : 'Logros y Tarjeta LinkedIn'}</h1>
       </div>
-      <div class="seg-tabs" role="tablist" aria-label="Secciones de desempeño">
-        <a role="tab" aria-selected="${tab === 'skills'}" class="seg-tab ${tab === 'skills' ? 'active' : ''}" href="#/progress">Competencias</a>
-        <a role="tab" aria-selected="${tab === 'hist'}" class="seg-tab ${tab === 'hist' ? 'active' : ''}" href="#/progress/historial">Historial</a>
-        <a role="tab" aria-selected="${tab === 'linkedin'}" class="seg-tab ${tab === 'linkedin' ? 'active' : ''}" href="#/progress/linkedin">Logros y LinkedIn</a>
-      </div>
     </div>
   `;
 }

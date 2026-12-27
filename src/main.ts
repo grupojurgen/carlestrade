@@ -11,7 +11,15 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
 
-import { onRouteChange, type RouteMatch, type RouteName } from './router';
+import { onRouteChange, type RouteMatch } from './router';
+import {
+  getActiveSubtab,
+  getBreadcrumb,
+  getPrimaryNavItems,
+  getSectionTabs,
+  resolveDestination,
+  type DestinationId,
+} from './core/navigation';
 import {
   academyRoutes,
   bankCases,
@@ -70,7 +78,13 @@ import {
   renderSystemView,
 } from './modules/system';
 import { computeMeritRank } from './core/evidence';
-import { APP_VERSION, can, getAppState, ownRecords } from './state/appState';
+import {
+  APP_VERSION,
+  can,
+  getAppState,
+  ownRecords,
+  saveAppState,
+} from './state/appState';
 import {
   handleIncotermsAction,
   renderIncotermsView,
@@ -92,60 +106,27 @@ import {
 } from './state/storage';
 import { esc } from './ui/escape';
 
-const NAV_ICONS: Record<RouteName, string> = {
+const ICONS = {
   home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg>',
-  studio:
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11"/></svg>',
-  bank: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>',
+  cases:
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>',
   academy:
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2V5Z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5Z"/></svg>',
-  incoterms:
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c2 0 3-1 4-1s2 1 4 1 3-1 4-1 2 1 4 1 3-1 4-1"/><path d="M4 17 6 9h12l2 8"/><path d="M9 9V5h6v4"/></svg>',
-  valuation:
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg>',
-  clearance:
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
   glossary:
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>',
-  tools:
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>',
-  callao:
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  control:
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>',
   progress:
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg>',
-  system:
+  settings:
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>',
-};
-
-interface NavDef {
-  id: RouteName;
-  group: string;
-  label: string;
-  short: string;
-  mobile?: boolean;
-  gameOnly?: boolean;
-  glossaryOnly?: boolean;
-}
-
-const NAV_ITEMS: NavDef[] = [
-  { id: 'home', group: 'GENERAL', label: 'Inicio', short: 'Inicio', mobile: true },
-  { id: 'studio', group: 'OPERACIONES', label: 'Operación integral DAM', short: 'DAM', mobile: true },
-  { id: 'bank', group: 'OPERACIONES', label: `Expedientes (${bankCases.length})`, short: 'Expedientes', mobile: true },
-  { id: 'callao', group: 'OPERACIONES', label: 'Turno en el Callao', short: 'Callao', gameOnly: true },
-  { id: 'control', group: 'OPERACIONES', label: 'Canal de Control (60 s)', short: 'Control', gameOnly: true },
-  { id: 'clearance', group: 'OPERACIONES', label: 'Escenarios guiados', short: 'Despacho' },
-  { id: 'academy', group: 'ACADEMIA', label: `Academia (${academyRoutes.length} rutas)`, short: 'Academia', mobile: true },
-  { id: 'incoterms', group: 'ACADEMIA', label: 'Incoterms 2020', short: 'Incoterms' },
-  { id: 'valuation', group: 'ACADEMIA', label: 'Valoración y calculadora', short: 'Valoración' },
-  { id: 'glossary', group: 'RECURSOS', label: `Glosario EN/ES (${glossaryBaseTerms.length})`, short: 'Glosario', glossaryOnly: true },
-  { id: 'tools', group: 'RECURSOS', label: 'Herramientas y tasas', short: 'Herramientas' },
-  { id: 'progress', group: 'DESEMPEÑO', label: 'Evidencias y LinkedIn', short: 'Progreso', mobile: true },
-  { id: 'system', group: 'SISTEMA', label: 'Configuración y ayuda', short: 'Sistema' },
-];
+  help: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2-2.3 3.4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>',
+  collapse:
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>',
+  bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+} as const;
 
 let confirmReset = false;
+let bellOpen = false;
+const lastSubRoute: Partial<Record<DestinationId, string>> = {};
 
 function progressBar(label: string, done: number, total: number): string {
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
@@ -172,11 +153,20 @@ function progressBar(label: string, done: number, total: number): string {
 function getContinueTarget(): { href: string; label: string; isResume: boolean } {
   const store = getProgress();
   if (store.lastRoute && store.lastLabel) {
-    return {
-      href: store.lastRoute,
-      label: store.lastLabel,
-      isResume: true,
-    };
+    const blockedGame =
+      !can('game') &&
+      (store.lastRoute.startsWith('#/callao') ||
+        store.lastRoute.startsWith('#/control') ||
+        store.lastRoute.startsWith('#/progress/linkedin'));
+    const blockedGlossary =
+      !can('glossary') && store.lastRoute.startsWith('#/glossary');
+    if (!blockedGame && !blockedGlossary) {
+      return {
+        href: store.lastRoute,
+        label: store.lastLabel,
+        isResume: true,
+      };
+    }
   }
   const nextInc = incotermCases.find((c) => !store.incoterms[c.id]?.passed);
   if (nextInc) {
@@ -203,8 +193,8 @@ function getContinueTarget(): { href: string; label: string; isResume: boolean }
     };
   }
   return {
-    href: '#/incoterms/explorador',
-    label: 'Explorador de Incoterms 2020',
+    href: '#/bank',
+    label: `Biblioteca de expedientes (${bankCases.length})`,
     isResume: false,
   };
 }
@@ -222,6 +212,12 @@ function renderHome(): string {
   });
   const cont = getContinueTarget();
   const opName = appState.prefs.name.trim();
+  const bankDone = new Set(
+    ownRecords(appState.bankHistory, appState.prefs.participantId)
+      .filter((x) => x.ok)
+      .map((x) => x.id),
+  ).size;
+
   const hasAnyActivity =
     stats.totalDone > 0 ||
     stats.bestStreak > 0 ||
@@ -267,8 +263,8 @@ function renderHome(): string {
         <h2>Biblioteca completa de expedientes</h2>
         <p class="muted">Los 20 expedientes operativos (Intermedio, Avanzado y Experto) con documentos simulados, reloj por modo, chat de oficina, impacto operativo y Turno semanal.</p>
         <div class="row home-card-actions">
-          <a class="btn primary" href="#/bank">Abrir biblioteca (${new Set(ownRecords(getAppState().bankHistory, getAppState().prefs.participantId).filter((r) => r.ok).map((r) => r.id)).size}/${bankCases.length})</a>
-          <a class="btn" href="#/bank/turno">Turno semanal</a>
+          <a class="btn primary" href="#/bank">Abrir biblioteca (${bankDone}/${bankCases.length})</a>
+          ${can('game') ? '<a class="btn" href="#/bank/turno">Turno semanal</a>' : ''}
         </div>
       </article>
 
@@ -280,9 +276,10 @@ function renderHome(): string {
         <p class="muted">Aprende antes de evaluar con 30 microlecciones interactivas, 24 demostraciones guiadas sobre documentos reales y generador ilimitado de variantes por semilla.</p>
         <div class="row home-card-actions">
           <a class="btn primary" href="#/academy">Abrir Academia</a>
-          <a class="btn" href="#/academy/diagnostico">Diagnóstico</a>
+          ${can('learning') ? '<a class="btn" href="#/academy/diagnostico">Diagnóstico</a>' : ''}
         </div>
       </article>
+
       <article class="card">
         <div class="row between">
           <span class="chip gold">${studioData.stages.length} etapas DAM · ${studioData.workshop.length} talleres</span>
@@ -290,7 +287,7 @@ function renderHome(): string {
         <h2>Operación integral (${esc(studioData.caseData.id)})</h2>
         <p class="muted">Acompaña una importación completa de inicio a fin: auditoría documental con corrección de B/L, clasificación, valoración, DAM, liquidación y taller imprimible.</p>
         <div class="row home-card-actions">
-          <a class="btn primary" href="#/studio">Abrir DAM (${getAppState().studio.completedStages.length}/${studioData.stages.length})</a>
+          <a class="btn primary" href="#/studio">Abrir DAM (${appState.studio.completedStages.length}/${studioData.stages.length})</a>
           <a class="btn" href="#/studio/taller">Taller</a>
         </div>
       </article>
@@ -299,11 +296,11 @@ function renderHome(): string {
         <div class="row between">
           <span class="chip gold">${glossaryBaseTerms.length} términos base · EN / ES</span>
         </div>
-        <h2>Glosario bilingüe Comex</h2>
-        <p class="muted">Consulta los 181 términos técnicos en 9 categorías en español e inglés, y agrega tus propios términos operativos.</p>
+        <h2>Glosario y herramientas</h2>
+        <p class="muted">Consulta los 181 términos técnicos en 9 categorías en español e inglés, tasas Ley 32387 y portales oficiales SUNAT/VUCE.</p>
         <div class="row home-card-actions">
-          <a class="btn primary" href="#/glossary">Abrir Glosario</a>
-          <a class="btn" href="#/tools">Herramientas y tasas</a>
+          ${can('glossary') ? '<a class="btn primary" href="#/glossary">Abrir Glosario</a>' : ''}
+          <a class="btn ${can('glossary') ? '' : 'primary'}" href="#/tools">Herramientas y tasas</a>
         </div>
       </article>
     </section>
@@ -338,7 +335,7 @@ function renderHome(): string {
         : ''
     }
 
-    <section class="grid-3" aria-label="Módulos de entrenamiento">
+    <section class="grid-3" aria-label="Simuladores interactivos">
       <article class="card">
         <div class="row between">
           <span class="chip gold">${incotermRules.length} reglas · ${incotermCases.length} casos</span>
@@ -372,9 +369,9 @@ function renderHome(): string {
           <span class="chip gold">${clearanceScenarios.length} escenarios</span>
           ${stats.clrDone === stats.clrTotal ? '<span class="chip ok">Completo</span>' : ''}
         </div>
-        <h2>Despacho aduanero</h2>
+        <h2>Escenarios guiados</h2>
         <p class="muted">Resuelve incidencias reales de documentación, canales de control y seguridad paso a paso.</p>
-        ${progressBar('Progreso en Despacho aduanero', stats.clrDone, stats.clrTotal)}
+        ${progressBar('Progreso en Escenarios guiados', stats.clrDone, stats.clrTotal)}
         <div class="row between home-card-actions">
           <a class="btn primary" href="#/clearance">${stats.clrDone > 0 ? 'Continuar' : 'Abrir módulo'}</a>
         </div>
@@ -382,7 +379,7 @@ function renderHome(): string {
     </section>
 
     ${
-      hasAnyActivity
+      hasAnyActivity && can('reset')
         ? `
       <section class="card home-reset-bar" aria-label="Gestión de progreso local">
         <div class="row between">
@@ -418,19 +415,22 @@ function render(route: RouteMatch): void {
   currentRoute = route;
   if (routeChanged) {
     confirmReset = false;
+    bellOpen = false;
   }
 
   const app = document.getElementById('app');
   if (!app) return;
 
-  if (route.name !== 'bank') {
-    stopBankTimer();
-  }
-  if (route.name !== 'control') {
-    stopControlGame();
-  }
-  if (route.name !== 'callao') {
-    stopCallaoClock();
+  if (route.name !== 'bank') stopBankTimer();
+  if (route.name !== 'control') stopControlGame();
+  if (route.name !== 'callao') stopCallaoClock();
+
+  const appState = getAppState();
+  const prefs = appState.prefs;
+  const dest = resolveDestination(route);
+  const activeTab = getActiveSubtab(route, prefs, bankCases.length);
+  if (activeTab && (dest === 'cases' || dest === 'academy' || dest === 'progress')) {
+    lastSubRoute[dest] = activeTab.href;
   }
 
   let content = '';
@@ -462,71 +462,186 @@ function render(route: RouteMatch): void {
     content = renderClearanceView(route.param);
   }
 
-  const visibleNav = NAV_ITEMS.filter(
-    (item) =>
-      (!item.gameOnly || can('game')) &&
-      (!item.glossaryOnly || can('glossary')),
-  );
-  const groups = [...new Set(visibleNav.map((i) => i.group))];
-  const collapsed = getAppState().prefs.sidebarCollapsed;
+  const primaryItems = getPrimaryNavItems(prefs, bankCases.length, lastSubRoute);
+  const sectionTabs = getSectionTabs(dest, prefs, bankCases.length);
+  const breadcrumb = getBreadcrumb(route, prefs, bankCases.length);
+  const collapsed = prefs.sidebarCollapsed;
+  const isSettingsActive = route.name === 'system' && route.param !== 'ayuda';
+  const isHelpActive = route.name === 'system' && route.param === 'ayuda';
+  const rank = computeMeritRank(appState);
 
   app.innerHTML = `
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
     <div class="shell ${collapsed ? 'is-collapsed' : ''}">
       <aside class="sidebar" aria-label="Navegación principal">
         <div class="brand">
-          <div class="brand-name">CarlesTrade</div>
-          <div class="brand-sub">v${APP_VERSION} · Grupo Jürgen</div>
+          <div class="brand-name">${collapsed ? 'CT' : 'Carles Trade'}</div>
+          <div class="brand-sub">Operations Studio</div>
         </div>
-        <nav class="nav-list">
-          ${groups
-            .map(
-              (grp) => `
-            <div class="nav-section">${grp}</div>
-            ${visibleNav
-              .filter((i) => i.group === grp)
-              .map(
-                (item) => `
+
+        <nav class="nav-list" aria-label="Espacio de trabajo">
+          <div class="nav-section">ESPACIO DE TRABAJO</div>
+          ${primaryItems
+            .map((item) => {
+              const isAct = dest === item.id;
+              return `
               <a
-                class="nav-link ${route.name === item.id ? 'active' : ''}"
-                href="#/${item.id}"
+                class="nav-link ${isAct ? 'active' : ''}"
+                href="${esc(item.href)}"
                 title="${esc(item.label)}"
-                ${route.name === item.id ? 'aria-current="page"' : ''}
+                ${isAct ? 'aria-current="page"' : ''}
               >
-                ${NAV_ICONS[item.id]}
-                <span>${item.label}</span>
+                ${ICONS[item.id]}
+                <span>${esc(item.label)}</span>
               </a>
-            `,
-              )
-              .join('')}
-          `,
-            )
+            `;
+            })
             .join('')}
         </nav>
+
         <div class="sidebar-foot">
-          <span>v${APP_VERSION} · Perú ${taxRates.defaultYear}</span>
-          <a href="./legacy/index.html">Abrir v1.4.0 (legacy)</a>
+          <a
+            class="nav-link ${isSettingsActive ? 'active' : ''}"
+            href="#/system"
+            title="Configuración"
+            ${isSettingsActive ? 'aria-current="page"' : ''}
+          >
+            ${ICONS.settings}
+            <span>Configuración</span>
+          </a>
+          <a
+            class="nav-link ${isHelpActive ? 'active' : ''}"
+            href="#/system/ayuda"
+            title="Ayuda"
+            ${isHelpActive ? 'aria-current="page"' : ''}
+          >
+            ${ICONS.help}
+            <span>Ayuda</span>
+          </a>
+          <div class="sidebar-version">v${APP_VERSION} · Perú</div>
+          <button
+            type="button"
+            class="nav-link nav-collapse-btn"
+            data-shell-action="toggle-sidebar"
+            title="${collapsed ? 'Expandir menú' : 'Contraer menú'}"
+            aria-label="${collapsed ? 'Expandir menú' : 'Contraer menú'}"
+          >
+            ${ICONS.collapse}
+            <span>${collapsed ? 'Expandir menú' : 'Contraer menú'}</span>
+          </button>
         </div>
       </aside>
 
-      <main class="main" id="main-content" tabindex="-1">
-        ${content}
-      </main>
+      <div class="workspace-col">
+        <header class="top">
+          <nav class="top-breadcrumb" aria-label="Ruta de navegación">
+            <span class="crumb-brand">Carles Trade</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span class="crumb-dest ${breadcrumb.subtabLabel ? '' : 'is-current'}">${esc(breadcrumb.destinationLabel)}</span>
+            ${
+              breadcrumb.subtabLabel
+                ? `<span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-sub is-current">${esc(breadcrumb.subtabLabel)}</span>`
+                : ''
+            }
+          </nav>
 
-      <nav class="mobile-nav" aria-label="Navegación móvil">
-        ${NAV_ITEMS.filter((i) => i.mobile)
-          .map(
-            (item) => `
-          <a
-            class="${route.name === item.id ? 'active' : ''}"
-            href="#/${item.id}"
-            ${route.name === item.id ? 'aria-current="page"' : ''}
-          >
-            ${NAV_ICONS[item.id]}
-            <span>${item.short}</span>
-          </a>
-        `,
-          )
+          <div class="top-actions">
+            ${
+              prefs.researchMode
+                ? '<span class="chip err">Modo Investigación</span>'
+                : ''
+            }
+            ${
+              can('game')
+                ? `
+              <button
+                type="button"
+                class="top-icon-btn"
+                data-shell-action="toggle-bell"
+                aria-label="Notificaciones y estado"
+                aria-expanded="${bellOpen}"
+                title="Notificaciones y estado"
+              >
+                ${ICONS.bell}
+              </button>
+            `
+                : ''
+            }
+            <a
+              class="top-icon-btn ${route.name === 'system' ? 'active' : ''}"
+              href="#/system"
+              aria-label="Configuración"
+              title="Configuración"
+            >
+              ${ICONS.settings}
+            </a>
+          </div>
+        </header>
+
+        ${
+          bellOpen && can('game')
+            ? `
+          <div class="top-popover" role="region" aria-label="Estado de la sesión">
+            <div class="row between">
+              <b>Estado operativo · v${APP_VERSION}</b>
+              <button type="button" class="pill-btn" data-shell-action="toggle-bell" aria-label="Cerrar">✕</button>
+            </div>
+            <p class="muted">Rango actual: <b>${esc(rank.name)}</b> (${rank.bank}/${rank.bankTotal} expedientes sin ayuda · ${rank.dam}/${rank.damTotal} etapas DAM).</p>
+            <div class="row">
+              <a class="btn primary" href="#/callao">Ir a Turno Callao</a>
+              <a class="btn" href="#/control">Canal de Control</a>
+            </div>
+          </div>
+        `
+            : ''
+        }
+
+        ${
+          sectionTabs.length > 0
+            ? `
+          <nav class="section-tabs" role="tablist" aria-label="Subsecciones de ${esc(breadcrumb.destinationLabel)}">
+            ${sectionTabs
+              .map((tab) => {
+                const isAct = tab.isActive(route);
+                return `
+                <a
+                  role="tab"
+                  class="section-tab ${isAct ? 'active' : ''}"
+                  href="${esc(tab.href)}"
+                  aria-selected="${isAct}"
+                  ${isAct ? 'aria-current="page"' : ''}
+                >
+                  <span class="tab-full">${esc(tab.label)}</span>
+                  <span class="tab-short">${esc(tab.shortLabel)}</span>
+                </a>
+              `;
+              })
+              .join('')}
+          </nav>
+        `
+            : ''
+        }
+
+        <main class="main" id="main-content" tabindex="-1">
+          ${content}
+        </main>
+      </div>
+
+      <nav class="mnav" aria-label="Navegación móvil">
+        ${primaryItems
+          .map((item) => {
+            const isAct = dest === item.id;
+            return `
+            <a
+              class="${isAct ? 'active' : ''}"
+              href="${esc(item.href)}"
+              ${isAct ? 'aria-current="page"' : ''}
+            >
+              ${ICONS[item.id]}
+              <span>${esc(item.label)}</span>
+            </a>
+          `;
+          })
           .join('')}
       </nav>
     </div>
@@ -540,6 +655,23 @@ function render(route: RouteMatch): void {
 document.addEventListener('click', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLElement)) return;
+
+  const shellBtn = target.closest<HTMLElement>('[data-shell-action]');
+  if (shellBtn) {
+    const act = shellBtn.dataset.shellAction;
+    if (act === 'toggle-sidebar') {
+      const s = getAppState();
+      s.prefs.sidebarCollapsed = !s.prefs.sidebarCollapsed;
+      saveAppState(s);
+      render(currentRoute);
+      return;
+    }
+    if (act === 'toggle-bell') {
+      bellOpen = !bellOpen;
+      render(currentRoute);
+      return;
+    }
+  }
 
   const homeBtn = target.closest<HTMLElement>('[data-home-action]');
   if (homeBtn) {
