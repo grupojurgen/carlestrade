@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "sourceRef": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "basico",
+        "intermedio",
+        "avanzado",
+        "experto"
+      ]
+    },
+    "taxYear": {
+      "type": "integer",
+      "minimum": 2025,
+      "maximum": 2030
+    },
+    "brief": {
+      "type": "string",
+      "minLength": 15
+    },
+    "documents": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 2
+          },
+          "rows": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "required": [
+          "title",
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "annexes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 2
+          },
+          "text": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "required": [
+          "title",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 3
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "number",
+              "select"
+            ]
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "initial": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "options": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 3
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "kind",
+          "expected",
+          "formula",
+          "explanation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hint": {
+      "type": "string",
+      "minLength": 10
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "legalBasis": {
+      "type": "string",
+      "minLength": 10
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "level",
+    "taxYear",
+    "brief",
+    "documents",
+    "annexes",
+    "steps",
+    "hint",
+    "summary",
+    "legalBasis"
+  ],
+  "additionalProperties": false
+}

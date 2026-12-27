@@ -1,0 +1,205 @@
+{
+  "id": "clas",
+  "name": "Clasificación arancelaria",
+  "area": "Clasificación",
+  "originals": [
+    "04"
+  ],
+  "goal": "Aplicar análisis merceológico, notas legales y las seis RGI para sustentar la subpartida nacional.",
+  "guides": [
+    "Contrasta las fichas técnicas, la presentación de cada referencia y las notas de sección.",
+    "Resuelve primero la partida con RGI 1 y, si corresponde, RGI 2a; revisa la exclusión eléctrica y las partidas específicas de caucho.",
+    "Compara guiones del mismo nivel; registra cada código de diez dígitos y selecciona el fundamento que corresponde a la mercancía."
+  ],
+  "ref": {
+    "source": "SUNAT · Arancel de Aduanas 2022 y RGI",
+    "url": "https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf",
+    "scope": "D.S. 404-2021-EF; reglas generales, Sección XVII y partidas 40.11, 85.12, 87.12 y 87.14. Extracto limitado."
+  },
+  "lessons": [
+    {
+      "index": 0,
+      "title": "Análisis merceológico y anatomía de los 10 dígitos",
+      "goal": "Construir una ficha técnica y reconocer los niveles de nomenclatura.",
+      "body": "Antes de buscar un código, identifica qué es la mercancía (naturaleza), de qué está hecha (materia constitutiva y proporciones), para qué sirve (función y uso), qué operaciones de fabricación recibió (grado de elaboración) y cómo se presenta al despacho (completa, desmontada, a granel o en conjunto). Contrasta ficha, fotos, composición, modelo y factura. El código peruano tiene diez dígitos: capítulo (2), partida (4), subpartida del Sistema Armonizado — SA (6), subpartida NANDINA (8) y subpartida nacional (10). Los ceros pueden representar niveles sin subdivisión adicional. No extrapoles códigos de diez dígitos de otros países.",
+      "diagram": [
+        "85 → capítulo (2)",
+        "8512 → partida (4)",
+        "851210 → SA (6)",
+        "85121000 → NANDINA (8)",
+        "8512100000 → nacional (10)"
+      ],
+      "example": "Para 8714.96.00.00: capítulo 87, partida 8714, SA 871496, NANDINA 87149600 y nacional 8714960000.",
+      "error": "Buscar por marca o traducir literalmente el nombre inglés.",
+      "impact": "Código sin respaldo técnico y posible liquidación incorrecta.",
+      "question": "Dada la subpartida 8512.10.00.00, registra únicamente los cuatro dígitos de la partida.",
+      "answer": "8512",
+      "solution": "La partida corresponde a los primeros cuatro dígitos: 8512.",
+      "kind": "code",
+      "tip": "Solicita ficha técnica y composición porcentual; no traduzcas literalmente la denominación comercial.",
+      "curiosity": "El arancel peruano ubica tomates frescos en 07.02 y aguacates en 0804.40, aunque ambos sean frutos desde el punto de vista botánico.",
+      "source": "SUNAT · Arancel 2022",
+      "url": "https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf"
+    },
+    {
+      "index": 1,
+      "title": "RGI 1 y notas legales",
+      "goal": "Resolver por texto de partida y notas antes de considerar reglas subsidiarias.",
+      "body": "RGI 1: los títulos de secciones, capítulos y subcapítulos solo orientan; el fundamento legal son los textos de partidas y las notas de sección o capítulo. Las notas definitorias precisan significados; las incluyentes incorporan mercancías; las excluyentes impiden clasificarlas allí y a veces remiten a otra partida. La Nota 2 f) de la Sección XVII excluye los materiales y aparatos eléctricos del capítulo 85 del concepto de partes o accesorios, incluso si se identifican con vehículos. Por ello una luz eléctrica específica de bicicleta no se clasifica en 87.14 solo por su uso. Si la RGI 1 resuelve la partida, no se fuerza la RGI 3; se aplica luego RGI 6 para la subpartida.",
+      "diagram": [
+        "87.14 → partes y accesorios",
+        "Nota 2 f) → excluye aparatos eléctricos del capítulo 85",
+        "85.12 → alumbrado o señalización eléctrica"
+      ],
+      "example": "Un aparato eléctrico de señalización visual diseñado para automóvil pertenece a 85.12, no a una partida genérica de accesorios del vehículo.",
+      "error": "Confundir uso exclusivo con inclusión automática en una partida de partes.",
+      "impact": "La nota excluyente invalida el código elegido por afinidad comercial.",
+      "question": "Faro LED recargable diseñado exclusivamente para bicicleta. Extracto: 87.14 partes y accesorios; 85.12 alumbrado eléctrico de vehículos; 8512.10.00.00 para bicicletas; 8512.20 los demás. Registra la subpartida nacional.",
+      "answer": "8512100000",
+      "solution": "8512.10.00.00: Nota 2 f) de Sección XVII, RGI 1 y 6.",
+      "kind": "code",
+      "tip": "Lee primero notas excluyentes, incluyentes y definitorias; guarda el fundamento en el expediente.",
+      "curiosity": "En Toy Biz v. United States (2003), un tribunal estadounidense determinó que determinadas figuras X-Men no correspondían a muñecos que representaban exclusivamente seres humanos bajo el arancel entonces aplicable.",
+      "source": "Court of International Trade · Toy Biz (2003)",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/cit/96-10/96-10-2003-01-03.html"
+    },
+    {
+      "index": 2,
+      "title": "RGI 2 y 3: presentación, mezclas y surtidos",
+      "goal": "Aplicar 2a, 2b, 3a, 3b y 3c en secuencia.",
+      "body": "RGI 2a: la referencia al artículo incluye el incompleto o sin terminar si ya presenta las características esenciales del completo; también incluye el completo (o considerado completo) desmontado o sin montar, cuando solo requiere ensamblaje. RGI 2b: una referencia a una materia comprende mezclas o asociaciones con otras; una manufactura de esa materia puede incluirla parcialmente. Si resulta clasificable en varias partidas, aplica RGI 3. RGI 3a: prevalece la descripción más específica; si dos o más partidas cubren solo partes de las materias de una mezcla, artículo compuesto o artículos de un surtido, son igualmente específicas. RGI 3b: si 3a no resuelve, clasifica por la materia o artículo que confiere carácter esencial, si se puede determinar (función, naturaleza, valor, cantidad o peso según el caso). Un surtido para venta minorista exige conjuntamente: al menos dos artículos diferentes clasificables en partidas distintas; reunión para satisfacer una necesidad concreta o realizar una actividad determinada; presentación apta para venta directa sin reacondicionar. RGI 3c: si 3a y 3b no resuelven, elige la última partida por orden numérico entre las igualmente susceptibles. No saltes a RGI 3 cuando la partida se resuelve por RGI 1 o 2a.",
+      "diagram": [
+        "2a → completo/desmontado; 2b → materia mezclada",
+        "3a → especificidad; 3b → carácter esencial",
+        "3c → última partida numérica"
+      ],
+      "example": "Una máquina completa enviada desmontada en sus componentes, que solo requiere montaje, conserva la partida de la máquina por RGI 2a.",
+      "error": "Llamar surtido a cualquier conjunto de piezas o elegir 3c por comodidad.",
+      "impact": "Clasificación errónea y fragmentación artificial del producto.",
+      "question": "Bicicleta sin motor de uso vial, completa pero desarmada en caja individual para ahorrar flete; solo requiere ensamblaje. Registra su subpartida nacional.",
+      "answer": "8712000000",
+      "solution": "8712.00.00.00: bicicleta sin motor; RGI 1 y 2a.",
+      "kind": "code",
+      "tip": "Pide lista de componentes y porcentajes en peso; determina si solo falta ensamblaje y si existe un verdadero surtido.",
+      "curiosity": "La Comisión Europea publicó en 2013 directrices específicas para distinguir surtidos de artículos simplemente empaquetados juntos.",
+      "source": "EUR-Lex · directrices RGI 3b",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2013_105_R_0001_01"
+    },
+    {
+      "index": 3,
+      "title": "RGI 4 y 5: analogía y continentes",
+      "goal": "Distinguir mayor analogía, estuches especiales y envases reutilizables.",
+      "body": "RGI 4: si las reglas 1–3 no permiten clasificar, busca la partida de los artículos con mayor analogía considerando naturaleza, función y características; es excepcional, no un atajo para productos nuevos. RGI 5a: estuches o continentes especialmente conformados para un artículo o conjunto, aptos para uso prolongado, presentados con él y normalmente vendidos con él, siguen su clasificación; no aplica si el continente otorga el carácter esencial. RGI 5b: los envases normalmente utilizados y presentados con la mercancía se clasifican con ella, sujeto a 5a; esta regla no es obligatoria cuando el envase es claramente susceptible de uso repetido. Un cilindro de acero recargable puede clasificarse por separado conforme a su propia partida y al tratamiento aplicable.",
+      "diagram": [
+        "4 → analogía excepcional",
+        "5a → estuche específico de uso prolongado",
+        "5b → envase normal / excepción reutilizable"
+      ],
+      "example": "Un violín presentado con su estuche ajustado, normalmente vendido con él y sin carácter esencial propio del conjunto, sigue la clasificación del instrumento según 5a.",
+      "error": "Aplicar 5a a cualquier embalaje o tratar todo recipiente retornable como desechable.",
+      "impact": "Omisión de una mercancía con tratamiento arancelario propio.",
+      "question": "Cilindro metálico de acero recargable y reutilizable importado con gas industrial comprimido. Selecciona la regla que contempla esta excepción.",
+      "answer": "RGI 5b (excepción: envase reutilizable se clasifica por separado)",
+      "solution": "RGI 5b: la clasificación conjunta no es obligatoria cuando el envase es claramente reutilizable; en el supuesto se clasifica por separado.",
+      "kind": "select",
+      "options": [
+        "RGI 5a (estuche especial inseparable)",
+        "RGI 3b (carácter esencial)",
+        "RGI 4 (mayor analogía)",
+        "RGI 5b (excepción: envase reutilizable se clasifica por separado)"
+      ],
+      "tip": "Pregunta si el envase es retornable, recargable o tiene vida útil propia; documenta su diseño.",
+      "curiosity": "La propia RGI 5 distingue estuches para instrumentos musicales de envases claramente reutilizables: la segunda categoría no queda obligada a seguir el código de su contenido.",
+      "source": "SUNAT · reglas generales 5a y 5b",
+      "url": "https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf"
+    },
+    {
+      "index": 4,
+      "title": "RGI 6: jerarquía de guiones y checklist",
+      "goal": "Comparar subpartidas del mismo nivel y documentar el razonamiento.",
+      "body": "RGI 6: la clasificación en subpartidas de una misma partida se determina por sus textos y notas de subpartida, aplicando con las adaptaciones necesarias (mutatis mutandis) las RGI anteriores. Las notas de sección y capítulo también se aplican salvo disposición contraria. Compara primero guiones simples entre sí; una vez elegido el grupo, compara dobles guiones dentro de él, y luego las subdivisiones adicionales NANDINA y nacionales. Nunca compares un código hijo con un grupo de otro nivel. Verifica vigencia, descripción exacta, notas, restricciones sectoriales y tributos antes de cerrar el expediente.",
+      "diagram": [
+        "1. Ficha técnica → identifica mercancía",
+        "2. Notas legales + RGI 1–5 → partida",
+        "3. Guiones + RGI 6 → subpartida"
+      ],
+      "example": "En 87.14, el grupo de motocicletas (8714.10) y el de los demás son alternativas de primer nivel. Un cuadro de bicicleta cae dentro de los demás, en 8714.91.00.00.",
+      "error": "Elegir el primer código que menciona el producto sin verificar el grupo padre.",
+      "impact": "Confusión entre repuestos de vehículos distintos.",
+      "question": "Sillines de repuesto para bicicletas, importados por separado. Extracto 87.14: - 8714.10 de motocicletas; - 8714.20 de vehículos para inválidos; - Los demás: -- 8714.91 cuadros y horquillas; -- 8714.95.00.00 sillines; -- 8714.96.00.00 pedales. Registra la subpartida nacional.",
+      "answer": "8714950000",
+      "solution": "8714.95.00.00: grupo Los demás, sillines; RGI 1 y 6.",
+      "kind": "code",
+      "tip": "Cuenta los guiones desde la partida y revisa restricciones en SUNAT/VUCE antes de derivar.",
+      "curiosity": "La partida 87.14 diferencia sillines de motocicleta (8714.10.10.00) de sillines de otras categorías, como los de bicicleta (8714.95.00.00).",
+      "source": "SUNAT · Arancel 2022, p. 293",
+      "url": "https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf"
+    }
+  ],
+  "demos": [
+    {
+      "title": "Analiza la mercancía",
+      "doc": "technical",
+      "prompt": "Identifica la presentación de la bicicleta y selecciona el fundamento.",
+      "field": {
+        "key": "ruleA",
+        "label": "Serie 001 · Fundamento",
+        "expected": "RGI 1 y 2a · bicicleta completa desmontada",
+        "kind": "select",
+        "options": [
+          "RGI 3b · surtido",
+          "RGI 1 y 2a · bicicleta completa desmontada",
+          "RGI 1 · partes de 87.14"
+        ],
+        "hint": ""
+      },
+      "feedback": "RGI 2a: la bicicleta completa desmontada se clasifica como completa."
+    },
+    {
+      "title": "Determina la subpartida",
+      "doc": "tariff",
+      "prompt": "Clasifica la bicicleta completa sin motor.",
+      "field": {
+        "key": "codeA",
+        "label": "Serie 001 · Subpartida nacional",
+        "expected": "8712000000",
+        "kind": "code",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "8712.00.00.00."
+    },
+    {
+      "title": "Consulta las notas legales",
+      "doc": "technical",
+      "prompt": "Identifica por qué el faro no corresponde a partes de 87.14.",
+      "field": {
+        "key": "ruleB",
+        "label": "Serie 002 · Fundamento",
+        "expected": "Nota 2 f) Sección XVII + RGI 1 y 6",
+        "kind": "select",
+        "options": [
+          "RGI 1 · accesorios de 87.14",
+          "Nota 2 f) Sección XVII + RGI 1 y 6",
+          "RGI 2a · artículo incompleto"
+        ],
+        "hint": ""
+      },
+      "feedback": "La Nota 2 f) excluye artículos eléctricos del capítulo 85."
+    },
+    {
+      "title": "Completa el registro",
+      "doc": "tariff",
+      "prompt": "Aplica la RGI 6 para el faro específico de bicicleta.",
+      "field": {
+        "key": "codeB",
+        "label": "Serie 002 · Subpartida nacional",
+        "expected": "8512100000",
+        "kind": "code",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "8512.10.00.00."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "04-precinto-vulnerado-paita",
+  "sourceRef": "ORD-19",
+  "title": "Precinto vulnerado antes del embarque en Paita",
+  "client": "AgroExport Piura S.A.C.",
+  "area": "Control aduanero",
+  "level": "experto",
+  "brief": "Contrasta el B/L borrador con el ticket de balanza de Terminal Paita antes de autorizar el ingreso a embarque de un reefer con banano orgánico.",
+  "legalNote": "Protocolo de seguridad ante posible contaminación de carga (terminal, SUNAT y autoridad policial/antidrogas). Referencia didáctica.",
+  "reviewStatus": "Pendiente de revisión por especialista aduanero",
+  "steps": [
+    {
+      "stage": "documentacion",
+      "stageLabel": "1. Contraste B/L vs. balanza",
+      "context": "El contenedor reefer llega a la balanza de Terminal Paita rumbo a Róterdam. El ticket registra un precinto distinto al B/L, marcas de manipulación en la puerta derecha y 320 kg de exceso.",
+      "evidence": [
+        { "label": "Precinto B/L vs. balanza", "value": "HL-884210 (B/L) vs. HL-884299 (balanza)" },
+        { "label": "Observación física", "value": "Marcas de manipulación en puerta derecha" },
+        { "label": "Peso bruto", "value": "19,800 kg declarado / 20,120 kg en balanza (+320 kg)" }
+      ],
+      "question": "¿Cómo debes clasificar esta discrepancia?",
+      "options": [
+        {
+          "id": "tampered",
+          "text": "Precinto vulnerado con exceso de peso (+320 kg): indicio de posible contaminación de carga",
+          "points": 10,
+          "isBest": true,
+          "feedback": "Correcto. La combinación de precinto distinto, marcas de manipulación y 320 kg adicionales es una alerta crítica de seguridad."
+        },
+        {
+          "id": "typo",
+          "text": "Simple error de digitación en el B/L que se corrige antes del cut-off",
+          "points": 0,
+          "isBest": false,
+          "critical": true,
+          "feedback": "Incidencia crítica. Tratar un precinto manipulado con exceso de peso como error de tipeo expone la operación a contaminación ilícita."
+        }
+      ]
+    },
+    {
+      "stage": "embarque",
+      "stageLabel": "2. Protocolo ante el cut-off",
+      "context": "El transportista llama apurado diciendo que perderán el cut-off en Paita si no autorizas el pase o abres el contenedor para revisar rápido.",
+      "question": "¿Cuál es la actuación inmediata obligatoria?",
+      "options": [
+        {
+          "id": "immobilize",
+          "text": "Retener el ingreso, inmovilizar el contenedor SIN abrirlo y escalar de inmediato a terminal, SUNAT y policía antidrogas",
+          "points": 10,
+          "isBest": true,
+          "feedback": "Correcto. Nunca se abre ni se embarca un contenedor con sospecha de contaminación; preservar la cadena de custodia es prioritario sobre el cut-off."
+        },
+        {
+          "id": "open-check",
+          "text": "Abrir el contenedor en patio para revisar las cajas y poner un precinto nuevo",
+          "points": 0,
+          "isBest": false,
+          "critical": true,
+          "feedback": "Incidencia crítica. Abrir el contenedor por cuenta propia destruye evidencia y pone en riesgo al personal."
+        },
+        {
+          "id": "approve-load",
+          "text": "Corregir el número de precinto en el B/L y autorizar el embarque para no perder la nave",
+          "points": 0,
+          "isBest": false,
+          "critical": true,
+          "feedback": "Incidencia crítica. El cut-off nunca justifica embarcar un contenedor con precinto vulnerado."
+        }
+      ]
+    }
+  ]
+}

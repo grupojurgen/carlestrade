@@ -1,0 +1,71 @@
+{
+  "id": "08",
+  "area": "Control aduanero",
+  "title": "Canal rojo: diferencia en bultos",
+  "client": "Terminal Norte",
+  "difficulty": "Avanzado",
+  "brief": "Gestiona una incidencia de reconocimiento físico. El levante no ha sido otorgado.",
+  "docs": [
+    {
+      "title": "Sistema de despacho",
+      "rows": [
+        [
+          "Canal asignado",
+          "Rojo"
+        ],
+        [
+          "Bultos declarados",
+          "100"
+        ],
+        [
+          "Levante",
+          "Pendiente"
+        ]
+      ]
+    },
+    {
+      "title": "Acta de terminal",
+      "rows": [
+        [
+          "Bultos encontrados",
+          "98"
+        ],
+        [
+          "Precinto",
+          "Coincidente"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Actuación registrada",
+      "text": "Reconocimiento físico todavía no concluido. Diferencia pendiente de verificar con el responsable; no existe autorización para retirar o rectificar unilateralmente."
+    },
+    {
+      "title": "Comunicado del coordinador",
+      "text": "Conservar evidencia de la diferencia y coordinar actuación con responsable autorizado antes de continuar."
+    }
+  ],
+  "fields": [
+    {
+      "key": "diff",
+      "label": "Diferencia absoluta de bultos",
+      "expected": 2,
+      "initial": "",
+      "kind": "number"
+    }
+  ],
+  "solution": "Coordinar reconocimiento y revisión de la discrepancia con el responsable autorizado. Diferencia: 2 bultos. No retirar ni modificar una declaración numerada unilateralmente. Base técnica: DESPA-PE.00.03, reconocimiento físico, y DESPA-PG.01, importación para el consumo. La actuación aduanera corresponde al responsable autorizado.",
+  "hint": "Distingue la actuación de control del levante.",
+  "action": "Solicitar retiro",
+  "correct": "inspect",
+  "event": "El terminal solicita liberar el vehículo.",
+  "canInspect": true,
+  "requireDataBeforeDecide": true,
+  "impact": {
+    "amount": 20,
+    "formula": "2 bultos × USD 10",
+    "description": "Costo hipotético de verificar la diferencia; tarifa interna supuesta."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "04-prorrateo-peso-valor",
+  "sourceRef": "ORD-13",
+  "title": "Prorrateo de flete y seguro por dos criterios",
+  "level": "avanzado",
+  "taxYear": 2026,
+  "brief": "Distribuye los gastos conjuntos entre dos series aplicando una base distinta para flete (peso bruto) y seguro (valor FOB).",
+  "documents": [
+    {
+      "title": "Serie A",
+      "rows": [
+        ["FOB", "USD 18,000"],
+        ["Peso bruto", "600 kg"]
+      ]
+    },
+    {
+      "title": "Serie B",
+      "rows": [
+        ["FOB", "USD 12,000"],
+        ["Peso bruto", "900 kg"]
+      ]
+    },
+    {
+      "title": "Gastos conjuntos",
+      "rows": [
+        ["Flete internacional", "USD 2,400"],
+        ["Seguro internacional", "USD 300"]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Criterio de reparto del escenario",
+      "text": "El flete se contrató por peso: repartir proporcionalmente al peso bruto (total 1,500 kg). El seguro se contrató sobre el valor: repartir proporcionalmente al FOB (total USD 30,000). No hay otros ajustes."
+    }
+  ],
+  "steps": [
+    {
+      "key": "fa",
+      "label": "Flete Serie A (USD)",
+      "kind": "number",
+      "expected": 960,
+      "formula": "2,400 × (600 / 1,500)",
+      "explanation": "La Serie A representa 600/1,500 (40%) del peso bruto total: 2,400 × 0.40 = USD 960."
+    },
+    {
+      "key": "fb",
+      "label": "Flete Serie B (USD)",
+      "kind": "number",
+      "expected": 1440,
+      "formula": "2,400 × (900 / 1,500)",
+      "explanation": "La Serie B representa 900/1,500 (60%) del peso bruto total: 2,400 × 0.60 = USD 1,440."
+    },
+    {
+      "key": "sa",
+      "label": "Seguro Serie A (USD)",
+      "kind": "number",
+      "expected": 180,
+      "formula": "300 × (18,000 / 30,000)",
+      "explanation": "La Serie A representa 18,000/30,000 (60%) del valor FOB total: 300 × 0.60 = USD 180."
+    },
+    {
+      "key": "sb",
+      "label": "Seguro Serie B (USD)",
+      "kind": "number",
+      "expected": 120,
+      "formula": "300 × (12,000 / 30,000)",
+      "explanation": "La Serie B representa 12,000/30,000 (40%) del valor FOB total: 300 × 0.40 = USD 120."
+    },
+    {
+      "key": "va",
+      "label": "Valor en aduana Serie A (USD)",
+      "kind": "number",
+      "expected": 19140,
+      "formula": "18,000 + 960 + 180",
+      "explanation": "VA Serie A = 18,000 + 960 + 180 = USD 19,140."
+    },
+    {
+      "key": "vb",
+      "label": "Valor en aduana Serie B (USD)",
+      "kind": "number",
+      "expected": 13560,
+      "formula": "12,000 + 1,440 + 120",
+      "explanation": "VA Serie B = 12,000 + 1,440 + 120 = USD 13,560. Ambas series suman USD 32,700."
+    }
+  ],
+  "hint": "No uses el mismo porcentaje para ambos gastos: el flete va por peso y el seguro por FOB.",
+  "summary": "Flete A 960 / B 1,440 (por peso); seguro A 180 / B 120 (por FOB). Valores en aduana: Serie A USD 19,140 y Serie B USD 13,560.",
+  "legalBasis": "DESPA-PE.01.10a · distribución objetiva y cuantificable de gastos de transporte y seguro entre series."
+}

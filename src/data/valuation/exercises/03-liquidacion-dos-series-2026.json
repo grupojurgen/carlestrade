@@ -1,0 +1,94 @@
+{
+  "id": "03-liquidacion-dos-series-2026",
+  "sourceRef": "ORD-05",
+  "title": "Liquidación con dos series y tasas 2026",
+  "level": "avanzado",
+  "taxYear": 2026,
+  "brief": "Audita la liquidación de dos series numeradas el 10/12/2026. El sistema anterior conservó tasas de 2025.",
+  "documents": [
+    {
+      "title": "Declaración · serie 001",
+      "rows": [
+        ["Mercancía", "Platos reutilizables de polipropileno"],
+        ["Subpartida nacional", "3924.10.90.00 (A/V general 6%)"],
+        ["Origen", "India · sin preferencia"],
+        ["Valor en aduana", "USD 12,500"]
+      ]
+    },
+    {
+      "title": "Declaración · serie 002",
+      "rows": [
+        ["Mercancía", "Baldes de plástico para limpieza doméstica"],
+        ["Subpartida nacional", "3924.90.00.00 (A/V general 6%)"],
+        ["Origen", "Colombia · CAN acreditado (0%)"],
+        ["Valor en aduana", "USD 7,500"]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Parámetros tributarios 2026 · Ley 32387",
+      "text": "2025: IGV 16%, IPM 2%. 2026: IGV 15.5%, IPM 2.5%. 2027: IGV 15%, IPM 3%. Base IGV/IPM: valor en aduana más ad valorem. Sin percepción ni ISC en este ejercicio."
+    },
+    {
+      "title": "Origen CAN serie 002",
+      "text": "Certificado de origen CAN válido y expedición directa acreditada desde Colombia: liberación arancelaria del 100% (A/V = 0%)."
+    }
+  ],
+  "steps": [
+    {
+      "key": "av1",
+      "label": "Ad valorem serie 001 (USD)",
+      "kind": "number",
+      "expected": 750,
+      "formula": "12,500 × 6%",
+      "explanation": "La serie 001 (India) no tiene preferencia arancelaria: 12,500 × 6% = USD 750."
+    },
+    {
+      "key": "av2",
+      "label": "Ad valorem serie 002 (USD)",
+      "kind": "number",
+      "expected": 0,
+      "formula": "7,500 × 0% (CAN)",
+      "explanation": "La serie 002 acredita origen andino válido (Decisión 416): A/V = USD 0."
+    },
+    {
+      "key": "base",
+      "label": "Base imponible conjunta IGV/IPM (USD)",
+      "kind": "number",
+      "expected": 20750,
+      "formula": "12,500 + 7,500 + 750 + 0",
+      "explanation": "La base conjunta de IGV/IPM suma ambos valores en aduana (20,000) más los derechos ad valorem (750) = USD 20,750."
+    },
+    {
+      "key": "igv",
+      "label": "IGV total 2026 (USD)",
+      "kind": "number",
+      "expected": 3216.25,
+      "initial": 3320,
+      "formula": "20,750 × 15.5%",
+      "explanation": "Para numeración en 2026 la tasa de IGV es 15.5% (no 16%): 20,750 × 0.155 = USD 3,216.25."
+    },
+    {
+      "key": "ipm",
+      "label": "IPM total 2026 (USD)",
+      "kind": "number",
+      "expected": 518.75,
+      "initial": 415,
+      "formula": "20,750 × 2.5%",
+      "explanation": "Para numeración en 2026 la tasa de IPM es 2.5% (no 2%): 20,750 × 0.025 = USD 518.75."
+    },
+    {
+      "key": "total",
+      "label": "Total de tributos (USD)",
+      "kind": "number",
+      "expected": 4485,
+      "initial": 4485,
+      "formula": "750 + 3,216.25 + 518.75",
+      "explanation": "Aunque el total coincide (USD 4,485), la liquidación anterior distribuía mal IGV e IPM por usar tasas de 2025."
+    }
+  ],
+  "hint": "Revisa la fecha de numeración (2026) y separa IGV (15.5%) de IPM (2.5%) aunque juntos sumen 18%.",
+  "summary": "A/V total USD 750, base IGV/IPM USD 20,750, IGV 2026 USD 3,216.25 e IPM 2026 USD 518.75. Total: USD 4,485.",
+  "legalBasis": "D.S. 404-2021-EF; Decisión 416 CAN; TUO Ley del IGV art. 13.e; Ley N.° 32387."
+}

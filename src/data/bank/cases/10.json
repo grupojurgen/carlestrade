@@ -1,0 +1,85 @@
+{
+  "id": "10",
+  "area": "Incoterms y costos",
+  "title": "Cotización con margen real",
+  "client": "Andes Trading",
+  "difficulty": "Avanzado",
+  "brief": "Prepara un precio CIF contractual con margen sobre venta, no recargo sobre costo.",
+  "docs": [
+    {
+      "title": "Costos cotizados",
+      "rows": [
+        [
+          "Mercancía + gastos hasta FOB",
+          "USD 12,400"
+        ],
+        [
+          "Flete marítimo",
+          "USD 1,500"
+        ],
+        [
+          "Prima internacional fija",
+          "USD 100"
+        ],
+        [
+          "Transporte posterior en destino",
+          "USD 300"
+        ]
+      ]
+    },
+    {
+      "title": "Pedido",
+      "rows": [
+        [
+          "Cantidad",
+          "2,000 kg"
+        ],
+        [
+          "Incoterm",
+          "CIF puerto convenido"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Política comercial",
+      "text": "Margen bruto objetivo: 20% del precio de venta CIF. La prima indicada es fija para la cotización y cubre las condiciones pactadas. Sin otros gastos ni impuestos. El comprador paga el transporte posterior en destino."
+    }
+  ],
+  "fields": [
+    {
+      "key": "cost",
+      "label": "Costo atribuible CIF (USD)",
+      "expected": 14000,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "cif",
+      "label": "Precio de venta CIF (USD)",
+      "expected": 17500,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "unit",
+      "label": "Precio de venta por kg (USD)",
+      "expected": 8.75,
+      "initial": "",
+      "kind": "number"
+    }
+  ],
+  "solution": "Costo CIF = 14,000. Margen sobre venta 20%: precio = 14,000 / 0.80 = 17,500; unitario 8.75. Multiplicar por 1.20 sería un recargo sobre costo, no margen del 20%. Criterio comercial: Incoterms® 2020, regla CIF; margen bruto sobre precio de venta, según política pactada.",
+  "hint": "Comprueba sobre qué base se define el margen.",
+  "action": "Emitir cotización",
+  "correct": "send",
+  "event": "El área comercial rechaza confundir margen con markup.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 700,
+    "formula": "USD 17,500 − (14,000 × 1.20)",
+    "description": "Diferencia entre precio con margen objetivo y precio con recargo."
+  }
+}

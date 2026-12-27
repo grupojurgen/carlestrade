@@ -1,0 +1,111 @@
+{
+  "id": "13",
+  "area": "Valoración",
+  "title": "Prorrateo por dos criterios",
+  "client": "Global Machinery",
+  "difficulty": "Avanzado",
+  "brief": "Distribuye gastos entre series según la base indicada en la política del ejercicio.",
+  "docs": [
+    {
+      "title": "Serie A",
+      "rows": [
+        [
+          "FOB",
+          "USD 18,000"
+        ],
+        [
+          "Peso bruto",
+          "600 kg"
+        ]
+      ]
+    },
+    {
+      "title": "Serie B",
+      "rows": [
+        [
+          "FOB",
+          "USD 12,000"
+        ],
+        [
+          "Peso bruto",
+          "900 kg"
+        ]
+      ]
+    },
+    {
+      "title": "Gastos conjuntos",
+      "rows": [
+        [
+          "Flete internacional",
+          "USD 2,400"
+        ],
+        [
+          "Seguro",
+          "USD 300"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Criterio de reparto del escenario",
+      "text": "Flete contratado por peso: repartir por peso bruto. Seguro contratado proporcionalmente a valor FOB. Se asumen criterios sustentados y aceptados para el caso; no son una regla universal. No hay otros ajustes."
+    }
+  ],
+  "fields": [
+    {
+      "key": "fa",
+      "label": "Flete Serie A (USD)",
+      "expected": 960,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "fb",
+      "label": "Flete Serie B (USD)",
+      "expected": 1440,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "sa",
+      "label": "Seguro Serie A (USD)",
+      "expected": 180,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "sb",
+      "label": "Seguro Serie B (USD)",
+      "expected": 120,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "va",
+      "label": "Valor en aduana Serie A (USD)",
+      "expected": 19140,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "vb",
+      "label": "Valor en aduana Serie B (USD)",
+      "expected": 13560,
+      "initial": "",
+      "kind": "number"
+    }
+  ],
+  "solution": "Flete A 600/1500 × 2400 = 960; B 1440. Seguro A 18000/30000 × 300 = 180; B 120. VA A 19,140; B 13,560. Ambos suman 32,700.",
+  "hint": "Cada gasto puede tener una base de reparto distinta.",
+  "action": "Registrar series",
+  "correct": "send",
+  "event": "La distribución anterior aplicó el mismo porcentaje a todos los gastos.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 480,
+    "formula": "USD 2,400 × (18,000/30,000 − 600/1,500)",
+    "description": "Diferencia de flete serie A si se prorratea por valor en vez de peso."
+  }
+}

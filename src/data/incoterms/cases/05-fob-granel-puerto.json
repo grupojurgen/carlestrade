@@ -1,0 +1,21 @@
+{
+  "id": "05-fob-granel-puerto",
+  "title": "Carga a granel embarcada directamente al buque",
+  "level": "basico",
+  "route": {
+    "origin": "Puerto de Matarani, Perú",
+    "destination": "Rotterdam, Países Bajos",
+    "mode": "maritimo"
+  },
+  "cargo": "Concentrado mineral a granel cargado por faja transportadora",
+  "scenario": "Una minera exporta concentrado a granel en buque fletado por el comprador. La carga pasa por faja directa hacia la bodega del buque en Matarani. El vendedor asume los costos de exportación y embarque hasta dejar el mineral a bordo, sin contratar flete ni seguro marítimo.",
+  "requirements": [
+    "Transporte exclusivamente marítimo sin contenedor",
+    "Vendedor despacha exportación y carga la mercancía a bordo del buque",
+    "Comprador contrata el buque y asume el riesgo desde que la carga está a bordo"
+  ],
+  "correctCode": "FOB",
+  "explanation": "Para carga a granel o carga general embarcada directamente al buque designado por el comprador, FOB refleja con exactitud el punto de entrega y transferencia de riesgo a bordo en el puerto de origen.",
+  "commonTrap": "Confundir FAS con FOB: en FAS la entrega ocurre al costado del buque en el muelle, antes de la operación de embarque a bordo.",
+  "hint": "El mineral se entrega dentro de la bodega del buque, no solo al costado en el muelle."
+}

@@ -1,0 +1,190 @@
+{
+  "id": "tax",
+  "name": "Tributación aduanera",
+  "area": "Tributación",
+  "originals": [
+    "05",
+    "16"
+  ],
+  "goal": "Liquidar derechos, IGV e IPM según fecha y base aplicable.",
+  "guides": [
+    "Verifica fecha, tasa de cada serie y alcance de la liquidación.",
+    "Determina derecho por serie y aplica 15.5% y 2.5% a la base simplificada 2026.",
+    "Suma VA y derechos; calcula cada impuesto por separado y concilia el total."
+  ],
+  "ref": {
+    "source": "SUNAT · IGV y Ley 32387",
+    "url": "https://emprender.sunat.gob.pe/principales-impuestos/impuesto-general-las-ventas/impuesto-general-las-ventas",
+    "scope": "Tasas 2026: 15.5% IGV y 2.5% IPM."
+  },
+  "lessons": [
+    {
+      "index": 0,
+      "title": "Ad valorem y base imponible",
+      "goal": "Separar valor en aduana, derecho e impuestos.",
+      "body": "El derecho ad valorem se calcula aplicando la tasa correspondiente al valor en aduana. La base del IGV de importación incluye el valor en aduana y los derechos e impuestos que afectan la importación, excepto el propio IGV, según la normativa. En esta ruta se trabaja sin ISC ni otros impuestos, y sin percepción. Una preferencia necesita sustento; el país de embarque no es suficiente.",
+      "diagram": [
+        "VA × tasa → derecho A/V",
+        "VA + derecho → base simplificada",
+        "Base × tasa → impuesto"
+      ],
+      "example": "VA 10,000 con tasa general documentada 6%: derecho 600; base simplificada 10,600.",
+      "error": "Aplicar IGV solo al FOB o usar preferencias sin sustento.",
+      "impact": "Liquidación incorrecta.",
+      "question": "VA USD 5,000; derecho USD 300; sin ISC u otros conceptos. Registra base IGV/IPM.",
+      "answer": 5300,
+      "solution": "5,000 + 300 = 5,300.",
+      "kind": "number",
+      "tip": "Concilia derechos por serie y documenta el origen antes de aplicar una preferencia.",
+      "curiosity": "La Ley 32387 estableció el incremento progresivo del IPM hasta el 4%, manteniendo la tasa conjunta general de 18%.",
+      "source": "SUNAT · IGV e IPM",
+      "url": "https://emprender.sunat.gob.pe/principales-impuestos/impuesto-general-las-ventas-igv/impuesto-general-las-ventas"
+    },
+    {
+      "index": 1,
+      "title": "IGV e IPM por periodo",
+      "goal": "Auditar los componentes de una liquidación 2026.",
+      "body": "La Ley 32387 modifica la distribución progresiva entre IGV e IPM. Para 2026, la tasa general es 15.5% de IGV y 2.5% de IPM, total 18%. El total puede coincidir con una liquidación de 2025 y aun así contener ambos componentes erróneos. Comprueba la fecha y mantén precisión monetaria.",
+      "diagram": [
+        "2025 → 16% + 2%",
+        "2026 → 15.5% + 2.5%",
+        "2027 → 15% + 3%"
+      ],
+      "example": "Base 8,000: IGV 1,240 e IPM 200 en 2026.",
+      "error": "Aceptar solo porque la suma es 18%.",
+      "impact": "Registro individual de tributos incorrecto.",
+      "question": "Operación 2026, base USD 12,000. Registra IPM.",
+      "answer": 300,
+      "solution": "12,000 × 2.5% = 300.",
+      "kind": "number",
+      "tip": "Registra la fecha de numeración y verifica cada componente, no solo el total.",
+      "curiosity": "SUNAT publica la transición: 2025, 16% IGV y 2% IPM; 2026, 15.5% y 2.5%; 2027, 15% y 3%.",
+      "source": "SUNAT · tasas por año",
+      "url": "https://emprender.sunat.gob.pe/principales-impuestos/impuesto-general-las-ventas-igv/impuesto-general-las-ventas"
+    },
+    {
+      "index": 2,
+      "title": "Percepción del IGV, ISC y redondeo",
+      "goal": "Separar tributos determinados de pagos a cuenta.",
+      "body": "La percepción es anticipo del IGV, no un arancel. Tasa general 3.5%; bienes usados 5% salvo supuestos del 10%; primera importación gravada y otros supuestos de riesgo 10%. La base comprende VA, derechos, tributos y recargos aplicables. ISC depende de mercancía y sistema aplicable. D.S. 104-2026-EF regula método para bienes sensibles al fraude: verifica comparación con monto fijo cuando corresponda. RECA-PG.03: distingue cálculo exacto de determinación redondeada a enteros USD por tipo de tributo.",
+      "diagram": [
+        "VA + derechos + demás tributos → base",
+        "Tasa de percepción → pago anticipado",
+        "Cálculo exacto ≠ determinación SUNAT"
+      ],
+      "example": "VA 10,000, A/V 0, IGV/IPM 1,800; importador habitual sin excepciones: (10,000 + 1,800) × 3.5% = 413.",
+      "error": "Sumar percepción al costo de inventario pese a recuperabilidad.",
+      "impact": "Distorsión de caja y costo.",
+      "question": "Primera importación gravada, sin excepciones ni bienes sensibles: VA 8,000; A/V 0; IGV/IPM 1,440. Percepción 10% en USD:",
+      "answer": 944,
+      "solution": "(8,000 + 1,440) × 10% = 944.",
+      "kind": "number",
+      "tip": "Revisa situación del importador a la numeración y supuestos especiales.",
+      "curiosity": "En marzo de 2026 se precisaron supuestos excepcionales de aplicación del 10%.",
+      "source": "SUNAT · percepciones de importación",
+      "url": "https://orientacion.sunat.gob.pe/3465-01-regimen-de-percepciones-importaciones"
+    },
+    {
+      "index": 3,
+      "title": "ISC, antidumping y garantía previa",
+      "goal": "Calcular la cobertura antes de numerar sin mezclar las bases.",
+      "body": "En el ISC al valor, la base de importación es el valor en aduana más los derechos de importación. El antidumping es un recargo: no integra la base del ISC ni del IGV, pero sí el importe de la operación para la percepción. El art. 160 de la LGA permite presentar garantía global o específica antes de numerar para cubrir deuda, antidumping, percepciones y otras obligaciones, según el Reglamento.",
+      "diagram": [
+        "1. CIF + ad valorem = base ISC",
+        "2. CIF + ad valorem + ISC = base IGV/IPM",
+        "3. CIF + tributos + antidumping = base de percepción"
+      ],
+      "example": "CIF USD 10,000, ad valorem 6% e ISC 10%: ISC = (10,000 + 600) × 10% = USD 1,060.",
+      "error": "Sumar el antidumping a la base del IGV o aplicar el derecho por kilo al peso bruto cuando la medida indica peso neto.",
+      "impact": "Una cobertura mal calculada puede resultar insuficiente y frenar el levante.",
+      "question": "Numeración en diciembre de 2026. FOB USD 40,000; flete 3,200; seguro 300. Ad valorem 6%; ISC al valor 20%; IGV 15.5%; IPM 2.5%. Antidumping INDECOPI del caso: USD 1.25 por kg NETO; neto 4,000 kg, bruto 4,350 kg. Percepción 10% (primera importación). Redondea cada concepto a entero. ¿Qué monto en USD debe cubrir una garantía específica por todos estos conceptos?",
+      "answer": 33820,
+      "solution": "CIF = 43,500. Ad valorem = 2,610. ISC = 46,110 × 20% = 9,222. Base IGV/IPM = 55,332: IGV 8,576 e IPM 1,383. Antidumping = 4,000 × 1.25 = 5,000. Base percepción = 70,291; percepción = 7,029. Cobertura del ejercicio = 2,610 + 9,222 + 8,576 + 1,383 + 5,000 + 7,029 = USD 33,820.",
+      "kind": "number",
+      "tip": "Verifica en la resolución de INDECOPI producto, origen, empresa exportadora, unidad y vigencia del antidumping.",
+      "curiosity": "Las tasas de ISC y antidumping de este reto son supuestos didácticos. Desde 2027, IGV e IPM pasan a 15% y 3%.",
+      "source": "LGA art. 160; Ley 29173 art. 19; TUO de la Ley del IGV e ISC; D.S. 006-2003-PCM",
+      "url": "https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-03/ctrlCambios/cc-gja-03-1535_160_19_3_2022.htm"
+    },
+    {
+      "index": 4,
+      "title": "Liquidación, redondeo y percepción",
+      "goal": "Obtener el desembolso aduanero redondeando donde corresponde.",
+      "body": "En el documento de determinación, la deuda tributaria aduanera se expresa en enteros y el redondeo se hace por cada tipo de tributo: desde 0.5 sube, por debajo se suprime (RECA-PG.03 v3). La percepción del IGV es un pago anticipado, no un tributo de importación; se calcula sobre valor en aduana más tributos y, de existir, antidumping o compensatorios.",
+      "diagram": [
+        "1. CIF y base de cada tributo",
+        "2. Redondeo separado: ad valorem, IGV e IPM",
+        "3. Percepción sobre CIF más tributos"
+      ],
+      "example": "Dos tributos de USD 10.40 se determinan como 10 + 10 = 20; redondear la suma 20.80 daría 21.",
+      "error": "Redondear una sola vez el total, usar FOB como base o tratar la percepción como costo.",
+      "impact": "Se genera una diferencia en la liquidación o en la caja presupuestada.",
+      "question": "Numeración en diciembre de 2026. FOB USD 18,764.35; flete 1,342.80; seguro 96.17; TC venta S/ 3.390. Ad valorem 11%; IGV 15.5%; IPM 2.5%; percepción 3.5% (no es primera importación ni bienes usados). Sin ISC ni antidumping. Calcula bases sin redondeos intermedios, redondea cada tributo y deja la percepción con dos decimales (criterio del ejercicio). ¿Cuál es el desembolso total en USD?",
+      "answer": 7185.18,
+      "solution": "CIF = 20,203.32. Ad valorem 2,222.3652 → 2,222. Base IGV/IPM = 22,425.6852: IGV 3,475.981 → 3,476; IPM 560.642 → 561. Tributos = 6,259. Percepción = (20,203.32 + 6,259) × 3.5% = 926.18. Total = USD 7,185.18. El tipo de cambio no se usa porque piden USD.",
+      "kind": "number",
+      "tip": "Separa en tu hoja tributos, percepción y tipo de cambio de la fecha de pago.",
+      "curiosity": "La percepción pagada se aplica contra el IGV en la forma que establece la ley; no desaparece como gasto.",
+      "source": "SUNAT, RECA-PG.03 v3 (R.S. 000094-2021); Ley 29173 art. 19",
+      "url": "https://www.sunat.gob.pe/legislacion/superin/2021/anexo-094-2021.pdf"
+    }
+  ],
+  "demos": [
+    {
+      "title": "Determina el derecho",
+      "doc": "tariff",
+      "prompt": "Usa el valor en aduana de la serie 001: USD 8,880. Calcula el A/V sin preferencia.",
+      "field": {
+        "key": "a",
+        "label": "Ad valorem (USD)",
+        "expected": 532.8,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "8880 × 6% = 532.80 USD."
+    },
+    {
+      "title": "Construye la base",
+      "doc": "tariff",
+      "prompt": "Suma VA y A/V de la serie 001.",
+      "field": {
+        "key": "a",
+        "label": "Base IGV/IPM (USD)",
+        "expected": 9412.8,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "8880 + 532.80 = 9412.80 USD."
+    },
+    {
+      "title": "Separa impuestos",
+      "doc": "tariff",
+      "prompt": "Calcula el IGV 2026 de la serie 001.",
+      "field": {
+        "key": "a",
+        "label": "IGV (USD)",
+        "expected": 1458.98,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "9412.80 × 15.5% = 1458.98 USD redondeado."
+    },
+    {
+      "title": "Verifica la composición",
+      "doc": "tariff",
+      "prompt": "Calcula el IPM de esa misma serie.",
+      "field": {
+        "key": "a",
+        "label": "IPM (USD)",
+        "expected": 235.32,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "9412.80 × 2.5% = 235.32 USD. La liquidación es parcial, no incluye percepción."
+    }
+  ]
+}

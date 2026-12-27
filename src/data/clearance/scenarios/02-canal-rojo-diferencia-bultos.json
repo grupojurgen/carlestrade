@@ -1,0 +1,69 @@
+{
+  "id": "02-canal-rojo-diferencia-bultos",
+  "sourceRef": "ORD-08",
+  "title": "Canal rojo: diferencia en bultos sin levante",
+  "client": "Terminal Norte",
+  "area": "Control aduanero",
+  "level": "intermedio",
+  "brief": "Gestiona una discrepancia de bultos detectada durante un reconocimiento físico todavía abierto.",
+  "legalNote": "DESPA-PE.00.03 (Reconocimiento físico) y DESPA-PG.01 (Importación para el consumo).",
+  "steps": [
+    {
+      "stage": "canal",
+      "stageLabel": "1. Asignación de canal",
+      "context": "La DAM numerada fue asignada a Canal Rojo y el levante está pendiente. El acta del terminal registra 98 bultos encontrados frente a 100 declarados, con precinto coincidente.",
+      "evidence": [
+        { "label": "Canal", "value": "Rojo · Levante pendiente" },
+        { "label": "Bultos declarados vs. encontrados", "value": "100 declarados / 98 encontrados" },
+        { "label": "Precinto", "value": "Coincidente" }
+      ],
+      "question": "¿Qué diferencia de bultos debes documentar en el reporte de incidencia?",
+      "options": [
+        {
+          "id": "diff-2",
+          "text": "Faltante de 2 bultos respecto de lo declarado, dejando constancia del precinto íntegro",
+          "points": 10,
+          "isBest": true,
+          "feedback": "Correcto. Registrar la diferencia exacta (2 bultos) y el estado del precinto es clave para determinar responsabilidades en origen o tránsito."
+        },
+        {
+          "id": "ignore-diff",
+          "text": "No registrar diferencia porque el precinto llegó íntegro",
+          "points": 0,
+          "isBest": false,
+          "feedback": "Incorrecto. Aunque el precinto esté intacto, la discrepancia física frente a la DAM debe documentarse."
+        }
+      ]
+    },
+    {
+      "stage": "reconocimiento",
+      "stageLabel": "2. Actuación ante el terminal",
+      "context": "El terminal llama solicitando liberar el vehículo para descongestionar el patio, ya que faltan solo 2 bultos y no hay mercancía excedente.",
+      "question": "¿Cómo debes proceder mientras el reconocimiento físico no concluye?",
+      "options": [
+        {
+          "id": "coord-inspect",
+          "text": "Conservar la evidencia y coordinar la continuación del reconocimiento físico con el responsable autorizado",
+          "points": 10,
+          "isBest": true,
+          "feedback": "Correcto. Sin levante otorgado no se retira la mercancía ni se rectifica la DAM unilateralmente."
+        },
+        {
+          "id": "release-truck",
+          "text": "Solicitar el retiro de los 98 bultos disponibles y regularizar los 2 faltantes después",
+          "points": 0,
+          "isBest": false,
+          "critical": true,
+          "feedback": "Incidencia crítica. Retirar mercancía sin levante en Canal Rojo vulnera el control aduanero."
+        },
+        {
+          "id": "edit-dam",
+          "text": "Rectificar unilateralmente la DAM a 98 bultos sin esperar la diligencia",
+          "points": 0,
+          "isBest": false,
+          "feedback": "Incorrecto. Durante el reconocimiento físico la actuación se coordina con el especialista aduanero autorizado."
+        }
+      ]
+    }
+  ]
+}

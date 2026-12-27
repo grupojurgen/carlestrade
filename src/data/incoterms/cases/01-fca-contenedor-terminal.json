@@ -1,0 +1,21 @@
+{
+  "id": "01-fca-contenedor-terminal",
+  "title": "Contenedor entregado en terminal antes del embarque",
+  "level": "basico",
+  "route": {
+    "origin": "Shanghái, China",
+    "destination": "Callao, Perú",
+    "mode": "multimodal"
+  },
+  "cargo": "1 contenedor 40' HC con repuestos industriales",
+  "scenario": "El exportador chino entrega el contenedor sellado en el terminal designado por el agente del comprador en Shanghái, tres días antes de la llegada del buque. El exportador asume el despacho de exportación, pero no quiere asumir riesgo mientras el contenedor espera en el patio del terminal.",
+  "requirements": [
+    "Despacho de exportación a cargo del vendedor",
+    "Flete internacional contratado y pagado por el comprador",
+    "Transferencia del riesgo al entregar el contenedor al transportista designado en el terminal"
+  ],
+  "correctCode": "FCA",
+  "explanation": "En carga contenerizada entregada en un terminal antes de subir al buque, FCA es la regla técnica recomendada por la ICC: el vendedor despacha exportación y transfiere el riesgo al poner el contenedor a disposición del transportista designado.",
+  "commonTrap": "Usar FOB por costumbre para contenedores: bajo FOB el vendedor seguiría asumiendo riesgo en el terminal hasta que el contenedor esté a bordo del buque, sin control físico sobre esa maniobra.",
+  "hint": "Fíjate en dónde pierde el vendedor el control físico del contenedor."
+}

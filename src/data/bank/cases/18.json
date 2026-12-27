@@ -1,0 +1,108 @@
+{
+  "id": "18",
+  "area": "Control aduanero",
+  "title": "Carga oculta en Canal Rojo",
+  "client": "Distribuciones Pacífico Norte S.A.C.",
+  "difficulty": "Experto",
+  "brief": "Gestiona un hallazgo de reconocimiento físico. El levante no ha sido otorgado: cuantifica la mercancía no declarada y califica el hallazgo sin retirar nada unilateralmente.",
+  "docs": [
+    {
+      "title": "Sistema de despacho",
+      "rows": [
+        [
+          "Canal asignado",
+          "Rojo"
+        ],
+        [
+          "Cajas declaradas",
+          "200 · fundas de silicona"
+        ],
+        [
+          "Valor FOB declarado",
+          "USD 4,000"
+        ],
+        [
+          "Levante",
+          "Pendiente"
+        ]
+      ]
+    },
+    {
+      "title": "Acta preliminar de reconocimiento",
+      "rows": [
+        [
+          "Cajas encontradas",
+          "215"
+        ],
+        [
+          "Cajas ocultas sin declarar",
+          "15"
+        ],
+        [
+          "Contenido de las cajas ocultas",
+          "300 relojes inteligentes"
+        ],
+        [
+          "Valor unitario de referencia",
+          "USD 30"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Parámetros del escenario",
+      "text": "UIT referencial: S/ 5,500. 4 UIT = S/ 22,000. Tipo de cambio referencial del caso: S/ 3.70 por USD. Valores referenciales del escenario didáctico."
+    },
+    {
+      "title": "Anexo legal",
+      "text": "Ley N.° 28008, arts. 1 y 2: el contrabando se configura, entre otros supuestos, al sustraer mercancías del control aduanero y se sanciona como delito cuando el valor excede 4 UIT; por debajo del umbral corresponde infracción administrativa. D. Leg. 1053, art. 200: comiso de las mercancías. Referencia pendiente de revisión por especialista; verificar vigencia normativa."
+    },
+    {
+      "title": "Comunicado del supervisor",
+      "text": "No existe autorización para retirar mercancía ni rectificar la declaración numerada de forma unilateral. Conservar evidencia del acta y coordinar la actuación con el responsable autorizado."
+    }
+  ],
+  "fields": [
+    {
+      "key": "valor_usd",
+      "label": "Valor de mercancía no declarada (USD)",
+      "expected": 9000,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "valor_pen",
+      "label": "Equivalente en soles según TC del caso (S/)",
+      "expected": 33300,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "tipificacion",
+      "label": "Calificación legal del hallazgo",
+      "expected": "Delito de Contrabando (supera 4 UIT · Ley 28008)",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "Delito de Contrabando (supera 4 UIT · Ley 28008)",
+        "Infracción administrativa (no supera 4 UIT)",
+        "Defraudación de Rentas de Aduana (Ley 28008, art. 4)",
+        "Receptación aduanera (Ley 28008)"
+      ]
+    }
+  ],
+  "solution": "Valor no declarado = 300 relojes × USD 30 = USD 9,000. En soles: 9,000 × 3.70 = S/ 33,300, que supera 4 UIT (S/ 22,000): corresponde calificar el hallazgo como Delito de Contrabando (Ley 28008), con posible comiso (D. Leg. 1053, art. 200). No retirar ni siquiera las 200 cajas declaradas mientras el levante esté pendiente: coordinar el reconocimiento con el responsable autorizado y conservar evidencia.",
+  "hint": "Convierte el valor a soles y compáralo con el umbral de 4 UIT.",
+  "action": "Solicitar retiro del terminal",
+  "correct": "inspect",
+  "event": "El representante del cliente pide retirar rápido las 200 cajas declaradas y «dejar las otras 15 para arreglar después».",
+  "reviewStatus": "Pendiente de revisión por especialista aduanero",
+  "canInspect": true,
+  "requireDataBeforeDecide": true,
+  "impact": {
+    "amount": 9000,
+    "formula": "300 relojes × USD 30",
+    "description": "Valor de la mercancía no declarada, expuesta a comiso; equivale a S/ 33,300 al TC del caso."
+  }
+}

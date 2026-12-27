@@ -1,0 +1,89 @@
+{
+  "id": "06",
+  "area": "Regímenes",
+  "title": "El equipo que debe regresar",
+  "client": "TecnoFeria Perú",
+  "difficulty": "Avanzado",
+  "brief": "Elabora la instrucción de destinación para una máquina de demostración. Distingue la finalidad temporal de una compra definitiva.",
+  "docs": [
+    {
+      "title": "Contrato",
+      "rows": [
+        [
+          "Operación",
+          "Préstamo sin transferencia de propiedad"
+        ],
+        [
+          "Uso",
+          "Exhibición durante 45 días"
+        ],
+        [
+          "Destino",
+          "Retorno al propietario exterior"
+        ]
+      ]
+    },
+    {
+      "title": "Ficha de equipo",
+      "rows": [
+        [
+          "Serie",
+          "EQ-2207"
+        ],
+        [
+          "Transformación",
+          "Ninguna"
+        ],
+        [
+          "Valor aduana asumido",
+          "USD 35,000"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Informe del especialista",
+      "text": "Equipo identificable por serie y elegible en el supuesto del ejercicio. Se cumplirán requisitos y garantía aplicables. No existe producción ni reparación. No calcular montos de garantía."
+    },
+    {
+      "title": "Referencias de destinación",
+      "text": "Importación para el consumo: ingreso definitivo. Admisión temporal para reexportación en el mismo estado: mercancías elegibles para finalidad y periodo determinados. Admisión temporal para perfeccionamiento activo: operaciones de transformación, elaboración o reparación según sus requisitos."
+    }
+  ],
+  "fields": [
+    {
+      "key": "regime",
+      "label": "Régimen aduanero (denominación)",
+      "expected": "Admisión temporal para reexportación en el mismo estado",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "Importación para el consumo",
+        "Admisión temporal para reexportación en el mismo estado",
+        "Admisión temporal para perfeccionamiento activo",
+        "Depósito aduanero",
+        "Reimportación en el mismo estado"
+      ]
+    },
+    {
+      "key": "series",
+      "label": "Identificador de la máquina",
+      "expected": "EQ-2207",
+      "initial": "",
+      "kind": "text"
+    }
+  ],
+  "solution": "Admisión temporal para reexportación en el mismo estado, con requisitos y garantía correspondientes. Identificar la serie EQ-2207. No hay perfeccionamiento ni ingreso definitivo. Base legal: art. 53 del D. Leg. 1053 (Ley General de Aduanas), y procedimiento DESPA-PG.04.",
+  "hint": "La finalidad y el tratamiento físico de la mercancía determinan la destinación.",
+  "action": "Derivar instrucción",
+  "correct": "send",
+  "event": "El cliente propone nacionalizarla por comodidad, aunque debe devolverla.",
+  "canInspect": true,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 35,
+    "formula": "USD 35,000 × 0.1%",
+    "description": "Reserva hipotética para revisión de destinación; porcentaje interno supuesto."
+  }
+}

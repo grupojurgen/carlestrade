@@ -1,0 +1,225 @@
+{
+  "id": "val",
+  "name": "Valoración aduanera OMC",
+  "area": "Valoración",
+  "originals": [
+    "01",
+    "02",
+    "13"
+  ],
+  "goal": "Determinar el valor en aduana sin omisiones ni duplicidades.",
+  "guides": [
+    "Revisa desglose de factura, seguro y declaración del comprador.",
+    "En método de transacción, suma gastos y ajustes procedentes una sola vez; excluye transporte posterior separado.",
+    "Descompón el precio en FOB comercial, flete y seguro; incorpora el aporte atribuible no incluido y calcula el VA."
+  ],
+  "ref": {
+    "source": "SUNAT · DESPA-PE.01.10a v.7",
+    "url": "https://www.sunat.gob.pe/legislacion/procedim/despacho/importacion/importac/procEspecif/despa-pe-01-10a.htm",
+    "scope": "Valor de transacción, transporte, seguro y ajustes."
+  },
+  "lessons": [
+    {
+      "index": 0,
+      "title": "Método 1 · Valor de Transacción (Art. 1)",
+      "goal": "Verificar si el PRPP puede servir como base del valor en aduana.",
+      "body": "El primer método parte del precio realmente pagado o por pagar (PRPP), directo o indirecto, por una venta para exportación al país de importación, con los ajustes del artículo 8. Debe existir una venta: un préstamo gratuito, una muestra sin venta o una consignación sin compraventa no satisfacen este requisito. Se exige ausencia de restricciones que afecten sustancialmente el valor (salvo las admitidas por el artículo 1), de condiciones o contraprestaciones cuyo valor no pueda determinarse, y de reversiones al vendedor del producto de reventas posteriores, salvo ajuste procedente. Si comprador y vendedor están vinculados, la vinculación no debe influir en el precio; la vinculación por sí sola no impide aplicar el método. En Perú se privilegia este método si cumple sus requisitos (Decisión 571, arts. 3 y 4).",
+      "diagram": [
+        "Venta para exportación → PRPP",
+        "Comprobar requisitos → ajustes del Art. 8",
+        "Si no procede → Método 2"
+      ],
+      "example": "Una compraventa de USD 8,000 entre vinculados puede aceptarse si se acredita que la relación no influyó en el precio y se cumplen los demás requisitos.",
+      "error": "Confundir el valor de una factura proforma con una venta efectiva o rechazar automáticamente una transacción entre vinculados.",
+      "impact": "Elección de un método sin fundamento y base imponible incorrecta.",
+      "question": "Maquinaria enviada en préstamo gratuito por 45 días para exhibición en feria sin transferencia de propiedad. ¿Procede aplicar el Método 1?",
+      "answer": "No procede: no existe venta para exportación",
+      "solution": "No hay compraventa ni PRPP por una venta para exportación. Deben examinarse los métodos subsidiarios y las reglas aplicables al régimen.",
+      "kind": "select",
+      "options": [
+        "Procede: basta una factura proforma con el valor del equipo",
+        "No procede: no existe venta para exportación",
+        "Procede: el valor contable sustituye al precio de venta",
+        "Procede: el plazo de 45 días acredita la transacción"
+      ],
+      "tip": "Contrasta contrato, factura y condiciones reales de la operación antes de calcular.",
+      "curiosity": "Una restricción geográfica de reventa no excluye por sí sola el Método 1; el artículo 1 admite determinadas restricciones.",
+      "source": "OMC · Art. 1 y nota interpretativa; Decisión 571 · arts. 3–4",
+      "url": "https://www.wto.org/english/docs_e/legal_e/cv_e.htm"
+    },
+    {
+      "index": 1,
+      "title": "Ajustes del Art. 8 · Qué suma y qué se excluye",
+      "goal": "Construir el valor en aduana sin omisiones ni doble contabilización.",
+      "body": "Suma al PRPP, cuando corresponda y no estén ya incluidos, comisiones de venta y corretajes (no comisiones de compra), envases y embalajes, prestaciones del comprador gratuitas o a precio reducido (p. ej., moldes o matrices atribuibles), regalías relacionadas con las mercancías que sean condición de venta y reversiones al vendedor de reventas posteriores. Las adiciones requieren datos objetivos y cuantificables. En Perú, la Decisión 571, art. 6, incorpora transporte, gastos conexos y seguro hasta el lugar de importación. Excluye comisiones de compra, transporte posterior y tributos de importación cuando estén diferenciados del precio; la descarga y manipulación en el lugar de importación se excluyen si se distinguen de los gastos totales de transporte. No dupliques gastos incluidos en el precio comercial.",
+      "diagram": [
+        "PRPP → sumar conceptos procedentes no incluidos",
+        "FOB + gastos hasta lugar de importación",
+        "Excluir conceptos posteriores o no computables"
+      ],
+      "example": "FOB USD 5,000 + flete 500 + seguro 50 + molde atribuible 100 no incluido = USD 5,650.",
+      "error": "Sumar la comisión de compra o repetir flete y seguro ya comprendidos en un CIF.",
+      "impact": "Sobrevaloración o subvaloración de la base aduanera.",
+      "question": "FOB USD 10,000; flete internacional USD 1,200; seguro USD 100; molde atribuible USD 300 no incluido; comisión de venta USD 250 no incluida. Comisión de compra USD 200 y transporte interior posterior USD 180, ambos separados y fuera del FOB. Registra el valor en aduana (USD).",
+      "answer": 11850,
+      "solution": "10,000 + 1,200 + 100 + 300 + 250 = 11,850. No se suman la comisión de compra ni el transporte posterior separado.",
+      "kind": "number",
+      "tip": "Documenta la atribución de cada prestación y la composición del precio antes de agregar gastos.",
+      "curiosity": "El artículo 8.2 permite decisiones nacionales sobre gastos de entrega; la CAN los incorpora en los términos del artículo 6 de la Decisión 571.",
+      "source": "Decisión 571 · arts. 6–7; Acuerdo OMC · Art. 8 y notas",
+      "url": "https://www.sunat.gob.pe/legislacion/aduanera/valoracionadua/normasCAN/Decision-571.pdf"
+    },
+    {
+      "index": 2,
+      "title": "Métodos 2 y 3 · Mercancías Idénticas y Similares (Arts. 2 y 3)",
+      "goal": "Seleccionar antecedentes comparables y aplicar el menor valor válido.",
+      "body": "Agotado el Método 1, se evalúa el valor de transacción de mercancías idénticas (Método 2); solo si no procede se pasa al de similares (Método 3). Las idénticas coinciden en características físicas, calidad y reputación comercial, admitiéndose diferencias menores de aspecto. Las similares poseen materiales y características semejantes, cumplen las mismas funciones y son comercialmente intercambiables. En ambos métodos deben haber sido producidas en el mismo país y exportadas al mismo país de importación en una fecha igual o próxima. Se prioriza el mismo productor; si no hay antecedentes adecuados, puede considerarse otro. Ajusta diferencias acreditadas de nivel comercial, cantidad y, cuando corresponda, transporte y seguro. Si hay más de un valor de transacción válido y comparable en el método aplicable, se utiliza el menor, no un promedio.",
+      "diagram": [
+        "1 descartado → idénticas",
+        "2 descartado → similares",
+        "Comparables ajustados → menor valor válido"
+      ],
+      "example": "Dos valores de transacción de idénticas, ajustados y válidos: USD 9,400 y 9,100. Se aplica USD 9,100.",
+      "error": "Usar una cotización no validada, promediar antecedentes o pasar a similares habiendo idénticas válidas.",
+      "impact": "Sustitución de valor carente de comparabilidad.",
+      "question": "Descartado el Método 1, existen dos antecedentes válidos y comparables de mercancías idénticas del mismo país y momento aproximado: USD 14,800 y USD 14,250. Registra el valor aplicable en USD.",
+      "answer": 14250,
+      "solution": "Se utiliza USD 14,250: el menor de los valores válidos del Método 2.",
+      "kind": "number",
+      "tip": "Guarda el análisis comparativo de país, fecha, productor, nivel comercial, cantidad y ajustes.",
+      "curiosity": "La definición de mercancías idénticas y similares se desarrolla en el artículo 15 del Acuerdo.",
+      "source": "OMC · Arts. 2, 3 y 15; Decisión 571 · arts. 3–4",
+      "url": "https://www.wto.org/english/docs_e/legal_e/cv_e.htm"
+    },
+    {
+      "index": 3,
+      "title": "Métodos 4 y 5 · Deductivo y Reconstruido (Arts. 4, 5 y 6)",
+      "goal": "Diferenciar la deducción desde ventas locales de la reconstrucción desde costos.",
+      "body": "El Método 4 (Art. 5) toma el precio unitario de venta en Perú al que se vende la mayor cantidad total de unidades importadas o idénticas/similares a compradores no vinculados, según las condiciones temporales y de estado de la mercancía del artículo. Deduce las comisiones usuales o beneficios y gastos generales usuales, transporte y seguro internos, y derechos e impuestos correspondientes. El Método 5 (Art. 6) reúne materiales y fabricación, beneficios y gastos generales usuales del productor para exportaciones de mercancías de la misma clase o especie a Perú, y los gastos de entrega computables, como flete y seguro, sin duplicarlos. Solo estos dos métodos pueden invertir su orden a petición del importador (Art. 4 OMC); en Perú se requiere además la aceptación de la Administración Aduanera (Decisión 571, Art. 4). Si el reconstruido no resulta aplicable tras la inversión, se examina el deductivo antes del último recurso.",
+      "diagram": [
+        "Deductivo: venta local − deducciones",
+        "Reconstruido: fabricación + beneficios/gastos + entrega",
+        "4 ↔ 5: solicitud y aceptación de Aduanas"
+      ],
+      "example": "Precio unitario local de USD 100, deducciones acreditadas de 20 por beneficios/gastos, 5 por transporte interno y 10 por tributos: USD 65.",
+      "error": "Confundir la mayor cantidad total con el precio más alto o invertir los métodos unilateralmente.",
+      "impact": "Base de valoración sin sustento y secuencia metodológica incorrecta.",
+      "question": "Método deductivo simplificado: precio unitario de venta en Perú USD 150, deducciones acreditadas por margen/gastos locales USD 32, transporte interno USD 8 y tributos de importación USD 25. Registra el valor en aduana unitario (USD).",
+      "answer": 85,
+      "solution": "150 − 32 − 8 − 25 = 85 USD por unidad.",
+      "kind": "number",
+      "tip": "Verifica la evidencia de ventas a no vinculados y evita duplicar deducciones.",
+      "curiosity": "La Decisión 571, art. 5, contempla el supuesto de mercancías vendidas tras transformación conforme al Art. 5.2 del Acuerdo.",
+      "source": "Decisión 571 · arts. 4–5; Acuerdo OMC · Arts. 4–6",
+      "url": "https://www.sunat.gob.pe/legislacion/aduanera/valoracionadua/normasCAN/Decision-571.pdf"
+    },
+    {
+      "index": 4,
+      "title": "Método 6 · Último Recurso y Prohibiciones (Art. 7)",
+      "goal": "Distinguir flexibilidad razonable de criterios arbitrarios prohibidos.",
+      "body": "Agotados los métodos anteriores, el artículo 7 permite adaptarlos razonablemente con información disponible en el país de importación. Puede ampliarse justificadamente el momento aproximado de exportación, examinar comparables de otro país de producción cuando falten los del mismo país (atendiendo a comparabilidad y desarrollo económico según SUNAT), o usar valores de idénticas/similares ya determinados por los artículos 5 o 6. Prohibiciones del Art. 7.2: precio de venta en el país de importación de mercancías producidas allí; elegir el mayor de dos valores alternativos; precio interno del país exportador; costos de producción distintos de los valores reconstruidos de idénticas o similares conforme al Art. 6; precios de exportación a terceros países; valores mínimos; y valores arbitrarios o ficticios. La flexibilidad no autoriza a saltar métodos ni a adoptar precios de referencia automáticamente.",
+      "diagram": [
+        "Agotar métodos 1–5",
+        "Flexibilizar con evidencia y justificación",
+        "Excluir los siete criterios del Art. 7.2"
+      ],
+      "example": "Sin comparables del mismo momento, se examina una fecha cercana más amplia, con justificación de condiciones de mercado y ajustes sustentados.",
+      "error": "Imponer un valor mínimo o escoger el más alto para aumentar la recaudación.",
+      "impact": "Valoración contraria al Acuerdo y susceptible de controversia.",
+      "question": "Al aplicar el Método del Último Recurso, ¿cuál de los siguientes criterios está expresamente prohibido por el Art. 7.2 del Acuerdo OMC?",
+      "answer": "Elegir el mayor de dos valores posibles",
+      "solution": "El Art. 7.2(b) prohíbe un sistema que acepte el mayor de dos valores alternativos. Las otras opciones son flexibilidades posibles, siempre justificadas.",
+      "kind": "select",
+      "options": [
+        "Ampliar razonablemente el momento aproximado con evidencia",
+        "Elegir el mayor de dos valores posibles",
+        "Examinar comparables de otro país de producción si faltan los del mismo país, con sustento",
+        "Usar valores de idénticas o similares determinados conforme a los Arts. 5 o 6"
+      ],
+      "tip": "Deja constancia de los métodos descartados y de la fuente y comparabilidad de los datos usados.",
+      "curiosity": "La R.S. 102-2026/SUNAT precisa el criterio de referencias de otros países cuando faltan las del mismo origen.",
+      "source": "OMC · Art. 7 y nota interpretativa; DESPA-PE.01.10a · VI.B",
+      "url": "https://www.wto.org/english/docs_e/legal_e/cv_e.htm"
+    },
+    {
+      "index": 5,
+      "title": "Duda Razonable, Medios de Pago y Seguro TPPS (DESPA-PE.01.10a)",
+      "goal": "Sustentar el precio declarado y determinar el seguro computable.",
+      "body": "SUNAT puede generar duda razonable por indicadores de precios u otros factores de riesgo que cuestionen la exactitud del valor declarado. Notifica el sustento y solicita documentación; el importador puede aportar contrato, factura, registros y pruebas financieras. Si se desvirtúa la duda, se mantiene el primer método; si se confirma, se descarta y se examinan los métodos siguientes en orden. La R.S. 102-2026/SUNAT (29/05/2026) actualiza el procedimiento v.7: concilia documentos bancarios (p. ej., orden de transferencia, SWIFT y estado de cuenta) con la operación, importe y partes; SUNAT puede verificar datos con entidades financieras. La falta de póliza no equivale a seguro cero. Si se confirma que la mercancía no está asegurada, se aplica la TPPS según subpartida nacional sobre FOB declarado o ajustado cuando corresponda (VI.D.3). También procede en ciertos seguros globales sin prima individual cuantificable. Usa la TPPS oficial vigente en operaciones reales.",
+      "diagram": [
+        "Indicador de riesgo → notificación → sustento",
+        "Conciliar factura y trazabilidad bancaria",
+        "Sin cobertura → TPPS × FOB aplicable"
+      ],
+      "example": "FOB USD 8,000, flete 800, sin cobertura, tasa didáctica 1.50%: seguro 120; VA = 8,920.",
+      "error": "Declarar seguro cero por no hallar una póliza o tratar el indicador de precios como valor definitivo automático.",
+      "impact": "Seguro omitido o descarte injustificado del valor de transacción.",
+      "question": "FOB USD 12,000; flete internacional USD 1,100. Confirmada la ausencia de cobertura, aplica la tasa TPPS didáctica del ejercicio de 1.50% sobre FOB (USD 180). Sin otros ajustes. Registra el valor en aduana (USD).",
+      "answer": 13280,
+      "solution": "Seguro: 12,000 × 1.50% = 180. VA: 12,000 + 1,100 + 180 = 13,280 USD.",
+      "kind": "number",
+      "tip": "Comprueba cobertura, subpartida, base FOB ajustada si procede y tasa oficial antes de liquidar.",
+      "curiosity": "La acreditación de medios de pago está desarrollada en el literal J de la sección VII del procedimiento modificado en 2026.",
+      "source": "SUNAT · DESPA-PE.01.10a v.7 · VI.D.3 y VII.C, D, J · R.S. 102-2026/SUNAT",
+      "url": "https://www.sunat.gob.pe/legislacion/procedim/despacho/importacion/importac/procEspecif/despa-pe-01-10a.htm"
+    }
+  ],
+  "demos": [
+    {
+      "title": "Identifica el precio",
+      "doc": "invoice",
+      "prompt": "Registra el valor total facturado CIF.",
+      "field": {
+        "key": "a",
+        "label": "Invoice total / Importe CIF (USD)",
+        "expected": 10545,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "El precio facturado incluye transporte y prima."
+    },
+    {
+      "title": "Descompón el precio",
+      "doc": "costs",
+      "prompt": "Registra el FOB de la serie de bicicletas.",
+      "field": {
+        "key": "a",
+        "label": "FOB serie 001 (USD)",
+        "expected": 8000,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "El anexo permite separar el precio comercial."
+    },
+    {
+      "title": "Evita duplicidades",
+      "doc": "costs",
+      "prompt": "Calcula el valor en aduana de los faros sin sumar dos veces los gastos.",
+      "field": {
+        "key": "a",
+        "label": "VA serie 002 (USD)",
+        "expected": 1665,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "1500 + 150 + 15 = 1665 USD."
+    },
+    {
+      "title": "Concilia ambas series",
+      "doc": "costs",
+      "prompt": "Determina el valor en aduana total bajo el supuesto sin otros ajustes.",
+      "field": {
+        "key": "a",
+        "label": "VA total (USD)",
+        "expected": 10545,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "8880 + 1665 = 10545 USD."
+    }
+  ]
+}

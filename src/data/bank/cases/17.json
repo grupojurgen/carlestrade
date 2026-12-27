@@ -1,0 +1,120 @@
+{
+  "id": "17",
+  "area": "Valoración",
+  "title": "Doble facturación y giro paralelo",
+  "client": "ElectroImport Perú S.A.C.",
+  "difficulty": "Experto",
+  "brief": "Audita el borrador de valoración contra la evidencia bancaria. Determina el valor en aduana real, los tributos dejados de pagar y la tipificación principal; no derives el borrador tal como llegó.",
+  "docs": [
+    {
+      "title": "Factura INV-904",
+      "rows": [
+        [
+          "Incoterm",
+          "FOB Shanghái"
+        ],
+        [
+          "Total factura",
+          "USD 10,000"
+        ],
+        [
+          "Cantidad",
+          "2,000 unidades"
+        ],
+        [
+          "Mercancía",
+          "Audífonos bluetooth, 2,000 unidades"
+        ],
+        [
+          "Subpartida nacional referencial",
+          "8518.30.00.00"
+        ],
+        [
+          "Origen",
+          "China"
+        ]
+      ]
+    },
+    {
+      "title": "Borrador de valoración 2026",
+      "rows": [
+        [
+          "Flete internacional",
+          "USD 1,500"
+        ],
+        [
+          "Seguro",
+          "USD 100"
+        ],
+        [
+          "Valor en aduana declarado",
+          "USD 11,600"
+        ],
+        [
+          "Ad valorem",
+          "6%"
+        ],
+        [
+          "IGV + IPM",
+          "15.5% + 2.5%"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Anexo SWIFT MT103",
+      "text": "Dos giros al mismo proveedor: USD 10,000 y USD 15,000 con el concepto \"soporte comercial\". No existe un servicio distinto de la compra de las mercancías que justifique el segundo giro. Precio realmente pagado por las mercancías: USD 25,000 (FOB real). Flete USD 1,500 y seguro USD 100 se mantienen según el borrador."
+    },
+    {
+      "title": "Marco legal del escenario",
+      "text": "Ley N.° 28008, art. 4 (Defraudación de Rentas de Aduana): declarar un valor menor al real para pagar menos tributos configura el delito; en este tipo penal no se aplica el umbral de 4 UIT. R.S. 102-2026/SUNAT citada como referencia didáctica del escenario. Referencia pendiente de revisión por especialista; verificar vigencia normativa."
+    },
+    {
+      "title": "Tasas del ejercicio 2026",
+      "text": "Ad valorem 6% para la subpartida 8518.30.00.00 (tasa general del escenario). IGV 15.5% + IPM 2.5% = 18% sobre el valor en aduana más el ad valorem."
+    }
+  ],
+  "fields": [
+    {
+      "key": "va_real",
+      "label": "Valor en aduana real (USD)",
+      "expected": 26600,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "evasion",
+      "label": "Tributos dejados de pagar (USD)",
+      "expected": 3762,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "riesgo",
+      "label": "Tipificación legal principal",
+      "expected": "Defraudación de Rentas de Aduana (Ley 28008, art. 4)",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "Defraudación de Rentas de Aduana (Ley 28008, art. 4)",
+        "Contrabando por mercancía no declarada (Ley 28008)",
+        "Infracción administrativa por error de declaración (LGA)",
+        "Receptación aduanera (Ley 28008)"
+      ]
+    }
+  ],
+  "solution": "FOB real = 10,000 + 15,000 = 25,000. VA real = 25,000 + 1,500 + 100 = 26,600 (declarado 11,600). Con VA real: ad valorem 6% = 1,596 e IGV/IPM 18% × (26,600 + 1,596) = 5,075.28. Con VA declarado: 696 y 2,213.28. Tributos dejados de pagar = 900 (A/V = 15,000 × 6%) + 2,862 (IGV/IPM = 15,900 × 18%) = USD 3,762. Declarar menos valor para pagar menos tributos tipifica Defraudación de Rentas de Aduana (Ley 28008, art. 4), sin umbral de 4 UIT. No numerar el borrador: retener y escalar al responsable autorizado.",
+  "hint": "Compara lo facturado con lo realmente pagado: el segundo giro es parte del precio.",
+  "action": "Derivar a numeración",
+  "correct": "hold",
+  "event": "El cliente insiste por teléfono: «Todos declaran así, numéralo hoy porque ya corren los días de almacenaje».",
+  "reviewStatus": "Pendiente de revisión por especialista aduanero",
+  "canInspect": false,
+  "requireDataBeforeDecide": true,
+  "impact": {
+    "amount": 3762,
+    "formula": "USD 15,000 × 6% + USD 15,900 × 18%",
+    "description": "Tributos dejados de pagar por el giro paralelo no declarado (ad valorem, IGV e IPM)."
+  }
+}

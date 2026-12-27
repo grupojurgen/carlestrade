@@ -1,0 +1,43 @@
+:root {
+  /* Marca y roles */
+  --brand-900: #102D25;
+  --brand-700: #235C47;
+  --brand-600: #2C6E56;
+  --mint-200: #B6D8C6;
+  --mint-100: #E5F2EB;
+  --gold-500: #BD944A;
+  --gold-300: #E5C17B;
+  --gold-700: #735016;
+  --gold-100: #F6EEDC;
+  --slate-400: #94A3A0;
+
+  /* Superficies y texto */
+  --bg: #F5F7F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #EEF2F0;
+  --border: #DCE4E0;
+  --ink: #172620;
+  --muted: #495954;
+
+  /* Feedback */
+  --ok: #1F8A5B;
+  --ok-bg: #E6F6EE;
+  --warn: #D97706;
+  --warn-bg: #FDF0DC;
+  --err: #B42332;
+  --err-bg: #FBE6E8;
+
+  /* Tipografía */
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Escala y layout */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(16, 45, 37, 0.06);
+  --shadow-md: 0 6px 20px rgba(16, 45, 37, 0.08);
+  --sidebar-w: 248px;
+  --mobile-nav-h: 64px;
+}

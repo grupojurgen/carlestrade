@@ -1,0 +1,130 @@
+{
+  "id": "01",
+  "area": "Valoración",
+  "title": "El precio que no era FOB",
+  "client": "Industrial Pacífico",
+  "difficulty": "Intermedio",
+  "brief": "Audita el borrador antes de derivarlo. El contrato y la factura no incluyen todos los ajustes de valoración.",
+  "docs": [
+    {
+      "title": "Factura INV-482",
+      "rows": [
+        [
+          "Incoterm",
+          "CFR Callao"
+        ],
+        [
+          "Total factura",
+          "USD 13,600"
+        ],
+        [
+          "Cantidad",
+          "1,000 unidades"
+        ],
+        [
+          "Mercancía",
+          "Carcasas protectoras de polipropileno moldeado por inyección, 1,000 piezas"
+        ]
+      ]
+    },
+    {
+      "title": "B/L SHA-821",
+      "rows": [
+        [
+          "Condición",
+          "Freight prepaid"
+        ],
+        [
+          "Peso bruto",
+          "1,250 kg"
+        ]
+      ]
+    },
+    {
+      "title": "Packing list",
+      "rows": [
+        [
+          "Neto",
+          "1,100 kg"
+        ],
+        [
+          "Bruto",
+          "1,250 kg"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Desglose de la factura",
+      "text": "El precio CFR comprende USD 1,600 de transporte internacional."
+    },
+    {
+      "title": "Declaración del comprador",
+      "text": "El comprador entregó gratuitamente al fabricante un molde usado en la producción. Valor atribuible íntegramente a este envío: USD 400. No está incluido en la factura. No existen otros ajustes."
+    },
+    {
+      "title": "Seguro y gastos de destino",
+      "text": "Prima internacional USD 120. Transporte posterior al lugar de importación USD 250, facturado por separado."
+    }
+  ],
+  "fields": [
+    {
+      "key": "fob",
+      "label": "FOB comercial (USD)",
+      "expected": 12000,
+      "initial": 13600,
+      "kind": "number"
+    },
+    {
+      "key": "freight",
+      "label": "Flete internacional (USD)",
+      "expected": 1600,
+      "initial": 1600,
+      "kind": "number"
+    },
+    {
+      "key": "insurance",
+      "label": "Seguro (USD)",
+      "expected": 120,
+      "initial": 120,
+      "kind": "number"
+    },
+    {
+      "key": "adjust",
+      "label": "Ajustes adicionales al valor (USD)",
+      "expected": 400,
+      "initial": 0,
+      "kind": "number"
+    },
+    {
+      "key": "va",
+      "label": "Valor en aduana (USD)",
+      "expected": 14120,
+      "initial": 15320,
+      "kind": "number"
+    },
+    {
+      "key": "gross",
+      "label": "Peso bruto (kg)",
+      "expected": 1250,
+      "initial": 1250,
+      "kind": "number"
+    }
+  ],
+  "solution": "El CFR de 13,600 ya incorpora 1,600 de flete. FOB comercial 12,000; el aporte del comprador atribuible a las mercancías suma 400 al valor de transacción bajo los supuestos del caso. VA = 12,000 + 1,600 + 120 + 400 = 14,120. El transporte posterior separado no integra el VA. Base legal: Acuerdo de Valoración OMC, arts. 1, 8.1.b.ii (moldes aportados por el comprador), 8.2 y nota interpretativa del art. 1; DESPA-PE.01.10a, versión 7. El FOB indicado es comercial, no el valor ajustado.",
+  "hint": "Distingue el precio comercial de los ajustes de valoración y verifica dónde termina el transporte internacional.",
+  "action": "Derivar revisión",
+  "correct": "send",
+  "event": "El cliente pregunta si el precio de la factura basta para valorar.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "criticalFieldLabels": [
+    "Ajustes adicionales al valor (USD)"
+  ],
+  "impact": {
+    "amount": 1200,
+    "formula": "USD 15,320 − 14,120",
+    "description": "Diferencia de valoración del borrador original."
+  }
+}

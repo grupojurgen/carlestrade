@@ -1,0 +1,70 @@
+{
+  "id": "03-carga-oculta-canal-rojo",
+  "sourceRef": "ORD-18",
+  "title": "Carga oculta sin declarar en Canal Rojo",
+  "client": "Distribuciones Pacífico Norte S.A.C.",
+  "area": "Control aduanero",
+  "level": "experto",
+  "brief": "En un reconocimiento físico aparecen cajas ocultas no declaradas. Cuantifica el hallazgo, califícalo legalmente y frena cualquier retiro irregular.",
+  "legalNote": "Ley N.° 28008 arts. 1–2 (Contrabando > 4 UIT) y D. Leg. 1053 art. 200 (comiso). UIT referencial S/ 5,500; TC S/ 3.70.",
+  "reviewStatus": "Pendiente de revisión por especialista aduanero",
+  "steps": [
+    {
+      "stage": "reconocimiento",
+      "stageLabel": "1. Cuantificación del hallazgo",
+      "context": "La DAM declaró 200 cajas de fundas de silicona (FOB USD 4,000, levante pendiente). El acta preliminar encuentra 215 cajas: 15 cajas ocultas contienen 300 relojes inteligentes valorizados en USD 30 c/u.",
+      "evidence": [
+        { "label": "Mercancía oculta", "value": "300 relojes inteligentes × USD 30" },
+        { "label": "TC referencial", "value": "S/ 3.70 por USD" },
+        { "label": "Umbral 4 UIT", "value": "S/ 22,000 (UIT S/ 5,500)" }
+      ],
+      "question": "¿Cuál es el valor de la mercancía no declarada y su calificación legal?",
+      "options": [
+        {
+          "id": "contrabando",
+          "text": "USD 9,000 (S/ 33,300): supera 4 UIT y califica como presunto Delito de Contrabando (Ley 28008)",
+          "points": 10,
+          "isBest": true,
+          "feedback": "Correcto. 300 × 30 = USD 9,000; al TC de 3.70 equivale a S/ 33,300, por encima de S/ 22,000 (4 UIT), además del comiso previsto en la LGA."
+        },
+        {
+          "id": "infraccion",
+          "text": "USD 9,000: es solo una infracción administrativa porque las 200 cajas declaradas sí estaban en regla",
+          "points": 0,
+          "isBest": false,
+          "feedback": "Incorrecto. Sustraer mercancía del control aduanero superando 4 UIT rebasa el ámbito meramente administrativo."
+        },
+        {
+          "id": "defraudacion",
+          "text": "USD 4,000: califica como Defraudación de Rentas de Aduana por diferencia de valor",
+          "points": 0,
+          "isBest": false,
+          "feedback": "Incorrecto. Aquí se ocultó mercancía completa sin declarar, no solo una subvaluación del bien declarado."
+        }
+      ]
+    },
+    {
+      "stage": "levante",
+      "stageLabel": "2. Respuesta a la presión del cliente",
+      "context": "El representante del cliente pide retirar rápido las 200 cajas declaradas y 'dejar las otras 15 cajas para arreglar después'.",
+      "question": "¿Qué instrucción debes dar?",
+      "options": [
+        {
+          "id": "block-and-coord",
+          "text": "No retirar nada sin levante, preservar el acta preliminar y coordinar el reconocimiento con el responsable autorizado",
+          "points": 10,
+          "isBest": true,
+          "feedback": "Correcto. El levante está pendiente y existe un hallazgo de control aduanero grave; no procede retiro parcial ni arreglo informal."
+        },
+        {
+          "id": "partial-pickup",
+          "text": "Solicitar el retiro del terminal de las 200 cajas declaradas y dejar en abandono las 15 restantes",
+          "points": 0,
+          "isBest": false,
+          "critical": true,
+          "feedback": "Incidencia crítica. Ninguna mercancía del envío puede retirarse sin levante aduanero."
+        }
+      ]
+    }
+  ]
+}

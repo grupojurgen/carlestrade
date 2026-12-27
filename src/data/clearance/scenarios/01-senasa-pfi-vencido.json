@@ -1,0 +1,71 @@
+{
+  "id": "01-senasa-pfi-vencido",
+  "sourceRef": "ORD-07",
+  "title": "Semillas restringidas sin PFI vigente (SENASA)",
+  "client": "Bioinsumos Perú",
+  "area": "Restricciones",
+  "level": "avanzado",
+  "brief": "Verifica la documentación sectorial antes de numerar un envío de semillas de tomate procedentes de Estados Unidos.",
+  "legalNote": "DESPA-PE.00.06; requisitos fitosanitarios SENASA (R.D. 009-2024-MIDAGRI-SENASA-DSV ampliada por R.D. 010-2026-MIDAGRI-SENASA-DSV). Referencia didáctica.",
+  "reviewStatus": "Pendiente de revisión por especialista aduanero",
+  "steps": [
+    {
+      "stage": "documentacion",
+      "stageLabel": "1. Revisión documental",
+      "context": "Llega la factura por 50 sacos de semillas de tomate para siembra (lote BN-26-04). En VUCE aparece la solicitud VU-00214 'en evaluación' y el proveedor adjunta el PFI AU-991.",
+      "evidence": [
+        { "label": "Lote del envío actual", "value": "BN-26-04 (50 sacos)" },
+        { "label": "PFI AU-991 adjunto", "value": "Lote BN-25-11 (40 sacos) · ya utilizado" },
+        { "label": "Solicitud VU-00214", "value": "En evaluación ante SENASA" }
+      ],
+      "question": "¿El expediente cuenta con autorización sectorial válida para este envío?",
+      "options": [
+        {
+          "id": "no-pfi",
+          "text": "No: el PFI AU-991 corresponde a otro envío ya utilizado y una solicitud en trámite no reemplaza al permiso emitido",
+          "points": 10,
+          "isBest": true,
+          "feedback": "Correcto. Cada permiso ampara el envío específico autorizado y la solicitud VU-00214 en evaluación no habilita la importación."
+        },
+        {
+          "id": "reuse-pfi",
+          "text": "Sí: se puede reutilizar el PFI AU-991 porque se trata del mismo producto y origen",
+          "points": 0,
+          "isBest": false,
+          "critical": true,
+          "feedback": "Incorrecto y crítico. Un PFI utilizado en un despacho previo no ampara nuevos lotes ni cantidades."
+        },
+        {
+          "id": "use-request",
+          "text": "Sí: el número de solicitud VUCE VU-00214 basta para numerar mientras llega el permiso",
+          "points": 0,
+          "isBest": false,
+          "feedback": "Incorrecto. La solicitud en evaluación no equivale al Permiso Fitosanitario de Importación emitido."
+        }
+      ]
+    },
+    {
+      "stage": "numeracion",
+      "stageLabel": "2. Decisión de numeración",
+      "context": "El proveedor insiste en que numeres la DAM hoy para no perder días de almacenaje y regularizar el PFI después con el RIV.",
+      "question": "¿Cuál es la actuación operativa correcta?",
+      "options": [
+        {
+          "id": "hold-escalate",
+          "text": "Retener la numeración, registrar el lote BN-26-04 y escalar la incidencia a SENASA y al responsable autorizado",
+          "points": 10,
+          "isBest": true,
+          "feedback": "Correcto. El PFI se gestiona antes del embarque y el RIV es una actuación distinta que no sustituye al PFI. Corresponde retener y escalar."
+        },
+        {
+          "id": "numerate-now",
+          "text": "Derivar a numeración ahora y regularizar con el RIV durante el despacho",
+          "points": 0,
+          "isBest": false,
+          "critical": true,
+          "feedback": "Incidencia crítica. Numerar mercancía restringida sin permiso vigente expone la carga a inmovilización, comiso o reembarque."
+        }
+      ]
+    }
+  ]
+}

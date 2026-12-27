@@ -1,0 +1,91 @@
+{
+  "id": "11",
+  "area": "Finanzas Comex",
+  "title": "Documentos bajo crédito",
+  "client": "Exportadora Andina",
+  "difficulty": "Avanzado",
+  "brief": "Audita la presentación al banco con la información del crédito documentario simulado.",
+  "docs": [
+    {
+      "title": "Crédito documentario",
+      "rows": [
+        [
+          "Importe máximo",
+          "USD 20,000"
+        ],
+        [
+          "Último embarque",
+          "15/06/2027"
+        ],
+        [
+          "Destino",
+          "Hamburgo"
+        ],
+        [
+          "Reglas",
+          "UCP 600 incorporadas"
+        ]
+      ]
+    },
+    {
+      "title": "B/L",
+      "rows": [
+        [
+          "Fecha a bordo",
+          "17/06/2027"
+        ],
+        [
+          "Destino",
+          "Hamburgo"
+        ]
+      ]
+    },
+    {
+      "title": "Factura comercial",
+      "rows": [
+        [
+          "Total",
+          "USD 20,500"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correspondencia bancaria",
+      "text": "No hay enmienda aceptada ni tolerancia de importe aplicable en el supuesto. Los USD 20,500 constituyen el importe reclamado en la presentación. UCP 600 art. 18(b): un banco designado actuando como tal, confirmador o emisor puede aceptar una factura superior al crédito si no honra ni negocia por encima del importe permitido. Aquí se reclama el total de USD 20,500."
+    },
+    {
+      "title": "Instrucciones del exportador",
+      "text": "No alterar documentos ni fechas. Comunicar discrepancias y evaluar enmienda válida o aceptación conforme al procedimiento bancario."
+    }
+  ],
+  "fields": [
+    {
+      "key": "days",
+      "label": "Días de embarque posterior al límite",
+      "expected": 2,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "excess",
+      "label": "Exceso sobre importe máximo (USD)",
+      "expected": 500,
+      "initial": "",
+      "kind": "number"
+    }
+  ],
+  "solution": "Embarque posterior en 2 días y exceso de 500 dólares. Gestionar discrepancias antes de presentar como conforme; no alterar fecha real. Base técnica: UCP 600, arts. 14 (examen documental), 16 (discrepancias), 18 (factura), 20 (B/L) y 30 (tolerancias); se aplican las condiciones expresas y los supuestos del crédito. El art. 18(b) permite aceptar una factura superior si no se honra o negocia el exceso; aquí se reclama el exceso y concurre embarque tardío.",
+  "hint": "Compara fechas y el importe reclamado con las condiciones efectivas.",
+  "action": "Presentar como conforme",
+  "correct": "hold",
+  "event": "El exportador solicita presentar los documentos sin revisar las discrepancias.",
+  "canInspect": false,
+  "requireDataBeforeDecide": true,
+  "impact": {
+    "amount": 500,
+    "formula": "USD 20,500 − 20,000",
+    "description": "Importe reclamado por encima del crédito; no implica pérdida automática."
+  }
+}

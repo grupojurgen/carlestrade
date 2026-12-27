@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^\\d{2,}$"
+    },
+    "area": {
+      "type": "string",
+      "minLength": 2
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4
+    },
+    "client": {
+      "type": "string",
+      "minLength": 2
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "Intermedio",
+        "Avanzado",
+        "Experto"
+      ]
+    },
+    "brief": {
+      "type": "string",
+      "minLength": 10
+    },
+    "docs": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 2
+          },
+          "rows": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "ref": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "annexes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 2
+          },
+          "text": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "required": [
+          "title",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fields": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 2
+          },
+          "expected": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "initial": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "number",
+              "select",
+              "code",
+              "text",
+              "rules"
+            ]
+          },
+          "options": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "expected",
+          "initial",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "solution": {
+      "type": "string",
+      "minLength": 10
+    },
+    "hint": {
+      "type": "string",
+      "minLength": 5
+    },
+    "action": {
+      "type": "string",
+      "minLength": 3
+    },
+    "correct": {
+      "type": "string",
+      "enum": [
+        "send",
+        "hold",
+        "inspect"
+      ]
+    },
+    "event": {
+      "type": "string",
+      "minLength": 5
+    },
+    "reviewStatus": {
+      "type": "string"
+    },
+    "canInspect": {
+      "type": "boolean"
+    },
+    "requireDataBeforeDecide": {
+      "type": "boolean"
+    },
+    "criticalFieldLabels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "impact": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 2
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5
+        }
+      },
+      "required": [
+        "amount",
+        "formula",
+        "description"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "area",
+    "title",
+    "client",
+    "difficulty",
+    "brief",
+    "docs",
+    "annexes",
+    "fields",
+    "solution",
+    "hint",
+    "action",
+    "correct",
+    "event",
+    "canInspect",
+    "requireDataBeforeDecide",
+    "impact"
+  ],
+  "additionalProperties": false
+}

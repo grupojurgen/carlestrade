@@ -1,0 +1,21 @@
+{
+  "id": "02-cip-seguro-amplio-aereo",
+  "title": "Envío aéreo con seguro amplio exigido al vendedor",
+  "level": "intermedio",
+  "route": {
+    "origin": "Fráncfort, Alemania",
+    "destination": "Aeropuerto Jorge Chávez, Lima",
+    "mode": "aereo"
+  },
+  "cargo": "Equipos médicos de diagnóstico de alto valor",
+  "scenario": "Un hospital peruano compra equipos por vía aérea. Quiere que el proveedor alemán contrate el flete aéreo hasta Lima y un seguro con cobertura amplia (Cláusula A) por el 110% del valor, aunque el riesgo del tránsito pase al entregarse la carga a la aerolínea en Fráncfort.",
+  "requirements": [
+    "Transporte aéreo (no marítimo)",
+    "Vendedor paga flete principal y contrata seguro obligatorio con cobertura amplia (Cláusula A)",
+    "Despacho de importación a cargo del comprador en Perú"
+  ],
+  "correctCode": "CIP",
+  "explanation": "CIP aplica a cualquier modo de transporte (incluido aéreo) y, desde Incoterms 2020, obliga al vendedor a contratar seguro con cobertura amplia equivalente a Cláusula A del Instituto, normalmente al 110%.",
+  "commonTrap": "Elegir CIF para un envío aéreo: CIF es exclusivo de transporte marítimo y solo exige cobertura mínima (Cláusula C).",
+  "hint": "Descarta primero las reglas exclusivas de transporte marítimo y revisa qué regla exige Cláusula A."
+}

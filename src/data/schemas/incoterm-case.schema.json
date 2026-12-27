@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "basico",
+        "intermedio",
+        "avanzado"
+      ]
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "minLength": 2
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 2
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "maritimo",
+            "aereo",
+            "terrestre",
+            "multimodal"
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "destination",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "cargo": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 20
+    },
+    "requirements": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
+    "correctCode": {
+      "type": "string",
+      "enum": [
+        "EXW",
+        "FCA",
+        "CPT",
+        "CIP",
+        "DAP",
+        "DPU",
+        "DDP",
+        "FAS",
+        "FOB",
+        "CFR",
+        "CIF"
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 20
+    },
+    "commonTrap": {
+      "type": "string",
+      "minLength": 10
+    },
+    "hint": {
+      "type": "string",
+      "minLength": 10
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "level",
+    "route",
+    "cargo",
+    "scenario",
+    "requirements",
+    "correctCode",
+    "explanation",
+    "commonTrap",
+    "hint"
+  ],
+  "additionalProperties": false
+}

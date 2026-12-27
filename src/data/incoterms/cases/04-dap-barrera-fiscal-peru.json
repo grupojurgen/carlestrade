@@ -1,0 +1,21 @@
+{
+  "id": "04-dap-barrera-fiscal-peru",
+  "title": "Proveedor extranjero sin RUC que entrega en destino",
+  "level": "avanzado",
+  "route": {
+    "origin": "Valencia, España",
+    "destination": "Almacén del comprador, Callao",
+    "mode": "multimodal"
+  },
+  "cargo": "Insumos químicos industriales en isotanques",
+  "scenario": "El comprador peruano pide recibir la mercancía en su almacén del Callao con flete y riesgo cubiertos por el vendedor español hasta la llegada. Sin embargo, el vendedor no tiene RUC ni domicilio fiscal en Perú, por lo que no puede actuar como importador ni recuperar el IGV de importación.",
+  "requirements": [
+    "Vendedor asume flete y riesgo hasta la llegada al almacén convenido en Callao",
+    "Comprador asume el despacho de importación, tributos y descarga",
+    "Evitar compromisos fiscales inviables para un proveedor no domiciliado"
+  ],
+  "correctCode": "DAP",
+  "explanation": "DAP permite que el vendedor lleve la carga bajo su riesgo hasta el almacén en destino, dejando el despacho de importación y los tributos (incluyendo IGV recuperable) en manos del comprador peruano con RUC.",
+  "commonTrap": "Pactar DDP sin verificar viabilidad fiscal: en Perú un proveedor extranjero sin RUC no puede numerar como importador regular ni acreditar el crédito fiscal del IGV.",
+  "hint": "Compara quién puede tramitar legalmente la importación ante SUNAT."
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "defaultYear": {
+      "type": "integer",
+      "minimum": 2025,
+      "maximum": 2030
+    },
+    "source": {
+      "type": "string",
+      "minLength": 5
+    },
+    "years": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^\\d{4}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "igv": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "ipm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "combined": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "igv",
+          "ipm",
+          "combined"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "defaultYear",
+    "source",
+    "years"
+  ],
+  "additionalProperties": false
+}

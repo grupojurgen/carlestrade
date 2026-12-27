@@ -1,0 +1,118 @@
+{
+  "id": "15",
+  "area": "Incoterms y costos",
+  "title": "Costo real y flujo de caja",
+  "client": "Comercial del Norte",
+  "difficulty": "Avanzado",
+  "brief": "Separa costo de adquisición de salida de caja para una importación con crédito fiscal recuperable.",
+  "docs": [
+    {
+      "title": "Compra",
+      "rows": [
+        [
+          "FOB",
+          "USD 20,000"
+        ],
+        [
+          "Flete",
+          "USD 1,400"
+        ],
+        [
+          "Seguro",
+          "USD 100"
+        ],
+        [
+          "Unidades vendibles",
+          "1,000"
+        ],
+        [
+          "Mercancía",
+          "Tazones de cocina de polipropileno, reutilizables"
+        ],
+        [
+          "Subpartida nacional referencial",
+          "3924.10.90.00"
+        ],
+        [
+          "Origen",
+          "India · sin preferencia solicitada"
+        ]
+      ]
+    },
+    {
+      "title": "Liquidación validada",
+      "rows": [
+        [
+          "Ad valorem",
+          "USD 1,290"
+        ],
+        [
+          "IGV e IPM pagados",
+          "USD 4,102.20"
+        ],
+        [
+          "Tasa general A/V",
+          "6%"
+        ]
+      ]
+    },
+    {
+      "title": "Gastos locales",
+      "rows": [
+        [
+          "Agencia y terminal netos",
+          "USD 520"
+        ],
+        [
+          "Transporte local neto",
+          "USD 380"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Política contable del escenario",
+      "text": "IGV/IPM pagados en importación totalmente recuperables como crédito fiscal. Los gastos locales indicados no tienen impuestos adicionales en el supuesto. Importador habitual: se asume percepción del IGV 3.5% sobre VA más tributos de importación, sin método de monto fijo ni excepciones. La percepción es pago a cuenta recuperable. Sin mermas, financiamiento ni otros costos. Cálculo didáctico en USD sin redondeo oficial de determinación ni conversión a soles. Todos los conceptos se pagan en el periodo."
+    },
+    {
+      "title": "Extracto de Tratamiento Arancelario (SUNAT)",
+      "text": "3924.10.90.00 — demás vajillas y artículos de mesa o cocina de plástico; A/V general 6%. Fuente: Arancel de Aduanas 2022, D.S. 404-2021-EF, publicado en SUNAT, p. 130. Tasa general base referencial del escenario. Consulta: https://www.sunat.gob.pe/orientacionaduanera/nomenclaturaarancelaria/tratamiento.html"
+    }
+  ],
+  "fields": [
+    {
+      "key": "land",
+      "label": "Costo de inventario total (USD)",
+      "expected": 23690,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "unit",
+      "label": "Costo unitario (USD)",
+      "expected": 23.69,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "cash",
+      "label": "Salida de caja total (USD)",
+      "expected": 28733.43,
+      "initial": "",
+      "kind": "number"
+    }
+  ],
+  "solution": "VA 21,500; costo de inventario 21,500+1,290+520+380=23,690. Unitario 23.69. Base percepción 26,892.20 × 3.5% = 941.23. Salida de caja 27,792.20 + 941.23 = 28,733.43; ni IGV/IPM recuperables ni percepción (pago a cuenta) integran costo bajo los supuestos. Ley 29173; verificar tasas y método aplicable. Base técnica: NIC 2, párr. 11: aranceles, transporte y costos atribuibles integran el costo; impuestos recuperables no. D.S. 404-2021-EF: 3924.10.90.00, A/V 6% × 21,500 = 1,290. IGV/IPM conjunto 18% sobre 22,790 = 4,102.20.",
+  "hint": "Un pago recuperable puede afectar caja sin integrar el inventario.",
+  "action": "Registrar costeo",
+  "correct": "send",
+  "event": "Finanzas necesita conciliar costo y desembolso.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 941.23,
+    "formula": "USD 26,892.20 × 3.5%",
+    "description": "Percepción recuperable que debe contemplarse en caja."
+  }
+}

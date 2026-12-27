@@ -1,0 +1,136 @@
+{
+  "id": "12",
+  "area": "Logística",
+  "title": "Flete barato, entrega cara",
+  "client": "Tecnología del Norte",
+  "difficulty": "Avanzado",
+  "brief": "Selecciona y contrata una ruta que respete plazo, capacidad y presupuesto; compara costo total.",
+  "docs": [
+    {
+      "title": "Orden del cliente",
+      "rows": [
+        [
+          "Carga",
+          "1,200 kg"
+        ],
+        [
+          "Plazo máximo puerta a puerta",
+          "8 días"
+        ],
+        [
+          "Presupuesto máximo",
+          "USD 3,000"
+        ]
+      ]
+    },
+    {
+      "title": "Oferta A",
+      "rows": [
+        [
+          "Tránsito principal",
+          "4 días"
+        ],
+        [
+          "Capacidad",
+          "1,500 kg"
+        ],
+        [
+          "Flete",
+          "USD 1,750"
+        ],
+        [
+          "Recogida y entrega",
+          "USD 600"
+        ]
+      ]
+    },
+    {
+      "title": "Oferta B",
+      "rows": [
+        [
+          "Tránsito principal",
+          "6 días"
+        ],
+        [
+          "Capacidad",
+          "1,500 kg"
+        ],
+        [
+          "Flete",
+          "USD 1,400"
+        ],
+        [
+          "Recogida y entrega",
+          "USD 350"
+        ]
+      ]
+    },
+    {
+      "title": "Oferta C",
+      "rows": [
+        [
+          "Tránsito principal",
+          "3 días"
+        ],
+        [
+          "Capacidad",
+          "1,000 kg"
+        ],
+        [
+          "Flete",
+          "USD 1,100"
+        ],
+        [
+          "Recogida y entrega",
+          "USD 500"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "SLA puerta a puerta",
+      "text": "Recogida y entrega agregan 3 días a cada oferta, sin solapamiento. No se admite fraccionar. No hay otros gastos. Las tres ofertas son comparables bajo estos supuestos."
+    }
+  ],
+  "fields": [
+    {
+      "key": "offer",
+      "label": "Oferta contratada",
+      "expected": "Oferta A",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "Oferta A",
+        "Oferta B",
+        "Oferta C"
+      ]
+    },
+    {
+      "key": "days",
+      "label": "Tiempo total (días)",
+      "expected": 7,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "cost",
+      "label": "Costo total contratado (USD)",
+      "expected": 2350,
+      "initial": "",
+      "kind": "number"
+    }
+  ],
+  "solution": "A: 7 días, capacidad suficiente, costo 2,350. B: 9 días, fuera del plazo; C: 1,000 kg, insuficiente.",
+  "hint": "El tránsito principal no es el tiempo puerta a puerta.",
+  "action": "Contratar transporte",
+  "correct": "send",
+  "event": "El proveedor B ofrece el flete más barato.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 650,
+    "formula": "USD 3,000 − 2,350",
+    "description": "Holgura presupuestaria de la ruta que cumple las restricciones."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "05-inventario-vs-flujo-caja",
+  "sourceRef": "ORD-15",
+  "title": "Costo real de inventario vs. flujo de caja (NIC 2 y percepción)",
+  "level": "avanzado",
+  "taxYear": 2026,
+  "brief": "Separa el costo de adquisición contable (NIC 2) de la salida total de caja cuando IGV, IPM y percepción son recuperables.",
+  "documents": [
+    {
+      "title": "Compra y liquidación",
+      "rows": [
+        ["FOB / Flete / Seguro", "USD 20,000 / 1,400 / 100 (VA: USD 21,500)"],
+        ["Ad valorem (6%)", "USD 1,290"],
+        ["IGV + IPM (18%)", "USD 4,102.20"],
+        ["Unidades vendibles", "1,000"]
+      ]
+    },
+    {
+      "title": "Gastos locales netos",
+      "rows": [
+        ["Agencia y terminal", "USD 520"],
+        ["Transporte local", "USD 380"]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Política contable y percepción",
+      "text": "IGV/IPM totalmente recuperables como crédito fiscal. Importador habitual: percepción del IGV 3.5% sobre VA + tributos de importación (pago a cuenta recuperable). Los gastos locales no tienen impuestos adicionales en el supuesto."
+    }
+  ],
+  "steps": [
+    {
+      "key": "land",
+      "label": "Costo de inventario total NIC 2 (USD)",
+      "kind": "number",
+      "expected": 23690,
+      "formula": "21,500 + 1,290 + 520 + 380",
+      "explanation": "Integran el costo de inventario el VA (21,500), el ad valorem no recuperable (1,290) y los costos atribuibles (520 + 380) = USD 23,690."
+    },
+    {
+      "key": "unit",
+      "label": "Costo unitario (USD)",
+      "kind": "number",
+      "expected": 23.69,
+      "formula": "23,690 / 1,000",
+      "explanation": "Costo unitario = 23,690 / 1,000 unidades = USD 23.69."
+    },
+    {
+      "key": "cash",
+      "label": "Salida de caja total (USD)",
+      "kind": "number",
+      "expected": 28733.43,
+      "formula": "23,690 + 4,102.20 + (26,892.20 × 3.5%)",
+      "explanation": "Base percepción = 21,500 + 1,290 + 4,102.20 = 26,892.20; percepción 3.5% = 941.23. Caja total = 23,690 + 4,102.20 + 941.23 = USD 28,733.43."
+    }
+  ],
+  "hint": "Un impuesto recuperable sale de tu caja hoy, pero no engrosa el costo del inventario.",
+  "summary": "Inventario NIC 2: USD 23,690 (unitario USD 23.69). Percepción 3.5%: USD 941.23. Salida total de caja: USD 28,733.43.",
+  "legalBasis": "NIC 2 párr. 11; Ley N.° 29173 (percepciones del IGV); D.S. 404-2021-EF."
+}

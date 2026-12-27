@@ -1,0 +1,736 @@
+{
+  "caseData": {
+    "id": "IMP-2026-001",
+    "numberingYear": 2026,
+    "seller": "Pacific Cycle Manufacturing Ltd.",
+    "buyer": "CicloAndes Import S.A.C.",
+    "invoice": "PCM-26118",
+    "bl": "SIM-SHA-26118",
+    "packing": "PL-26118",
+    "origin": "China",
+    "port": "Callao",
+    "term": "CIF Callao",
+    "date": "02/12/2026",
+    "ship": "MV Horizonte",
+    "voyage": "SIM-061",
+    "carrier": "Pacific Maritime Training Line",
+    "sellerAddress": "88 Meridian Trade Avenue, Shanghái, China",
+    "sellerPhone": "+86 21 XXXX 2611",
+    "sellerEmail": "export@pacific-cycle.example",
+    "carrierAddress": "16 Harbour Trade Road, Shanghái, China",
+    "carrierPhone": "+86 21 XXXX 9081",
+    "carrierEmail": "docs@pacific-maritime.example",
+    "container": "SIM-40HC-001",
+    "seal": "SIM-9081",
+    "items": [
+      {
+        "sku": "MT-290",
+        "en": "Mountain bicycle, unassembled",
+        "es": "Bicicleta de montaña desmontada, aluminio, aro 29, sin motor",
+        "qty": 100,
+        "unit": 133.2,
+        "boxes": 100,
+        "net": 1700,
+        "gross": 1900,
+        "fob": 12000,
+        "freight": 1200,
+        "insurance": 120,
+        "code": "8712000000",
+        "av": 0.06
+      },
+      {
+        "sku": "LED-D1",
+        "en": "Bicycle dynamo LED light",
+        "es": "Faro LED eléctrico para bicicleta, alimentación por dínamo, sin batería",
+        "qty": 200,
+        "unit": 11.1,
+        "boxes": 10,
+        "net": 80,
+        "gross": 100,
+        "fob": 2000,
+        "freight": 200,
+        "insurance": 20,
+        "code": "8512100000",
+        "av": 0
+      }
+    ]
+  },
+  "stages": [
+    {
+      "name": "Auditoría documental",
+      "sub": "Conciliar documentos antes de preparar el despacho.",
+      "doc": "invoice",
+      "hint": "Compara la cantidad física, los bultos y el peso. Una corrección del B/L debe provenir del transportista.",
+      "fields": [
+        {
+          "key": "qtyA",
+          "label": "Unidades de bicicletas",
+          "expected": 100,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "qtyB",
+          "label": "Unidades de faros",
+          "expected": 200,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "boxes",
+          "label": "Bultos correctos según packing list",
+          "expected": 110,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "gross",
+          "label": "Peso bruto de carga (kg)",
+          "expected": 2000,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "audit",
+          "label": "Actuación ante el B/L preliminar",
+          "expected": "Solicitar corrección al transportista",
+          "kind": "select",
+          "options": [
+            "Aceptar 109 bultos",
+            "Solicitar corrección al transportista",
+            "Modificar el B/L por cuenta propia"
+          ],
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Clasificación arancelaria",
+      "sub": "Analizar naturaleza, presentación y notas legales.",
+      "doc": "technical",
+      "hint": "Una bicicleta completa desmontada no es una colección de partes. Revisa la exclusión de artículos eléctricos del capítulo 85.",
+      "fields": [
+        {
+          "key": "codeA",
+          "label": "Serie 001 · Subpartida nacional",
+          "expected": "8712000000",
+          "kind": "code",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "ruleA",
+          "label": "Serie 001 · Fundamento",
+          "expected": "RGI 1 y 2a · bicicleta completa desmontada",
+          "kind": "select",
+          "options": [
+            "RGI 3b · surtido",
+            "RGI 1 y 2a · bicicleta completa desmontada",
+            "RGI 1 · partes de 87.14"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "codeB",
+          "label": "Serie 002 · Subpartida nacional",
+          "expected": "8512100000",
+          "kind": "code",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "ruleB",
+          "label": "Serie 002 · Fundamento",
+          "expected": "Nota 2 f) Sección XVII + RGI 1 y 6",
+          "kind": "select",
+          "options": [
+            "RGI 1 · accesorios de 87.14",
+            "Nota 2 f) Sección XVII + RGI 1 y 6",
+            "RGI 2a · artículo incompleto"
+          ],
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Valoración aduanera",
+      "sub": "Desglosar el precio CIF sin duplicar flete ni seguro.",
+      "doc": "costs",
+      "hint": "El importe facturado contiene flete y prima. El anexo acredita los componentes en el supuesto; no sumes dos veces.",
+      "fields": [
+        {
+          "key": "fob0",
+          "label": "Serie 001 · FOB (USD)",
+          "expected": 12000,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "freight0",
+          "label": "Serie 001 · Flete (USD)",
+          "expected": 1200,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "ins0",
+          "label": "Serie 001 · Seguro (USD)",
+          "expected": 120,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "va0",
+          "label": "Serie 001 · Valor en aduana (USD)",
+          "expected": 13320,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "fob1",
+          "label": "Serie 002 · FOB (USD)",
+          "expected": 2000,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "freight1",
+          "label": "Serie 002 · Flete (USD)",
+          "expected": 200,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "ins1",
+          "label": "Serie 002 · Seguro (USD)",
+          "expected": 20,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "va1",
+          "label": "Serie 002 · Valor en aduana (USD)",
+          "expected": 2220,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Borrador DAM",
+      "sub": "Registrar datos generales y dos series de mercancías.",
+      "doc": "bl",
+      "hint": "Usa la versión corregida del B/L. La numeración es un acto simulado posterior a la validación.",
+      "fields": [
+        {
+          "key": "buyer",
+          "label": "Dueño o consignatario",
+          "expected": "CicloAndes Import S.A.C.",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "regime",
+          "label": "Régimen",
+          "expected": "10 · Importación para el consumo",
+          "kind": "select",
+          "options": [
+            "40 · Exportación definitiva",
+            "10 · Importación para el consumo",
+            "70 · Depósito aduanero"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "mode",
+          "label": "Modalidad de despacho",
+          "expected": "Anticipado",
+          "kind": "select",
+          "options": [
+            "Diferido",
+            "Urgente",
+            "Anticipado"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "invoice",
+          "label": "Número de factura",
+          "expected": "PCM-26118",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "bl",
+          "label": "Documento de transporte",
+          "expected": "SIM-SHA-26118",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "origin",
+          "label": "País de origen de ambas series",
+          "expected": "China",
+          "kind": "select",
+          "options": [
+            "Perú",
+            "China",
+            "Colombia"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "port",
+          "label": "Puerto de descarga",
+          "expected": "Callao",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": [
+            "Callao, Perú",
+            "Callao Peru"
+          ]
+        },
+        {
+          "key": "term",
+          "label": "Incoterm pactado",
+          "expected": "CIF Callao",
+          "kind": "select",
+          "options": [
+            "FOB Shanghái",
+            "CIF Callao",
+            "CFR Callao"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "damBoxes",
+          "label": "Bultos totales",
+          "expected": 110,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "damGross",
+          "label": "Peso bruto total (kg)",
+          "expected": 2000,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "damNet",
+          "label": "Peso neto total (kg)",
+          "expected": 1780,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "damCode0",
+          "label": "Serie 001 · Subpartida (7.19, sin DV)",
+          "expected": "8712000000",
+          "kind": "code",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "damQty0",
+          "label": "Serie 001 · Cantidad comercial",
+          "expected": 100,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "damVA0",
+          "label": "Serie 001 · Valor en aduana (USD)",
+          "expected": 13320,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "damCode1",
+          "label": "Serie 002 · Subpartida (7.19, sin DV)",
+          "expected": "8512100000",
+          "kind": "code",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "damQty1",
+          "label": "Serie 002 · Cantidad comercial",
+          "expected": 200,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "damVA1",
+          "label": "Serie 002 · Valor en aduana (USD)",
+          "expected": 2220,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Liquidación tributaria",
+      "sub": "Calcular derechos, IGV e IPM por serie para 2026.",
+      "doc": "tariff",
+      "hint": "Tasa general A/V por serie, sin preferencia solicitada. Base simplificada VA + A/V; IGV 15.5%, IPM 2.5%. Calcula por serie a dos decimales. RECA-PG.03: determinación en USD enteros por tipo de tributo. Percepción fuera del ejercicio; Ley 29173 y D.S. 104-2026-EF (método de monto fijo para mercancías sensibles al fraude).",
+      "fields": [
+        {
+          "key": "av0",
+          "label": "Serie 001 · A/V (USD)",
+          "expected": 799.2,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "igv0",
+          "label": "Serie 001 · IGV (USD)",
+          "expected": 2188.48,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "ipm0",
+          "label": "Serie 001 · IPM (USD)",
+          "expected": 352.98,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "av1",
+          "label": "Serie 002 · A/V (USD)",
+          "expected": 0,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "igv1",
+          "label": "Serie 002 · IGV (USD)",
+          "expected": 344.1,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "ipm1",
+          "label": "Serie 002 · IPM (USD)",
+          "expected": 55.5,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "taxTotal",
+          "label": "Total parcial evaluado (USD)",
+          "expected": 3740.26,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Control y cierre",
+      "sub": "Derivar la operación y gestionar el canal asignado en el ejercicio.",
+      "doc": "control",
+      "hint": "En despacho anticipado, el canal se asigna con la numeración. La autoridad otorga el levante, no el auxiliar.",
+      "fields": [
+        {
+          "key": "send",
+          "label": "Actuación del auxiliar",
+          "expected": "Derivar al despachador autorizado para numeración simulada",
+          "kind": "select",
+          "options": [
+            "Numerar con credenciales reales",
+            "Derivar al despachador autorizado para numeración simulada",
+            "Autorizar el retiro directamente"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "channel",
+          "label": "Canal naranja asignado en el escenario",
+          "expected": "Atender revisión documentaria",
+          "kind": "select",
+          "options": [
+            "Retirar inmediatamente",
+            "Atender revisión documentaria",
+            "Ejecutar reconocimiento físico obligatorio por canal rojo"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "release",
+          "label": "Antes de coordinar retiro",
+          "expected": "Verificar levante y formalidades pendientes",
+          "kind": "select",
+          "options": [
+            "Autorizar levante como auxiliar",
+            "Verificar levante y formalidades pendientes",
+            "Retirar solo con factura"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "digital",
+          "label": "Documentación sustentatoria de DAM anticipada / canal naranja",
+          "expected": "Transmitir documentos digitalizados legibles asociados a la DAM",
+          "kind": "select",
+          "options": [
+            "Conservar documentos sin transmitir",
+            "Transmitir documentos digitalizados legibles asociados a la DAM",
+            "Presentar solo factura impresa"
+          ],
+          "hint": ""
+        }
+      ]
+    }
+  ],
+  "workshop": [
+    {
+      "name": "Commercial Invoice / Factura comercial",
+      "doc": "invoice",
+      "fields": [
+        {
+          "key": "seller",
+          "label": "Seller / Vendedor",
+          "expected": "Pacific Cycle Manufacturing Ltd.",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "buyer",
+          "label": "Buyer / Comprador",
+          "expected": "CicloAndes Import S.A.C.",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "invoice",
+          "label": "Invoice No. / Número de factura",
+          "expected": "PCM-26118",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "term",
+          "label": "Incoterm / Condición de entrega",
+          "expected": "CIF Callao",
+          "kind": "select",
+          "options": [
+            "FOB Shanghái",
+            "CIF Callao",
+            "CFR Callao"
+          ],
+          "hint": ""
+        },
+        {
+          "key": "qtyA",
+          "label": "Quantity / Cantidad MT-290",
+          "expected": 100,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "priceA",
+          "label": "Unit price / Precio unitario CIF MT-290 (USD)",
+          "expected": 133.2,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "qtyB",
+          "label": "Quantity / Cantidad LED-D1",
+          "expected": 200,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "priceB",
+          "label": "Unit price / Precio unitario CIF LED-D1 (USD)",
+          "expected": 11.1,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "total",
+          "label": "Invoice total / Total factura (USD)",
+          "expected": 15540,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Packing List / Lista de empaque",
+      "doc": "packing",
+      "fields": [
+        {
+          "key": "ref",
+          "label": "Invoice reference / Factura de referencia",
+          "expected": "PCM-26118",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "boxesA",
+          "label": "Cartons / Cajas MT-290",
+          "expected": 100,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "boxesB",
+          "label": "Cartons / Cajas LED-D1",
+          "expected": 10,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "net",
+          "label": "Net weight / Peso neto (kg)",
+          "expected": 1780,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "gross",
+          "label": "Gross weight / Peso bruto (kg)",
+          "expected": 2000,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "boxes",
+          "label": "Total packages / Bultos totales",
+          "expected": 110,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "name": "Shipping Instructions / Instrucciones de embarque",
+      "doc": "bl",
+      "fields": [
+        {
+          "key": "shipper",
+          "label": "Shipper / Embarcador",
+          "expected": "Pacific Cycle Manufacturing Ltd.",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "consignee",
+          "label": "Consignee / Consignatario",
+          "expected": "CicloAndes Import S.A.C.",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": []
+        },
+        {
+          "key": "pol",
+          "label": "Port of loading / Puerto de embarque",
+          "expected": "Shanghái",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": [
+            "Shanghái, China",
+            "Shanghai",
+            "Shanghai, China"
+          ]
+        },
+        {
+          "key": "pod",
+          "label": "Port of discharge / Puerto de descarga",
+          "expected": "Callao",
+          "kind": "text",
+          "options": [],
+          "hint": "",
+          "accept": [
+            "Callao, Perú"
+          ]
+        },
+        {
+          "key": "boxes",
+          "label": "Packages / Bultos",
+          "expected": 110,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "gross",
+          "label": "Gross weight / Peso bruto (kg)",
+          "expected": 2000,
+          "kind": "number",
+          "options": [],
+          "hint": ""
+        },
+        {
+          "key": "freight",
+          "label": "Freight terms / Condición del flete",
+          "expected": "Prepaid / Pagado",
+          "kind": "select",
+          "options": [
+            "Collect / Por cobrar",
+            "Prepaid / Pagado"
+          ],
+          "hint": ""
+        }
+      ]
+    }
+  ]
+}

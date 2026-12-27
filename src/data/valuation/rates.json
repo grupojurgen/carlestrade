@@ -1,0 +1,11 @@
+{
+  "defaultYear": 2026,
+  "source": "Ley N.° 32387 · Transición gradual de tasas IGV e IPM (tasa conjunta general: 18%)",
+  "years": {
+    "2025": { "igv": 16, "ipm": 2, "combined": 18 },
+    "2026": { "igv": 15.5, "ipm": 2.5, "combined": 18 },
+    "2027": { "igv": 15, "ipm": 3, "combined": 18 },
+    "2028": { "igv": 14.5, "ipm": 3.5, "combined": 18 },
+    "2029": { "igv": 14, "ipm": 4, "combined": 18 }
+  }
+}

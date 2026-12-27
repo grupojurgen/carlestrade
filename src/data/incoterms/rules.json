@@ -1,0 +1,247 @@
+{
+  "standard": "Incoterms® 2020 (ICC)",
+  "rules": [
+    {
+      "code": "EXW",
+      "name": "Ex Works / En fábrica",
+      "group": "E",
+      "mode": "multimodal",
+      "deliveryPoint": "Mercancía a disposición del comprador, sin cargar, en lugar convenido.",
+      "customs": {
+        "export": "buyer",
+        "import": "buyer",
+        "summary": "Comprador / comprador"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Posible, pero FCA facilita la exportación y carga en origen.",
+      "officeTrap": "El vendedor puede carecer de evidencia de exportación para beneficios como Drawback; verifica quién puede tramitar el despacho.",
+      "matrix": {
+        "cost": ["V", "C", "C", "C", "C", "C", "C", "C"],
+        "risk": ["E", "C", "N", "C", "C", "N", "C", "C"]
+      }
+    },
+    {
+      "code": "FCA",
+      "name": "Free Carrier / Franco transportista",
+      "group": "F",
+      "mode": "multimodal",
+      "deliveryPoint": "En instalaciones del vendedor: cargada en vehículo del comprador; en otro lugar: en vehículo del vendedor, lista para descargar al transportista designado.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Preferente si se entrega el contenedor al transportista antes de cargar a bordo.",
+      "officeTrap": "Desde 2020 se puede pactar instrucción al transportista del comprador para emitir B/L a bordo al vendedor.",
+      "matrix": {
+        "cost": ["V", "P", "V", "C", "C", "C", "C", "C"],
+        "risk": ["V", "E", "N", "C", "C", "N", "C", "C"]
+      }
+    },
+    {
+      "code": "CPT",
+      "name": "Carriage Paid To / Transporte pagado hasta",
+      "group": "C",
+      "mode": "multimodal",
+      "deliveryPoint": "Al entregar al transportista contratado, normalmente el primero si no se pacta otro punto.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Adecuado para contenedores y transporte multimodal.",
+      "officeTrap": "El flete se paga hasta destino, pero el riesgo puede haber pasado en origen.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "V", "C", "P", "P"],
+        "risk": ["V", "E", "N", "C", "C", "N", "C", "C"]
+      }
+    },
+    {
+      "code": "CIP",
+      "name": "Carriage and Insurance Paid To / Transporte y seguro pagados hasta",
+      "group": "C",
+      "mode": "multimodal",
+      "deliveryPoint": "Al entregar al transportista en el punto acordado, normalmente el primero.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": true,
+        "coverage": "Cláusula A o equivalente, salvo pacto diferente; cobertura amplia con exclusiones (normalmente 110%)."
+      },
+      "containersNote": "Adecuado para contenedor, aéreo o multimodal.",
+      "officeTrap": "No confundir cobertura amplia con seguro sin exclusiones; normalmente 110% del precio contractual.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "V", "C", "P", "P"],
+        "risk": ["V", "E", "N", "C", "C", "N", "C", "C"]
+      }
+    },
+    {
+      "code": "DAP",
+      "name": "Delivered at Place / Entregada en lugar",
+      "group": "D",
+      "mode": "multimodal",
+      "deliveryPoint": "En destino convenido, sobre medio de transporte, lista para descargar.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Adecuado para entrega en almacén o terminal.",
+      "officeTrap": "Descarga y despacho de importación normalmente a cargo del comprador.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "V", "C", "V", "P"],
+        "risk": ["V", "V", "N", "V", "V", "N", "E", "C"]
+      }
+    },
+    {
+      "code": "DPU",
+      "name": "Delivered at Place Unloaded / Entregada en lugar descargada",
+      "group": "D",
+      "mode": "multimodal",
+      "deliveryPoint": "En destino convenido, una vez descargada.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Adecuado si el vendedor controla la descarga en destino.",
+      "officeTrap": "Única regla que exige descarga de entrega por el vendedor; verifica capacidad y permisos.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "V", "C", "V", "V"],
+        "risk": ["V", "V", "N", "V", "V", "N", "V", "E"]
+      }
+    },
+    {
+      "code": "DDP",
+      "name": "Delivered Duty Paid / Entregada derechos pagados",
+      "group": "D",
+      "mode": "multimodal",
+      "deliveryPoint": "En destino convenido, sobre medio de transporte, lista para descargar.",
+      "customs": {
+        "export": "seller",
+        "import": "seller",
+        "summary": "Vendedor / vendedor"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Puede utilizarse si el vendedor puede cumplir importación y obligaciones fiscales.",
+      "officeTrap": "En Perú el proveedor extranjero sin RUC ni estructura habilitada puede no poder actuar como importador; evalúa DAP.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "V", "V", "V", "P"],
+        "risk": ["V", "V", "N", "V", "V", "N", "E", "C"]
+      }
+    },
+    {
+      "code": "FAS",
+      "name": "Free Alongside Ship / Franco al costado del buque",
+      "group": "F",
+      "mode": "maritime",
+      "deliveryPoint": "Al colocar mercancía al costado del buque designado en puerto de origen.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Usual en granel o carga entregada al costado; no preferente para contenedor en terminal.",
+      "officeTrap": "No confundir al costado con cargado a bordo.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "C", "C", "C", "C", "C"],
+        "risk": ["V", "V", "N", "E", "C", "C", "N", "C", "C"]
+      }
+    },
+    {
+      "code": "FOB",
+      "name": "Free On Board / Franco a bordo",
+      "group": "F",
+      "mode": "maritime",
+      "deliveryPoint": "Cuando mercancía está a bordo del buque designado en puerto de embarque.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Si el contenedor se entrega en terminal antes de estar a bordo, considerar FCA.",
+      "officeTrap": "No confundir recepción del terminal con entrega FOB.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "C", "C", "C", "C"],
+        "risk": ["V", "V", "N", "E", "C", "N", "C", "C"]
+      }
+    },
+    {
+      "code": "CFR",
+      "name": "Cost and Freight / Costo y flete",
+      "group": "C",
+      "mode": "maritime",
+      "deliveryPoint": "Cuando mercancía está a bordo del buque en puerto de origen.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": false,
+        "coverage": "No exigido"
+      },
+      "containersNote": "Marítimo; CPT suele ser más apropiado para entrega anterior al embarque.",
+      "officeTrap": "El vendedor paga flete hasta puerto de destino, no conserva el riesgo durante travesía.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "V", "C", "C", "P"],
+        "risk": ["V", "V", "N", "E", "C", "N", "C", "C"]
+      }
+    },
+    {
+      "code": "CIF",
+      "name": "Cost Insurance and Freight / Costo, seguro y flete",
+      "group": "C",
+      "mode": "maritime",
+      "deliveryPoint": "Cuando mercancía está a bordo del buque en puerto de origen.",
+      "customs": {
+        "export": "seller",
+        "import": "buyer",
+        "summary": "Vendedor / comprador"
+      },
+      "insurance": {
+        "required": true,
+        "coverage": "Cláusula C o equivalente, salvo pacto de cobertura superior; normalmente 110%."
+      },
+      "containersNote": "Marítimo; para contenedor entregado antes de embarque, considerar CIP.",
+      "officeTrap": "Cláusula C es cobertura mínima de riesgos nombrados; no equivale a Cláusula A.",
+      "matrix": {
+        "cost": ["V", "V", "V", "V", "V", "C", "C", "P"],
+        "risk": ["V", "V", "N", "E", "C", "N", "C", "C"]
+      }
+    }
+  ]
+}

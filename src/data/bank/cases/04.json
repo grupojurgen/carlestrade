@@ -1,0 +1,95 @@
+{
+  "id": "04",
+  "area": "Clasificación",
+  "title": "Desarmado no es parte, y la Nota manda",
+  "client": "CicloAndes Import S.A.C.",
+  "difficulty": "Avanzado",
+  "brief": "Clasifica dos referencias independientes según su naturaleza, presentación y notas legales. Registra el código nacional y el fundamento de cada una.",
+  "docs": [
+    {
+      "title": "Factura CA-408",
+      "rows": [
+        [
+          "Referencia A",
+          "MT-290 / Kit de piezas para bicicleta aro 29\" (en caja individual)"
+        ],
+        [
+          "Referencia B",
+          "LED-B2 / Accesorios de bicicleta — set de faros LED recargables"
+        ],
+        [
+          "Presentación",
+          "Cada referencia viene embalada y facturada por separado (no forman surtido)"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Ficha técnica A",
+      "text": "Bicicleta de montaña de aluminio aro 29\" sin motor, enviada completamente desarmada en caja para ahorro de flete; incluye cuadro, horquilla, ruedas, frenos, transmisión, manubrio y sillín completos. Solo requiere ensamblaje."
+    },
+    {
+      "title": "Ficha técnica B",
+      "text": "Faros eléctricos recargables LED delantero y posterior, diseñados exclusivamente para fijarse al manubrio y tija de bicicletas; importados aparte."
+    },
+    {
+      "title": "Extracto del Arancel de Aduanas 2022 (D.S. 404-2021-EF)",
+      "text": "Extracto didáctico resumido · D.S. 404-2021-EF (no exhaustivo).\nNota 2 f) de Sección XVII: los materiales y aparatos eléctricos del capítulo 85 quedan excluidos del concepto de partes o accesorios, aun si se identifican con el material de transporte.\n87.12 / 8712.00.00.00: bicicletas y otros velocípedos sin motor.\n87.14: partes y accesorios de vehículos 87.11 a 87.13.\n- 8714.10: de motocicletas\n- 8714.20.00.00: de sillas de ruedas y demás vehículos para inválidos\n- Los demás:\n  -- 8714.91.00.00: cuadros, horquillas y partes\n  -- 8714.95.00.00: sillines\n  -- 8714.96.00.00: pedales, mecanismos de pedal y partes\n  -- 8714.99.00.00: los demás\n85.12: alumbrado y señalización eléctricos de velocípedos o vehículos automóviles, entre otros aparatos.\n- 8512.10.00.00: alumbrado o señalización visual para bicicletas\n- 8512.20: los demás aparatos de alumbrado o señalización visual\n40.11: neumáticos nuevos de caucho.\n- 4011.50.00.00: de los tipos utilizados en bicicletas.\nRGI 1: textos de partidas y notas legales; 2a: artículo completo desmontado o incompleto con carácter esencial; 3b: carácter esencial de mezclas, compuestos o surtidos cuando 3a no resuelve; 6: textos y notas de subpartidas del mismo nivel.\nFuente: https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf"
+    }
+  ],
+  "fields": [
+    {
+      "key": "a",
+      "label": "Subpartida nacional A (10 dígitos)",
+      "expected": "8712000000",
+      "initial": "",
+      "kind": "code"
+    },
+    {
+      "key": "ruleA",
+      "label": "Sustento legal A",
+      "expected": "RGI 1 y 2a · alcance de la partida",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "RGI 1 y 6 · clasificación como parte",
+        "RGI 3b · carácter esencial",
+        "RGI 2b · asociación de materias",
+        "RGI 1 y 2a · alcance de la partida"
+      ]
+    },
+    {
+      "key": "b",
+      "label": "Subpartida nacional B (10 dígitos)",
+      "expected": "8512100000",
+      "initial": "",
+      "kind": "code"
+    },
+    {
+      "key": "ruleB",
+      "label": "Sustento legal B",
+      "expected": "Nota 2 f) Sección XVII y RGI 1 y 6",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "RGI 1 y 6 · alcance de 87.14",
+        "RGI 2a · alcance de presentación",
+        "RGI 3b · carácter esencial",
+        "Nota 2 f) Sección XVII y RGI 1 y 6"
+      ]
+    }
+  ],
+  "solution": "A: 8712.00.00.00. RGI 1 y 2a: se presenta una bicicleta completa desmontada, no partes sueltas de 87.14. B: 8512.10.00.00. La Nota 2 f) de la Sección XVII excluye los aparatos eléctricos del capítulo 85; RGI 1 y 6 conducen a 85.12 y a la subpartida específica para bicicletas. Las referencias independientes no constituyen un surtido. Fuente: D.S. 404-2021-EF, RGI y Sección XVII. La partida 85.13 comprende lámparas portátiles concebidas para funcionar con su propia fuente de energía, no el alumbrado específicamente diseñado para bicicletas de 85.12.",
+  "hint": "Comprueba si la referencia A constituye un artículo completo desmontado y lee las exclusiones de la Sección XVII antes de clasificar B.",
+  "action": "Registrar clasificación",
+  "correct": "send",
+  "event": "El proveedor declara ambas referencias como repuestos. Revisa la presentación de A y la exclusión legal de B.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 50,
+    "formula": "2 referencias × USD 25",
+    "description": "Revisión documental adicional; tarifa interna supuesta por referencia."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "05",
+  "area": "Tributación",
+  "title": "Liquidación con dos series",
+  "client": "Importadora del Sur",
+  "difficulty": "Avanzado",
+  "brief": "Audita la liquidación de dos series para una importación numerada el 10/12/2026. El sistema anterior conserva parámetros de otro periodo.",
+  "docs": [
+    {
+      "title": "Declaración · serie 001",
+      "rows": [
+        [
+          "Mercancía",
+          "Platos reutilizables de polipropileno"
+        ],
+        [
+          "Subpartida nacional",
+          "3924.10.90.00"
+        ],
+        [
+          "Origen",
+          "India"
+        ],
+        [
+          "Valor en aduana",
+          "USD 12,500"
+        ],
+        [
+          "Preferencia",
+          "No solicitada"
+        ]
+      ]
+    },
+    {
+      "title": "Declaración · serie 002",
+      "rows": [
+        [
+          "Mercancía",
+          "Baldes de plástico para limpieza doméstica, sin escurridor"
+        ],
+        [
+          "Subpartida nacional",
+          "3924.90.00.00"
+        ],
+        [
+          "Origen",
+          "Colombia"
+        ],
+        [
+          "Valor en aduana",
+          "USD 7,500"
+        ],
+        [
+          "Acuerdo solicitado",
+          "Comunidad Andina (CAN)"
+        ]
+      ]
+    },
+    {
+      "title": "Liquidación anterior",
+      "rows": [
+        [
+          "IGV",
+          "USD 3,320"
+        ],
+        [
+          "IPM",
+          "USD 415"
+        ],
+        [
+          "Total tributos",
+          "USD 4,485"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Ficha de liquidación",
+      "text": "Expediente simulado: certificado de origen CAN válido para serie 002; fabricada en Colombia exclusivamente con materiales originarios de la CAN y expedida directamente desde Colombia. La serie 001 no solicita preferencia. Ambas gravadas por IGV e IPM. Liquidación parcial: no se calcula percepción; no hay ISC ni otros conceptos en el ejercicio. Base IGV/IPM: valor en aduana más derecho ad valorem."
+    },
+    {
+      "title": "Parámetros por año · Ley 32387",
+      "text": "2025: IGV 16%, IPM 2%. 2026: IGV 15.5%, IPM 2.5%. 2027: IGV 15%, IPM 3%. Tasa conjunta general: 18%."
+    },
+    {
+      "title": "Extracto de Tratamiento Arancelario (SUNAT)",
+      "text": "3924.10.90.00 — demás vajillas y artículos de mesa o cocina de plástico: A/V general 6%. 3924.90.00.00 — demás artículos domésticos de plástico: A/V general 6%. Fuente: Arancel de Aduanas 2022, D.S. 404-2021-EF, publicado en SUNAT, p. 130. Tasa general base referencial del escenario. Consulta: https://www.sunat.gob.pe/orientacionaduanera/nomenclaturaarancelaria/tratamiento.html CAN: liberación arancelaria del 100% para mercancías originarias que cumplen los requisitos (Decisión 416; https://www.acuerdoscomerciales.gob.pe/en_vigencia/comunidad_andina/Preguntas_Frecuentes.html)."
+    }
+  ],
+  "fields": [
+    {
+      "key": "av1",
+      "label": "Ad valorem serie 001 (USD)",
+      "expected": 750,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "av2",
+      "label": "Ad valorem serie 002 (USD)",
+      "expected": 0,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "base",
+      "label": "Base conjunta IGV/IPM (USD)",
+      "expected": 20750,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "igv",
+      "label": "IGV total (USD)",
+      "expected": 3216.25,
+      "initial": 3320,
+      "kind": "number"
+    },
+    {
+      "key": "ipm",
+      "label": "IPM total (USD)",
+      "expected": 518.75,
+      "initial": 415,
+      "kind": "number"
+    },
+    {
+      "key": "total",
+      "label": "Total de tributos (USD)",
+      "expected": 4485,
+      "initial": 4485,
+      "kind": "number"
+    }
+  ],
+  "solution": "AV: 750 + 0; base 20,750; IGV 3,216.25; IPM 518.75; total 4,485. La suma anterior es correcta por casualidad: distribuye mal IGV/IPM. Tasas SUNAT 2026, Ley 32387. Base legal: D.S. 404-2021-EF, p. 130; Programa de Liberación de la CAN y Decisión 416 para la serie colombiana; TUO Ley del IGV, art. 13.e, y Ley 32387 para la composición 2026. La serie india conserva A/V general del 6%; la colombiana aplica 0% preferencial por origen acreditado. No incluye percepción.",
+  "hint": "Comprueba la fecha de numeración, la preferencia por serie y la base de ambos impuestos.",
+  "action": "Registrar liquidación",
+  "correct": "send",
+  "event": "El liquidador anterior asegura que el total coincide; verifica cada concepto.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 103.75,
+    "formula": "USD 3,320 − 3,216.25",
+    "description": "Importe de IGV a reclasificar; no es un ahorro tributario."
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "log",
+  "name": "Costos y logística internacional",
+  "area": "Logística",
+  "originals": [
+    "12",
+    "14",
+    "15",
+    "10"
+  ],
+  "goal": "Evaluar restricciones de capacidad, plazo y costo antes de comprometer una operación.",
+  "guides": [
+    "Consulta límites físicos o SLA y costos adicionales.",
+    "Primero comprueba restricciones; usa unidades homogéneas y costo total.",
+    "Calcula capacidad/plazo/costo de cada alternativa, descarta incumplimientos y registra el plan viable."
+  ],
+  "ref": {
+    "source": "ICC · Incoterms® 2020 (contexto contractual)",
+    "url": "https://library.iccwbo.org/clp/clp-incoterms.htm?AGENT=ICC_FIN",
+    "scope": "Restricciones de estiba y márgenes son supuestos del ejercicio, no normas universales."
+  },
+  "lessons": [
+    {
+      "index": 0,
+      "title": "Estiba: peso y altura",
+      "goal": "Determinar la capacidad de un pallet con patrón autorizado.",
+      "body": "La capacidad no depende solo del volumen. Un patrón de cajas por capa debe estar validado y no exceder la base; la altura total incluye el pallet. El peso bruto incluye tara y cajas. Usa la restricción más exigente y redondea hacia abajo la capacidad; el número de pallets necesarios se redondea hacia arriba.",
+      "diagram": [
+        "Altura útil = límite − base",
+        "Peso útil = límite − tara",
+        "Capacidad = restricción más exigente"
+      ],
+      "example": "Pallet 150 mm, límite 1,150 mm, caja 250 mm: 4 capas. Con 8 cajas/capa y peso suficiente: 32 cajas.",
+      "error": "Ignorar la altura del pallet o redondear capacidad hacia arriba.",
+      "impact": "Plan físicamente inviable.",
+      "question": "Pedido de 205 cajas; capacidad validada 32 por pallet. Registra pallets necesarios.",
+      "answer": 7,
+      "solution": "ceil(205/32) = 7.",
+      "kind": "number",
+      "tip": "Valida patrón, tara, altura y peso con almacén; no confundas carga bruta con VGM.",
+      "curiosity": "Desde el 1 de julio de 2016 SOLAS exige verificar la masa bruta del contenedor lleno antes de cargarlo en el buque.",
+      "source": "OMI · VGM",
+      "url": "https://www.imo.org/en/mediacentre/hottopics/pages/container-default.aspx"
+    },
+    {
+      "index": 1,
+      "title": "Costo puerta a puerta y margen",
+      "goal": "Diferenciar flete, costo integral y margen.",
+      "body": "El tránsito principal no equivale al plazo total: agrega recogida, entrega y otros tiempos no solapados según la oferta. Primero descarta alternativas que incumplen capacidad o plazo, después compara costos totales. En cotización, margen sobre venta es (precio−costo)/precio; recargo usa costo como base.",
+      "diagram": [
+        "Capacidad y plazo → restricciones",
+        "Costo total → comparación",
+        "Margen → base precio de venta"
+      ],
+      "example": "Costo 8,000 y margen 20%: precio 10,000, no 9,600.",
+      "error": "Seleccionar el flete menor sin comprobar restricciones.",
+      "impact": "Incumplimiento del servicio o margen inferior al pactado.",
+      "question": "Costo atribuible USD 9,600, margen sobre venta 20%. Registra precio.",
+      "answer": 12000,
+      "solution": "9,600 / 0.80 = 12,000.",
+      "kind": "number",
+      "tip": "Compara ofertas puerta a puerta con los mismos límites y solicita desglose de gastos.",
+      "curiosity": "El 26 de abril de 1956 el Ideal-X de Malcom McLean inició su viaje de Newark a Houston con 58 contenedores, un hito de la contenerización moderna.",
+      "source": "Smithsonian · historia del contenedor",
+      "url": "https://www.smithsonianmag.com/innovation/shipping-container-idea-before-time-180963730/"
+    },
+    {
+      "index": 2,
+      "title": "FCL, LCL, peso tasable y sobreestadías",
+      "goal": "Comparar costos según modalidad y uso de equipo.",
+      "body": "FCL reserva contenedor; LCL consolida carga con otros embarques. LCL suele cotizar W/M: mayor de toneladas o m³ según tarifa. Aéreo suele usar cm³/6,000 y courier puede usar cm³/5,000; confirma contrato, redondeos y mínimos. Peso tasable es el mayor de real y volumétrico. Demurrage suele referir a equipo dentro del terminal fuera de plazo libre; detention, fuera del terminal. Verifica definiciones y tarifa de naviera.",
+      "diagram": [
+        "FCL / LCL → equipo completo o consolidado",
+        "Aéreo → máx. real y volumétrico",
+        "Demurrage / detention → ubicación y plazo"
+      ],
+      "example": "Caja 60×40×50 cm: 20 kg volumétricos con divisor 6,000; si pesa 15 kg, se tarifa 20.",
+      "error": "Usar peso real sin revisar volumen o confundir días libres.",
+      "impact": "Sobrecostos y cotización deficiente.",
+      "question": "4 cajas de 60 × 50 × 40 cm; 18 kg reales por caja; divisor 6,000. Peso tasable total kg:",
+      "answer": 80,
+      "solution": "4 × 120,000 / 6,000 = 80 kg; real 72 kg, se usa el mayor.",
+      "kind": "number",
+      "tip": "Solicita tarifa, divisor, mínimos y días libres por escrito.",
+      "curiosity": "IATA identifica 6,000 cm³/kg como regla general de conversión volumétrica aérea.",
+      "source": "IATA · Air Cargo Tariffs and Rules",
+      "url": "https://www.iata.org/en/publications/newsletters/iata-knowledge-hub/air-cargo-tariffs-and-rules-what-you-need-to-know/"
+    },
+    {
+      "index": 3,
+      "title": "Contenedor: el espacio no manda solo",
+      "goal": "Hallar el máximo de cajas que cumple volumen, peso y geometría.",
+      "body": "La capacidad útil es el menor resultado entre tres límites: volumen aprovechable, payload (peso bruto máximo menos tara) y acomodo físico. Un 20' suele servir a carga densa y un 40' o HC a carga voluminosa, pero manda la placa del contenedor y también los límites de carretera.",
+      "diagram": [
+        "1. Volumen: capacidad × factor de estiba",
+        "2. Peso: máximo bruto - tara",
+        "3. Geometría: cajas enteras por largo, ancho y alto"
+      ],
+      "example": "Con espacio para 500 cajas y payload para 420, solo se cargan 420.",
+      "error": "Dividir los m³ entre el volumen de una caja y olvidar el peso, o usar el peso neto.",
+      "impact": "Sobrepeso, reestiba, carga rezagada y sobrecostos de transporte.",
+      "question": "Un 40' HC mide por dentro 12.03 × 2.35 × 2.70 m, 76.3 m³; bruto máximo 30,480 kg y tara 3,940 kg. Cada caja mide 0.60 × 0.40 × 0.40 m, pesa 43 kg netos y 46 kg brutos. Se aprovecha 90% del volumen; sin pallets. Un 20' alternativo ofrece 33.2 m³. ¿Máximo de cajas en el 40' HC?",
+      "answer": 576,
+      "solution": "Volumen: 76.3 × 0.90 / 0.096 = 715 cajas. Peso: (30,480 - 3,940) / 46 = 576.96, es decir, 576. Geometría: 20 × 5 × 6 = 600 cajas posibles. El menor límite es 576 (26,496 kg). El peso neto y el 20' son distractores.",
+      "kind": "number",
+      "tip": "Antes de reservar, revisa la placa CSC, la distribución del peso y el límite vial de la ruta.",
+      "curiosity": "Para embarque marítimo se declara la masa bruta verificada (VGM), que incluye carga, embalajes, trincas y tara.",
+      "source": "Hapag-Lloyd, ficha 40' High Cube (las medidas y pesos varían por unidad); SOLAS VGM",
+      "url": "https://www.hapag-lloyd.com/en/services-information/cargo-fleet/container/40-standard-high-cube.html"
+    },
+    {
+      "index": 4,
+      "title": "Costo de inventario no es salida de caja",
+      "goal": "Separar costo NIC 2, impuestos recuperables y gastos del periodo.",
+      "body": "La NIC 2 incluye en el inventario precio de compra, aranceles, impuestos no recuperables, transporte y otros costos directamente atribuibles. El IGV e IPM con derecho a crédito fiscal y la percepción aplicable contra el IGV son activos recuperables. Un almacenaje por demora evitable, no necesario para el proceso, va a gasto.",
+      "diagram": [
+        "1. Inventario: CIF + arancel + costos atribuibles",
+        "2. Por recuperar: IGV, IPM y percepción",
+        "3. Gasto: sobrecosto anormal"
+      ],
+      "example": "Arancel USD 600 e IGV/IPM recuperable USD 1,908: al inventario entra el arancel, no el impuesto recuperable.",
+      "error": "Cargar al costo todo lo pagado o asumir que crédito fiscal significa que no hubo salida de dinero.",
+      "impact": "Se distorsionan el margen, el inventario y el presupuesto de liquidez.",
+      "question": "Todo se paga y todo IGV/IPM cumple requisitos de crédito fiscal. CIF USD 54,500; ad valorem 3,270; IGV 8,954; IPM 1,444; percepción 2,385.88. Agente 450 y transporte interno 800, ambos más 18% de IGV/IPM. Almacenaje por demora evitable 600 más 18%. Precio de venta previsto: USD 80,000. ¿Cuánto excede la salida total de caja al costo del inventario, en USD?",
+      "answer": 13716.88,
+      "solution": "Inventario = 54,500 + 3,270 + 450 + 800 = 59,020. Caja = 54,500 + 3,270 + 8,954 + 1,444 + 2,385.88 + 531 + 944 + 708 = 72,736.88. Diferencia = USD 13,716.88: 13,116.88 recuperables y 600 de gasto anormal. El precio de venta no interviene.",
+      "kind": "number",
+      "tip": "Concilia tres columnas: inventario, crédito por aplicar y gasto del periodo.",
+      "curiosity": "Una partida puede ser recuperable y aun así exigir capital de trabajo durante semanas o meses.",
+      "source": "MEF, NIC 2 párrafos 11 y 16; TUO de la Ley del IGV; Ley 29173",
+      "url": "https://www.mef.gob.pe/contenidos/conta_publ/con_nor_co/vigentes/nic/SpanishRedBV2019_NIC02_GVT.pdf"
+    }
+  ],
+  "demos": [
+    {
+      "title": "Identifica el embalaje",
+      "doc": "packing",
+      "prompt": "Determina cuántos faros contiene cada caja.",
+      "field": {
+        "key": "a",
+        "label": "Units per carton / Unidades por caja",
+        "expected": 30,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "150 faros / 5 cajas = 30."
+    },
+    {
+      "title": "Calcula el embalaje",
+      "doc": "packing",
+      "prompt": "Resta el peso neto total del bruto total.",
+      "field": {
+        "key": "a",
+        "label": "Peso de embalajes (kg)",
+        "expected": 140,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "1400 − 1260 = 140 kg."
+    },
+    {
+      "title": "Distingue carga y contenedor",
+      "doc": "bl",
+      "prompt": "El peso de 1400 kg se refiere a la carga. ¿Es suficiente para declarar el VGM?",
+      "field": {
+        "key": "a",
+        "label": "Verificación de masa bruta",
+        "expected": "No, falta la tara del contenedor y demás elementos aplicables",
+        "kind": "select",
+        "options": [
+          "Sí, equivale al VGM",
+          "No, falta la tara del contenedor y demás elementos aplicables",
+          "Sí, porque el flete está pagado"
+        ],
+        "hint": ""
+      },
+      "feedback": "El VGM considera la masa bruta del contenedor lleno, no solo la carga."
+    },
+    {
+      "title": "Coordina la entrega",
+      "doc": "control",
+      "prompt": "Antes de coordinar el retiro, selecciona la actuación correcta.",
+      "field": {
+        "key": "release",
+        "label": "Antes de coordinar retiro",
+        "expected": "Verificar levante y formalidades pendientes",
+        "kind": "select",
+        "options": [
+          "Autorizar levante como auxiliar",
+          "Verificar levante y formalidades pendientes",
+          "Retirar solo con factura"
+        ],
+        "hint": ""
+      },
+      "feedback": "Se verifica el levante y las demás formalidades; el auxiliar no lo autoriza."
+    }
+  ]
+}

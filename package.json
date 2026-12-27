@@ -1,0 +1,27 @@
+{
+  "name": "carlestrade",
+  "version": "2.0.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Entrenamiento práctico en comercio exterior y aduanas (Perú)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && npm run validate && vite build",
+    "preview": "vite preview",
+    "validate": "tsx scripts/validate-data.ts",
+    "schemas": "tsx scripts/validate-data.ts --emit-schemas",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/manrope": "^5.2.5"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9",
+    "zod": "^4.0.0"
+  }
+}

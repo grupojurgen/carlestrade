@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "modes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "learn",
+          "pro",
+          "race"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 2
+          },
+          "description": {
+            "type": "string",
+            "minLength": 5
+          },
+          "limitSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "label",
+          "description",
+          "limitSeconds"
+        ],
+        "additionalProperties": false
+      },
+      "required": [
+        "learn",
+        "pro",
+        "race"
+      ]
+    },
+    "groups": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "areas": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "short": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "required": [
+          "name",
+          "areas",
+          "short"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "meritRanks": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "minBank": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "minDam": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "name",
+          "minBank",
+          "minDam"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "chatRoles": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string",
+            "minLength": 2
+          },
+          "role": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "required": [
+          "sender",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "chatReplies": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 3
+          },
+          "epilogue": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "epilogue"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "areaOperationLabels": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "modes",
+    "groups",
+    "meritRanks",
+    "chatRoles",
+    "chatReplies",
+    "areaOperationLabels"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,98 @@
+{
+  "id": "16",
+  "area": "Origen",
+  "title": "Preferencia sin respaldo",
+  "client": "Importaciones Pacífico",
+  "difficulty": "Avanzado",
+  "brief": "Revisa una solicitud de preferencia arancelaria antes de derivar. Separa procedencia logística de origen preferencial.",
+  "docs": [
+    {
+      "title": "Factura",
+      "rows": [
+        [
+          "Mercancía",
+          "Vajilla reutilizable de polipropileno (platos)"
+        ],
+        [
+          "Subpartida nacional",
+          "3924.10.90.00"
+        ],
+        [
+          "Proveedor",
+          "Distribuidor en Colombia"
+        ],
+        [
+          "Origen declarado",
+          "India"
+        ],
+        [
+          "Embarque",
+          "Cartagena, Colombia"
+        ],
+        [
+          "Valor en aduana",
+          "USD 24,000"
+        ]
+      ]
+    },
+    {
+      "title": "Solicitud interna",
+      "rows": [
+        [
+          "Acuerdo solicitado",
+          "Comunidad Andina (CAN)"
+        ],
+        [
+          "Preferencia solicitada",
+          "100%"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Informe de origen",
+      "text": "Platos fabricados en India; en Colombia solo fueron almacenados y redistribuidos, sin transformación. No existe certificado de origen CAN válido. Cliente autoriza despacho sin preferencia."
+    },
+    {
+      "title": "Parámetros del ejercicio",
+      "text": "Aplicar A/V general si no procede la liberación CAN. No calcular otros tributos."
+    },
+    {
+      "title": "Extracto de Tratamiento Arancelario (SUNAT)",
+      "text": "3924.10.90.00 — demás vajillas y artículos de mesa o cocina de plástico; A/V general 6%. Fuente: Arancel de Aduanas 2022, D.S. 404-2021-EF, publicado en SUNAT, p. 130. Tasa general base referencial del escenario. Consulta: https://www.sunat.gob.pe/orientacionaduanera/nomenclaturaarancelaria/tratamiento.html CAN: liberación para mercancías originarias que cumplan la Decisión 416. El almacenamiento o reexpedición no confiere por sí solo origen andino."
+    }
+  ],
+  "fields": [
+    {
+      "key": "pref",
+      "label": "Preferencia aplicable (%)",
+      "expected": 0,
+      "initial": 100,
+      "kind": "number"
+    },
+    {
+      "key": "av",
+      "label": "Ad valorem (USD)",
+      "expected": 1440,
+      "initial": 0,
+      "kind": "number"
+    }
+  ],
+  "solution": "La facturación y embarque desde Colombia no acreditan origen CAN. Los platos fueron fabricados en India y no adquirieron origen andino. Preferencia 0%; A/V general 6% × USD 24,000 = USD 1,440. Base: D.S. 404-2021-EF, subpartida 3924.10.90.00, y Decisión 416 de la CAN (calificación y certificación del origen).",
+  "hint": "Una ruta logística no demuestra el cumplimiento de una regla de origen.",
+  "action": "Derivar liquidación corregida",
+  "correct": "send",
+  "event": "El distribuidor colombiano insiste en que su factura basta para acogerse a la CAN.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "criticalFieldLabels": [
+    "Preferencia aplicable (%)",
+    "Ad valorem (USD)"
+  ],
+  "impact": {
+    "amount": 1440,
+    "formula": "USD 24,000 × 6%",
+    "description": "Derecho ad valorem del ejercicio sin preferencia acreditada."
+  }
+}

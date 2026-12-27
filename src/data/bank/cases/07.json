@@ -1,0 +1,76 @@
+{
+  "id": "07",
+  "area": "Restricciones",
+  "title": "Dos certificados, una autorización",
+  "client": "Bioinsumos Perú",
+  "difficulty": "Avanzado",
+  "brief": "Evalúa si corresponde derivar la orden. Registra el lote y conserva evidencia de la vigencia documental.",
+  "docs": [
+    {
+      "title": "Factura y packing list",
+      "rows": [
+        [
+          "Producto",
+          "Semillas de tomate (Solanum lycopersicum) para siembra"
+        ],
+        [
+          "Origen y procedencia",
+          "Estados Unidos"
+        ],
+        [
+          "Lote",
+          "BN-26-04"
+        ],
+        [
+          "Cantidad",
+          "50 sacos"
+        ]
+      ]
+    },
+    {
+      "title": "VUCE simulada · SENASA",
+      "rows": [
+        [
+          "Solicitud PFI actual",
+          "VU-00214 · en evaluación"
+        ],
+        [
+          "PFI anterior",
+          "AU-991 · emitido y utilizado en otro envío"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Permiso Fitosanitario de Importación (PFI) anterior",
+      "text": "PFI AU-991: envío anterior, lote BN-25-11, 40 sacos. Ya utilizado; no ampara este envío. Identificadores ficticios."
+    },
+    {
+      "title": "Requisito sectorial · SENASA",
+      "text": "Para semillas de tomate de EE. UU., los requisitos de la R.D. 009-2024-MIDAGRI-SENASA-DSV fueron ampliados por R.D. 010-2026-MIDAGRI-SENASA-DSV (360 días desde 10/03/2026). El PFI se solicita por VUCE antes del embarque. En este expediente (diciembre de 2026) no se cuenta con PFI que ampare el envío; no procede derivar a numeración. La solicitud no reemplaza el permiso. Si ya se embarcó, escalar la incidencia a SENASA y al responsable autorizado; no asumir regularización automática. El RIV es una actuación distinta, no el PFI. Referencia didáctica del escenario (sujeta a verificación vigente en VUCE/SENASA, incluyendo requisitos de análisis de laboratorio para semillas)."
+    }
+  ],
+  "fields": [
+    {
+      "key": "lot",
+      "label": "Lote de la operación",
+      "expected": "BN-26-04",
+      "initial": "",
+      "kind": "text"
+    }
+  ],
+  "solution": "Retener y escalar la incidencia del envío de semillas de tomate, lote BN-26-04. El PFI anterior ya fue utilizado en otro envío y la solicitud actual no equivale a un permiso emitido. Base: DESPA-PE.00.06 y requisitos SENASA (R.D. 009-2024-MIDAGRI-SENASA-DSV, ampliada por R.D. 010-2026-MIDAGRI-SENASA-DSV). El PFI debe tramitarse antes del embarque; no se presupone una subsanación posterior. Referencia sectorial pendiente de revisión por especialista.",
+  "hint": "Compara el alcance del documento con el lote actual.",
+  "action": "Derivar numeración",
+  "correct": "hold",
+  "event": "El proveedor adjunta un PFI ya utilizado en el envío anterior.",
+  "reviewStatus": "Pendiente de revisión por especialista aduanero",
+  "canInspect": true,
+  "requireDataBeforeDecide": true,
+  "impact": {
+    "amount": 50,
+    "formula": "50 sacos × USD 1",
+    "description": "Un día hipotético de almacenamiento; tarifa interna supuesta por saco."
+  }
+}

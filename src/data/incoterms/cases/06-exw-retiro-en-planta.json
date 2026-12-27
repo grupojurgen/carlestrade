@@ -1,0 +1,21 @@
+{
+  "id": "06-exw-retiro-en-planta",
+  "title": "Compra en planta sin despacho ni carga por el vendedor",
+  "level": "basico",
+  "route": {
+    "origin": "Guayaquil, Ecuador",
+    "destination": "Piura, Perú",
+    "mode": "terrestre"
+  },
+  "cargo": "Envases plásticos paletizados",
+  "scenario": "Un importador peruano con filial y agente propio en Ecuador acuerda recoger la mercancía embalada directamente en la planta del fabricante en Guayaquil. El fabricante no cargará el camión del comprador ni tramitará la exportación ecuatoriana.",
+  "requirements": [
+    "Obligación mínima para el vendedor",
+    "Comprador asume carga en origen, despacho de exportación, transporte y despacho de importación",
+    "Riesgo transferido al ponerse la carga a disposición en la planta"
+  ],
+  "correctCode": "EXW",
+  "explanation": "EXW representa la mínima obligación para el vendedor: pone la mercancía a disposición en sus instalaciones sin cargarla ni despacharla para exportación. Solo es viable si el comprador puede tramitar la exportación en origen.",
+  "commonTrap": "Elegir FCA cuando el vendedor no asume ni la carga en su propia planta ni el despacho de exportación.",
+  "hint": "¿Qué regla deja absolutamente todo —incluida la exportación y la carga en planta— a cargo del comprador?"
+}

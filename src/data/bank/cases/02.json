@@ -1,0 +1,91 @@
+{
+  "id": "02",
+  "area": "Valoración",
+  "title": "Cobertura no acreditada",
+  "client": "Mecánica Andina",
+  "difficulty": "Intermedio",
+  "brief": "Determina seguro y valor en aduana. Comprueba si existe cobertura, antes de utilizar el extracto de referencia.",
+  "docs": [
+    {
+      "title": "Factura FOB Ningbo",
+      "rows": [
+        [
+          "Valor",
+          "USD 18,400"
+        ],
+        [
+          "Subpartida asignada",
+          "8482.10.00.00"
+        ],
+        [
+          "Mercancía",
+          "Rodamientos de bolas de acero, completos"
+        ]
+      ]
+    },
+    {
+      "title": "Liquidación de transporte",
+      "rows": [
+        [
+          "Flete internacional",
+          "USD 1,180"
+        ],
+        [
+          "Transporte interior posterior",
+          "USD 360"
+        ]
+      ]
+    },
+    {
+      "title": "Borrador",
+      "rows": [
+        [
+          "Seguro",
+          "USD 0"
+        ],
+        [
+          "Ajustes adicionales",
+          "Ninguno"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo del importador",
+      "text": "El corredor confirma que no se contrató cobertura individual ni flotante para esta operación."
+    },
+    {
+      "title": "Extracto TPPS · referencia SUNAT",
+      "text": "TPPS didáctica: 8481: 1.00%; 8482: 1.50%; 8483: 1.00%. Aplicar al FOB sin ajustes en este escenario. No constituye una tabla vigente verificada. Procedimiento DESPA-PE.01.10a v.7 (R.S. 102-2026/SUNAT, 29/05/2026: acreditación de medios de pago; las reglas de seguro constan en el apartado D.2)."
+    }
+  ],
+  "fields": [
+    {
+      "key": "insurance",
+      "label": "Seguro determinado (USD)",
+      "expected": 276,
+      "initial": 0,
+      "kind": "number"
+    },
+    {
+      "key": "va",
+      "label": "Valor en aduana (USD)",
+      "expected": 19856,
+      "initial": 19580,
+      "kind": "number"
+    }
+  ],
+  "solution": "La falta de póliza por sí sola no acredita ausencia de cobertura. Confirmada esta y bajo la tabla del escenario: 18,400 × 1.50% = 276. VA = 18,400 + 1,180 + 276 = 19,856. Base legal: DESPA-PE.01.10a, versión 7, reglas de determinación del seguro; tasa del 1.50% exclusivamente didáctica; verificar TPPS vigente. R.S. 102-2026/SUNAT del 29/05/2026 actualiza acreditación de medios de pago; consultar reglas de seguro D.2.",
+  "hint": "Comprueba cobertura, partida y base de la tabla.",
+  "action": "Registrar valoración",
+  "correct": "send",
+  "event": "El corredor remite la confirmación de cobertura; consulta anexos.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 276,
+    "formula": "USD 18,400 × 1.50%",
+    "description": "Seguro que debe incorporarse al valor en aduana según la tabla del ejercicio."
+  }
+}

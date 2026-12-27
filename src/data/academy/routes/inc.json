@@ -1,0 +1,194 @@
+{
+  "id": "inc",
+  "name": "Incoterms® 2020",
+  "area": "Incoterms y costos",
+  "originals": [
+    "10",
+    "01"
+  ],
+  "goal": "Separar distribución de costos, entrega y transferencia del riesgo.",
+  "guides": [
+    "Identifica modo, lugar convenido y punto real de entrega.",
+    "Distingue flete principal, seguro, despacho y transferencia del riesgo.",
+    "Descompón solo gastos incluidos y determina obligaciones de la regla."
+  ],
+  "ref": {
+    "source": "ICC · Incoterms® 2020",
+    "url": "https://library.iccwbo.org/clp/clp-incoterms.htm?AGENT=ICC_FIN",
+    "scope": "Reglas FOB, CFR y CIF; compraventa marítima."
+  },
+  "lessons": [
+    {
+      "index": 0,
+      "title": "Mapa de los 11 Incoterms® 2020",
+      "goal": "Distinguir costo, entrega, riesgo y propiedad.",
+      "body": "Las reglas E, F, C y D distribuyen entrega, costos, riesgo y obligaciones de transporte y formalidades. EXW, FCA, CPT, CIP, DAP, DPU y DDP admiten cualquier modo; FAS, FOB, CFR y CIF son marítimas o fluviales. No regulan transmisión de propiedad, precio, medio de pago ni remedios por incumplimiento.",
+      "diagram": [
+        "E/F → entrega en origen; flete principal comprador",
+        "C → flete pagado por vendedor, riesgo en la entrega (a bordo en CFR/CIF; al transportista en CPT/CIP)",
+        "D → riesgo hasta entrega en destino"
+      ],
+      "example": "Carga en terminal interior antes de embarque: FCA terminal permite entregar al transportista en ese punto.",
+      "error": "Usar FOB para cualquier contenedor sin revisar punto de entrega.",
+      "impact": "Riesgo de desalinear entrega contractual y control físico.",
+      "question": "Carga FCL entregada a transportista en terminal interior antes del embarque. ¿Regla recomendada?",
+      "answer": "FCA",
+      "solution": "FCA en terminal convenido; FOB exige entrega a bordo.",
+      "kind": "select",
+      "options": [
+        "FOB",
+        "EXW",
+        "CIF",
+        "FCA"
+      ],
+      "tip": "Indica punto geográfico exacto y edición 2020.",
+      "curiosity": "ICC mantiene siete reglas multimodales y cuatro marítimas.",
+      "source": "ICC · Incoterms® 2020",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    },
+    {
+      "index": 1,
+      "title": "Grupos E y F · EXW, FCA, FAS y FOB",
+      "goal": "Seleccionar entrega y formalidades en origen.",
+      "body": "EXW pone mercancía a disposición sin cargar ni despachar exportación. FCA exige despacho de exportación por vendedor y entrega al transportista; si es en su local, carga el vehículo. FAS exige entrega al costado del buque; FOB, a bordo. En FCA 2020 las partes pueden acordar que comprador instruya al transportista a emitir B/L con mención a bordo al vendedor.",
+      "diagram": [
+        "EXW → disponible sin cargar",
+        "FCA → transportista designado",
+        "FAS / FOB → costado / a bordo"
+      ],
+      "example": "Exportador peruano entrega cajas en terminal del transportista; FCA permite documentar el punto real.",
+      "error": "EXW sin coordinación de exportación y prueba documental para restitución de derechos.",
+      "impact": "Pérdida de trazabilidad y posibles dificultades para acreditar requisitos de Drawback.",
+      "question": "Arándanos reefer entregados en almacén del transportista en Paita. Crédito documentario exige B/L a bordo. ¿Qué regla y pacto convienen?",
+      "answer": "FCA con instrucción de B/L a bordo (Incoterms® 2020)",
+      "solution": "FCA Paita con acuerdo de emisión del B/L a bordo; coordinar crédito y transportista.",
+      "kind": "select",
+      "options": [
+        "FOB sin pacto documental",
+        "FCA con instrucción de B/L a bordo (Incoterms® 2020)",
+        "EXW sin despacho",
+        "FAS terminal interior"
+      ],
+      "tip": "Alinea contrato, crédito y aceptación del transportista antes de embarcar.",
+      "curiosity": "ICC incorporó la opción de B/L a bordo en FCA en 2020.",
+      "source": "ICC · actualización FCA",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    },
+    {
+      "index": 2,
+      "title": "Grupo C · CFR, CIF, CPT y CIP",
+      "goal": "Conciliar doble punto de riesgo y costo.",
+      "body": "CFR y CIF entregan a bordo en origen; CPT y CIP entregan al transportista en punto pactado. En los cuatro, vendedor contrata transporte hasta destino indicado. CIP exige cobertura amplia equivalente a Cláusula A; CIF mínima equivalente a C, salvo acuerdo distinto. No dupliques gastos ya incorporados en precio.",
+      "diagram": [
+        "CFR / CIF → riesgo a bordo",
+        "CPT / CIP → riesgo al transportista",
+        "Seguro → CIP A / CIF C"
+      ],
+      "example": "CIF 9,200 con flete 1,100 y prima 100: componente FOB 8,000.",
+      "error": "Restar gastos no incluidos o asumir riesgo hasta destino.",
+      "impact": "Precio y valoración incorrectos.",
+      "question": "Venta CIP Lima (Jorge Chávez) USD 15,600; flete aéreo 1,450, prima Cláusula A 150; descarga en destino 200 no incluida. Calcula componente comercial FCA equivalente bajo estos supuestos.",
+      "answer": 14000,
+      "solution": "15,600 − 1,450 − 150 = 14,000. No restar descarga no incluida.",
+      "kind": "number",
+      "tip": "Verifica lugar de entrega y destino del transporte por separado.",
+      "curiosity": "ICC distingue niveles de seguro de CIP y CIF desde 2020.",
+      "source": "ICC · niveles de seguro",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    },
+    {
+      "index": 3,
+      "title": "Grupo D · DAP, DPU y DDP",
+      "goal": "Definir entrega en destino y viabilidad fiscal.",
+      "body": "DAP: entrega lista para descargar en destino. DPU: vendedor descarga. DDP: vendedor asume despacho de importación y tributos; comprador normalmente descarga. DAT pasó a DPU para permitir cualquier lugar de entrega, no solo terminal. En Perú, verifica capacidad legal y tributaria del proveedor extranjero para importar antes de pactar DDP.",
+      "diagram": [
+        "DAP → listo para descargar",
+        "DPU → descargado",
+        "DDP → importación a cargo del vendedor"
+      ],
+      "example": "Equipo entregado sobre camión en planta, comprador descarga e importa: DAP planta.",
+      "error": "Pactar DDP con proveedor sin estructura habilitada para nacionalizar.",
+      "impact": "Incumplimiento y costes fiscales no previstos.",
+      "question": "Proveedor europeo entrega maquinaria descargada en planta de Piura; importador peruano despacha y paga tributos. ¿Regla?",
+      "answer": "DPU planta Piura",
+      "solution": "DPU exige descarga por vendedor y despacho de importación por comprador.",
+      "kind": "select",
+      "options": [
+        "DAP planta Piura",
+        "DDP planta Piura",
+        "DPU planta Piura",
+        "CIF Callao"
+      ],
+      "tip": "Pacta equipos, permisos y responsabilidad de descarga.",
+      "curiosity": "DAT cambió a DPU en Incoterms® 2020.",
+      "source": "ICC · DPU",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    }
+  ],
+  "demos": [
+    {
+      "title": "Identifica el contrato",
+      "doc": "invoice",
+      "prompt": "Lee la condición de entrega pactada.",
+      "field": {
+        "key": "a",
+        "label": "Incoterm / Condición de entrega",
+        "expected": "CIF Callao",
+        "kind": "select",
+        "options": [
+          "FOB Ningbo",
+          "CIF Callao",
+          "CFR Callao"
+        ],
+        "hint": ""
+      },
+      "feedback": "CIF nombra el puerto de destino pactado."
+    },
+    {
+      "title": "Separa costos",
+      "doc": "costs",
+      "prompt": "Identifica el importe total del transporte incluido en la factura.",
+      "field": {
+        "key": "a",
+        "label": "Freight / Flete total (USD)",
+        "expected": 950,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "800 + 150 = 950 USD."
+    },
+    {
+      "title": "Ubica el riesgo",
+      "doc": "bl",
+      "prompt": "Según CIF, ¿cuándo se transfiere el riesgo?",
+      "field": {
+        "key": "a",
+        "label": "Transferencia del riesgo",
+        "expected": "A bordo del buque en origen",
+        "kind": "select",
+        "options": [
+          "Al arribo a Callao",
+          "A bordo del buque en origen",
+          "En el almacén peruano"
+        ],
+        "hint": ""
+      },
+      "feedback": "El vendedor paga el transporte hasta destino, pero el riesgo pasa a bordo en origen. Para carga contenedorizada suele ser más apropiado CIP; aquí CIF es el contrato supuesto."
+    },
+    {
+      "title": "Concilia el precio",
+      "doc": "costs",
+      "prompt": "Resta flete y prima del importe CIF de las dos referencias.",
+      "field": {
+        "key": "a",
+        "label": "FOB comercial total (USD)",
+        "expected": 9500,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "10545 − 950 − 95 = 9500 USD."
+    }
+  ]
+}

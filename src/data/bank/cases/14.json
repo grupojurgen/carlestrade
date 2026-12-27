@@ -1,0 +1,100 @@
+{
+  "id": "14",
+  "area": "Logística",
+  "title": "Pallet bajo límite de altura",
+  "client": "Operador Costa",
+  "difficulty": "Avanzado",
+  "brief": "Diseña un plan de estiba con las restricciones de la ficha. Registra la capacidad por pallet y el número necesario.",
+  "docs": [
+    {
+      "title": "Carga",
+      "rows": [
+        [
+          "Pedido",
+          "350 cajas"
+        ],
+        [
+          "Caja",
+          "400 × 300 × 250 mm"
+        ],
+        [
+          "Peso bruto caja",
+          "18 kg"
+        ]
+      ]
+    },
+    {
+      "title": "Pallet",
+      "rows": [
+        [
+          "Base",
+          "1,200 × 1,000 mm"
+        ],
+        [
+          "Altura",
+          "150 mm"
+        ],
+        [
+          "Tara",
+          "25 kg"
+        ],
+        [
+          "Carga bruta máxima",
+          "1,000 kg"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Patrón validado",
+      "text": "10 cajas por capa, sin sobrepasar bordes. El escenario exige utilizar ese patrón y mantener cajas verticales."
+    },
+    {
+      "title": "Restricción de almacén",
+      "text": "Altura máxima del conjunto: 1,350 mm, incluyendo pallet. Peso máximo incluye tara. Último pallet puede estar incompleto."
+    }
+  ],
+  "fields": [
+    {
+      "key": "layers",
+      "label": "Capas máximas",
+      "expected": 4,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "per",
+      "label": "Cajas por pallet completo",
+      "expected": 40,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "gross",
+      "label": "Peso bruto pallet completo (kg)",
+      "expected": 745,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "pallets",
+      "label": "Pallets requeridos",
+      "expected": 9,
+      "initial": "",
+      "kind": "number"
+    }
+  ],
+  "solution": "Altura permite floor((1350−150)/250)=4 capas. Peso admite 54 cajas, así que limita altura: 40 cajas. Bruto 40×18+25=745 kg. 350/40 redondeado hacia arriba = 9 pallets.",
+  "hint": "Identifica la restricción que limita primero: altura o peso.",
+  "action": "Registrar plan de estiba",
+  "correct": "send",
+  "event": "El almacén recuerda que la altura incluye la base de madera.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 45,
+    "formula": "9 pallets × USD 5",
+    "description": "Costo hipotético de una revisión adicional de estiba; tarifa interna supuesta."
+  }
+}

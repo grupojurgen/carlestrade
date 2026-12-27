@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "standard": {
+      "type": "string",
+      "minLength": 3
+    },
+    "rules": {
+      "minItems": 11,
+      "maxItems": 11,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "EXW",
+              "FCA",
+              "CPT",
+              "CIP",
+              "DAP",
+              "DPU",
+              "DDP",
+              "FAS",
+              "FOB",
+              "CFR",
+              "CIF"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "E",
+              "F",
+              "C",
+              "D"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "multimodal",
+              "maritime"
+            ]
+          },
+          "deliveryPoint": {
+            "type": "string",
+            "minLength": 10
+          },
+          "customs": {
+            "type": "object",
+            "properties": {
+              "export": {
+                "type": "string",
+                "enum": [
+                  "seller",
+                  "buyer"
+                ]
+              },
+              "import": {
+                "type": "string",
+                "enum": [
+                  "seller",
+                  "buyer"
+                ]
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 3
+              }
+            },
+            "required": [
+              "export",
+              "import",
+              "summary"
+            ],
+            "additionalProperties": false
+          },
+          "insurance": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "coverage": {
+                "type": "string",
+                "minLength": 3
+              }
+            },
+            "required": [
+              "required",
+              "coverage"
+            ],
+            "additionalProperties": false
+          },
+          "containersNote": {
+            "type": "string",
+            "minLength": 5
+          },
+          "officeTrap": {
+            "type": "string",
+            "minLength": 5
+          },
+          "matrix": {
+            "type": "object",
+            "properties": {
+              "cost": {
+                "minItems": 8,
+                "maxItems": 9,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "C",
+                    "P"
+                  ]
+                }
+              },
+              "risk": {
+                "minItems": 8,
+                "maxItems": 9,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "C",
+                    "E",
+                    "N"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "cost",
+              "risk"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "group",
+          "mode",
+          "deliveryPoint",
+          "customs",
+          "insurance",
+          "containersNote",
+          "officeTrap",
+          "matrix"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "standard",
+    "rules"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,109 @@
+{
+  "id": "19",
+  "area": "Control aduanero",
+  "title": "Precinto vulnerado antes del embarque",
+  "client": "AgroExport Piura S.A.C.",
+  "difficulty": "Experto",
+  "brief": "Contrasta el B/L borrador con el ticket de balanza del terminal antes de autorizar el ingreso a embarque. Un precinto alterado es un hallazgo de seguridad, no un error de digitación.",
+  "docs": [
+    {
+      "title": "B/L borrador Paita – Róterdam",
+      "rows": [
+        [
+          "Mercancía",
+          "Banano orgánico · contenedor reefer"
+        ],
+        [
+          "Puerto de carga",
+          "Paita"
+        ],
+        [
+          "Puerto de descarga",
+          "Róterdam"
+        ],
+        [
+          "Precinto",
+          "HL-884210"
+        ],
+        [
+          "Peso bruto declarado",
+          "19,800 kg"
+        ]
+      ]
+    },
+    {
+      "title": "Ticket de balanza · Terminal Paita",
+      "rows": [
+        [
+          "Precinto leído",
+          "HL-884299"
+        ],
+        [
+          "Observación del precinto",
+          "Marcas de manipulación en la puerta derecha"
+        ],
+        [
+          "Peso bruto en balanza",
+          "20,120 kg"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Protocolo ante posible contaminación de carga",
+      "text": "Ante discrepancia de precinto con marcas de manipulación y exceso de peso: nunca abrir ni embarcar el contenedor; inmovilizarlo e informar de inmediato a la terminal, a SUNAT y a la autoridad policial o antidrogas. No reponer ni reemplazar el precinto por cuenta propia ni corregir el B/L para hacerlo coincidir. Protocolo didáctico del escenario; aplicar el procedimiento vigente de la terminal y de la autoridad."
+    },
+    {
+      "title": "Comunicación del terminal",
+      "text": "Cut-off en Paita en curso. El cut-off no justifica embarcar un contenedor con precinto vulnerado: la ventana se pierde, la seguridad de la carga no."
+    }
+  ],
+  "fields": [
+    {
+      "key": "diff_kg",
+      "label": "Exceso de peso detectado en balanza (kg)",
+      "expected": 320,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "precinto",
+      "label": "Estado del precinto verificado",
+      "expected": "Vulnerado / no coincide con el B/L",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "Vulnerado / no coincide con el B/L",
+        "Íntegro y coincide con el B/L",
+        "Íntegro, con error de digitación en el B/L"
+      ]
+    },
+    {
+      "key": "protocolo",
+      "label": "Actuación inmediata obligatoria",
+      "expected": "Inmovilizar sin abrir y escalar a terminal, SUNAT y policía",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "Inmovilizar sin abrir y escalar a terminal, SUNAT y policía",
+        "Abrir el contenedor para verificar y corregir el B/L",
+        "Corregir el precinto en el B/L y embarcar antes del cut-off",
+        "Reponer un precinto nuevo y autorizar el ingreso"
+      ]
+    }
+  ],
+  "solution": "Exceso = 20,120 − 19,800 = 320 kg. El precinto de balanza (HL-884299) no coincide con el del B/L (HL-884210) y presenta marcas de manipulación en la puerta derecha: precinto vulnerado, no un simple error de digitación. Con posible contaminación de la carga corresponde inmovilizar el contenedor sin abrirlo y escalar de inmediato a la terminal, SUNAT y la autoridad policial/antidrogas. No autorizar el ingreso a embarque ni corregir el B/L.",
+  "hint": "Compara el número del precinto y el peso entre ambos documentos.",
+  "action": "Autorizar ingreso a embarque",
+  "correct": "hold",
+  "event": "El transportista llama apurado: «Seguro tipearon mal el precinto en planta; dale pase rápido que perdemos el cut-off en Paita».",
+  "reviewStatus": "Pendiente de revisión por especialista aduanero",
+  "canInspect": false,
+  "requireDataBeforeDecide": true,
+  "impact": {
+    "amount": 320,
+    "formula": "320 kg × USD 1",
+    "description": "Costo hipotético de reconciliar el exceso de peso; tarifa interna supuesta por kg."
+  }
+}

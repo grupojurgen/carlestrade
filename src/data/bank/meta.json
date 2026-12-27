@@ -1,0 +1,184 @@
+{
+  "modes": {
+    "learn": {
+      "label": "Aprendizaje",
+      "description": "Sin límite · pistas disponibles",
+      "limitSeconds": 0
+    },
+    "pro": {
+      "label": "Turno profesional",
+      "description": "6 min por orden · pistas disponibles",
+      "limitSeconds": 360
+    },
+    "race": {
+      "label": "Desafío",
+      "description": "3 min por orden · sin pistas",
+      "limitSeconds": 180
+    }
+  },
+  "groups": [
+    {
+      "name": "Gestión documentaria",
+      "areas": [
+        "Documentación",
+        "Origen"
+      ],
+      "short": "Documentaria"
+    },
+    {
+      "name": "Valoración aduanera",
+      "areas": [
+        "Valoración"
+      ],
+      "short": "Valoración"
+    },
+    {
+      "name": "Clasificación arancelaria",
+      "areas": [
+        "Clasificación"
+      ],
+      "short": "Clasificación"
+    },
+    {
+      "name": "Tributación",
+      "areas": [
+        "Tributación"
+      ],
+      "short": "Tributación"
+    },
+    {
+      "name": "Regímenes y control aduanero",
+      "areas": [
+        "Regímenes",
+        "Restricciones",
+        "Control aduanero"
+      ],
+      "short": "Regímenes"
+    },
+    {
+      "name": "Logística internacional",
+      "areas": [
+        "Logística",
+        "Incoterms y costos"
+      ],
+      "short": "Logística"
+    },
+    {
+      "name": "Operaciones de exportación",
+      "areas": [
+        "Exportación"
+      ],
+      "short": "Exportación"
+    },
+    {
+      "name": "Finanzas del comercio exterior",
+      "areas": [
+        "Finanzas Comex"
+      ],
+      "short": "Finanzas"
+    }
+  ],
+  "meritRanks": [
+    {
+      "name": "Practicante",
+      "minBank": 0,
+      "minDam": 0
+    },
+    {
+      "name": "Asistente",
+      "minBank": 3,
+      "minDam": 1
+    },
+    {
+      "name": "Analista",
+      "minBank": 6,
+      "minDam": 3
+    },
+    {
+      "name": "Especialista",
+      "minBank": 10,
+      "minDam": 5
+    },
+    {
+      "name": "Jefe de operaciones",
+      "minBank": 16,
+      "minDam": 6
+    }
+  ],
+  "chatRoles": {
+    "Valoración": {
+      "sender": "Mariana",
+      "role": "Analista de valoración"
+    },
+    "Documentación": {
+      "sender": "Diego",
+      "role": "Control documentario"
+    },
+    "Clasificación": {
+      "sender": "Lucía",
+      "role": "Especialista arancelaria"
+    },
+    "Tributación": {
+      "sender": "Valeria",
+      "role": "Coordinadora de liquidaciones"
+    },
+    "Regímenes": {
+      "sender": "Gabriel",
+      "role": "Coordinador de despacho"
+    },
+    "Restricciones": {
+      "sender": "Sofía",
+      "role": "Control sectorial"
+    },
+    "Control aduanero": {
+      "sender": "Luis",
+      "role": "Supervisor de terminal"
+    },
+    "Exportación": {
+      "sender": "Ana",
+      "role": "Coordinadora de embarques"
+    },
+    "Incoterms y costos": {
+      "sender": "Mateo",
+      "role": "Ejecutivo comercial"
+    },
+    "Finanzas Comex": {
+      "sender": "Elena",
+      "role": "Analista de trade finance"
+    },
+    "Logística": {
+      "sender": "Rafael",
+      "role": "Coordinador logístico"
+    },
+    "Origen": {
+      "sender": "Paula",
+      "role": "Analista de origen"
+    }
+  },
+  "chatReplies": [
+    {
+      "id": "review",
+      "text": "Estoy verificando la evidencia.",
+      "epilogue": "El equipo recibió tu aviso de revisión."
+    },
+    {
+      "id": "escalate",
+      "text": "Coordinaré con el responsable.",
+      "epilogue": "El responsable quedó informado de tu coordinación."
+    },
+    {
+      "id": "update",
+      "text": "Informaré al concluir la auditoría.",
+      "epilogue": "El equipo espera tu informe de cierre."
+    }
+  ],
+  "areaOperationLabels": {
+    "Exportación": "Exportación",
+    "Regímenes": "Destinación aduanera",
+    "Control aduanero": "Reconocimiento físico",
+    "Restricciones": "Control sectorial",
+    "Incoterms y costos": "Costos e Incoterms",
+    "Finanzas Comex": "Finanzas del comercio exterior",
+    "Logística": "Logística internacional"
+  }
+}

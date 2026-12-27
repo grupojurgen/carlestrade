@@ -1,0 +1,58 @@
+{
+  "id": "02-seguro-tpps",
+  "sourceRef": "ORD-02",
+  "title": "Cobertura no acreditada y seguro TPPS",
+  "level": "intermedio",
+  "taxYear": 2026,
+  "brief": "Determina el seguro computable y el valor en aduana verificando primero si existió póliza individual o flotante.",
+  "documents": [
+    {
+      "title": "Factura FOB Ningbo",
+      "rows": [
+        ["Valor FOB", "USD 18,400"],
+        ["Subpartida asignada", "8482.10.00.00"],
+        ["Mercancía", "Rodamientos de bolas de acero, completos"]
+      ]
+    },
+    {
+      "title": "Liquidación de transporte",
+      "rows": [
+        ["Flete internacional", "USD 1,180"],
+        ["Transporte interior posterior", "USD 360"]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo del importador",
+      "text": "El corredor confirma que no se contrató cobertura individual ni póliza flotante para esta operación."
+    },
+    {
+      "title": "Extracto TPPS · referencia SUNAT",
+      "text": "TPPS didáctica: partida 8481 = 1.00%; partida 8482 = 1.50%; partida 8483 = 1.00%. Se aplica sobre el FOB sin ajustes en este escenario."
+    }
+  ],
+  "steps": [
+    {
+      "key": "insurance",
+      "label": "Seguro determinado por TPPS (USD)",
+      "kind": "number",
+      "expected": 276,
+      "initial": 0,
+      "formula": "18,400 × 1.50%",
+      "explanation": "Confirmada la ausencia de seguro contratado, se aplica la tasa TPPS de la partida 8482 (1.50%) sobre el FOB: 18,400 × 0.015 = USD 276."
+    },
+    {
+      "key": "va",
+      "label": "Valor en aduana (USD)",
+      "kind": "number",
+      "expected": 19856,
+      "initial": 19580,
+      "formula": "18,400 + 1,180 + 276",
+      "explanation": "VA = FOB (18,400) + flete internacional (1,180) + seguro TPPS (276) = USD 19,856. El transporte interior posterior (360) se excluye."
+    }
+  ],
+  "hint": "Comprueba la ausencia de cobertura, identifica la partida de 4 dígitos (8482) y excluye el transporte interior posterior.",
+  "summary": "Confirmada la inexistencia de cobertura individual o flotante, se aplica la TPPS de la partida 8482 (1.50% × 18,400 = 276). Valor en aduana: USD 19,856.",
+  "legalBasis": "DESPA-PE.01.10a v.7, apartado D.2 (reglas de determinación del seguro); tasa didáctica referencial."
+}

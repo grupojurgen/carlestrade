@@ -1,0 +1,130 @@
+{
+  "id": "03",
+  "area": "Documentación",
+  "title": "Auditoría sin hallazgos",
+  "client": "Comercial Marítima",
+  "difficulty": "Intermedio",
+  "brief": "Verifica la versión vigente del expediente. No generes rectificaciones sin evidencia.",
+  "docs": [
+    {
+      "title": "Factura CIF",
+      "rows": [
+        [
+          "Cantidad",
+          "18 docenas"
+        ],
+        [
+          "Total",
+          "USD 16,450"
+        ],
+        [
+          "Origen",
+          "Alemania"
+        ],
+        [
+          "Mercancía",
+          "Válvulas industriales de bola de acero inoxidable, 18 docenas"
+        ]
+      ]
+    },
+    {
+      "title": "B/L",
+      "rows": [
+        [
+          "Embarque",
+          "Róterdam, Países Bajos"
+        ],
+        [
+          "Peso bruto",
+          "1.44 t métricas"
+        ],
+        [
+          "Flete",
+          "Prepaid"
+        ]
+      ]
+    },
+    {
+      "title": "Packing list V1",
+      "rows": [
+        [
+          "Cantidad",
+          "216 unidades"
+        ],
+        [
+          "Bruto",
+          "1,440 kg"
+        ],
+        [
+          "Neto",
+          "1,296 kg"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Packing list V2 · vigente",
+      "text": "Sustituye V1 por un cambio de presentación: 12 cajas de 18 unidades; peso bruto 1.440 toneladas métricas; peso neto 1,296 kg."
+    },
+    {
+      "title": "Desglose comercial",
+      "text": "FOB USD 15,000; transporte USD 1,320; seguro USD 130. Fabricado en Alemania y embarcado en Róterdam. No se reclama trato preferencial."
+    }
+  ],
+  "fields": [
+    {
+      "key": "qty",
+      "label": "Cantidad (unidades)",
+      "expected": 216,
+      "initial": 216,
+      "kind": "number"
+    },
+    {
+      "key": "gross",
+      "label": "Peso bruto (kg)",
+      "expected": 1440,
+      "initial": 1440,
+      "kind": "number"
+    },
+    {
+      "key": "net",
+      "label": "Peso neto (kg)",
+      "expected": 1296,
+      "initial": 1296,
+      "kind": "number"
+    },
+    {
+      "key": "origin",
+      "label": "País de origen",
+      "expected": "Alemania",
+      "initial": "Alemania",
+      "kind": "select",
+      "options": [
+        "Alemania",
+        "Países Bajos",
+        "Bélgica",
+        "Francia"
+      ]
+    },
+    {
+      "key": "va",
+      "label": "Valor en aduana (USD)",
+      "expected": 16450,
+      "initial": 16450,
+      "kind": "number"
+    }
+  ],
+  "solution": "La versión vigente confirma 216 unidades, 1,440 kg brutos y 1,296 netos; origen no equivale a puerto de embarque. El valor CIF es consistente. No se cambia la declaración. Criterio técnico: distinguir país de origen de país de embarque; normalizar unidades comerciales y contrastar el documento vigente. No se solicita trato preferencial.",
+  "hint": "Normaliza unidades y verifica qué documento reemplaza al anterior.",
+  "action": "Derivar expediente",
+  "correct": "send",
+  "event": "El compañero observa el país de embarque y sugiere una corrección.",
+  "canInspect": true,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 108,
+    "formula": "216 piezas × USD 0.50",
+    "description": "Costo hipotético de reconteo innecesario; tarifa interna supuesta."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "01-cfr-molde-art8",
+  "sourceRef": "ORD-01",
+  "title": "El precio que no era FOB (ajustes del Art. 8)",
+  "level": "intermedio",
+  "taxYear": 2026,
+  "brief": "Audita el borrador de valoración antes de derivarlo. La factura está en CFR y el comprador aportó un molde gratuito al fabricante.",
+  "documents": [
+    {
+      "title": "Factura INV-482",
+      "rows": [
+        ["Incoterm", "CFR Callao"],
+        ["Total factura", "USD 13,600"],
+        ["Cantidad", "1,000 unidades"],
+        ["Mercancía", "Carcasas protectoras de polipropileno moldeado por inyección"]
+      ]
+    },
+    {
+      "title": "B/L SHA-821",
+      "rows": [
+        ["Condición", "Freight prepaid"],
+        ["Peso bruto", "1,250 kg"]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Desglose de la factura",
+      "text": "El precio CFR comprende USD 1,600 de transporte internacional."
+    },
+    {
+      "title": "Declaración del comprador",
+      "text": "El comprador entregó gratuitamente al fabricante un molde usado en la producción. Valor atribuible íntegramente a este envío: USD 400. No está incluido en la factura."
+    },
+    {
+      "title": "Seguro y gastos de destino",
+      "text": "Prima internacional USD 120. Transporte posterior al lugar de importación USD 250, facturado por separado."
+    }
+  ],
+  "steps": [
+    {
+      "key": "fob",
+      "label": "FOB comercial (USD)",
+      "kind": "number",
+      "expected": 12000,
+      "initial": 13600,
+      "formula": "13,600 - 1,600",
+      "explanation": "El total CFR (13,600) ya incluye el flete internacional (1,600). Restarlo da el FOB comercial: USD 12,000."
+    },
+    {
+      "key": "freight",
+      "label": "Flete internacional (USD)",
+      "kind": "number",
+      "expected": 1600,
+      "initial": 1600,
+      "formula": "1,600",
+      "explanation": "El flete internacional hasta Callao (USD 1,600) se mantiene; no se duplica."
+    },
+    {
+      "key": "insurance",
+      "label": "Seguro internacional (USD)",
+      "kind": "number",
+      "expected": 120,
+      "initial": 120,
+      "formula": "120",
+      "explanation": "Se incorpora la prima del seguro internacional (USD 120)."
+    },
+    {
+      "key": "adjust",
+      "label": "Ajustes adicionales Art. 8 (USD)",
+      "kind": "number",
+      "expected": 400,
+      "initial": 0,
+      "formula": "400 (molde aportado)",
+      "explanation": "Los moldes suministrados gratuitamente por el comprador suman al valor en aduana (Art. 8.1.b.ii). El transporte interior posterior (250) se excluye."
+    },
+    {
+      "key": "va",
+      "label": "Valor en aduana / CIF ajustado (USD)",
+      "kind": "number",
+      "expected": 14120,
+      "initial": 15320,
+      "formula": "12,000 + 1,600 + 120 + 400",
+      "explanation": "VA = FOB comercial (12,000) + flete (1,600) + seguro (120) + ajuste del molde (400) = USD 14,120."
+    }
+  ],
+  "hint": "Distingue el precio comercial CFR del flete incluido y verifica qué gastos se excluyen tras la importación.",
+  "summary": "El CFR de 13,600 ya incorpora 1,600 de flete (FOB 12,000). El molde aportado gratuitamente suma 400. El transporte posterior separado (250) no integra el valor en aduana. VA final: USD 14,120.",
+  "legalBasis": "Acuerdo de Valoración OMC, arts. 1, 8.1.b.ii y 8.2; DESPA-PE.01.10a v.7."
+}

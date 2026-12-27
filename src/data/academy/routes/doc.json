@@ -1,0 +1,212 @@
+{
+  "id": "doc",
+  "name": "Documentación comercial",
+  "area": "Documentación",
+  "originals": [
+    "03",
+    "09"
+  ],
+  "goal": "Conciliar unidades, origen y versiones documentarias antes de liberar una orden.",
+  "guides": [
+    "Contrasta factura, B/L y versión autorizada del packing.",
+    "Convierte docenas a piezas y toneladas a kg; origen no equivale a embarque.",
+    "Registra unidades y peso comparables. Si los documentos válidos contradicen la cantidad y no hay sustento, retén la orden; si coinciden, deriva."
+  ],
+  "ref": {
+    "source": "SUNAT · procedimientos de despacho e instructivos",
+    "url": "https://www.sunat.gob.pe/orientacionaduanera/procedimientos/especificos.html",
+    "scope": "Referencia general; los controles internos de versiones son didácticos."
+  },
+  "lessons": [
+    {
+      "index": 0,
+      "title": "Factura, B/L y packing list",
+      "goal": "Identificar qué acredita cada documento.",
+      "body": "La factura registra la compraventa y su precio. El conocimiento de embarque documenta el transporte marítimo y los datos de carga que constan en él. La lista de empaque desglosa bultos y pesos. Ningún documento por sí solo garantiza que todo el despacho sea conforme. La factura puede expresar unidades comerciales y el packing list unidades físicas: primero normaliza las magnitudes.",
+      "diagram": [
+        "Factura → precio, moneda, Incoterm",
+        "B/L → transporte, puertos, bultos",
+        "Packing list → contenido, neto y bruto"
+      ],
+      "example": "Una factura declara 7 docenas; la lista de empaque registra 84 piezas. Son equivalentes.",
+      "error": "Comparar números sin convertir unidades.",
+      "impact": "Rectificaciones innecesarias o cantidad mal declarada.",
+      "question": "Una factura indica 13 docenas. Registra la cantidad equivalente en piezas.",
+      "answer": 156,
+      "solution": "13 × 12 = 156 piezas.",
+      "kind": "number",
+      "tip": "Normaliza unidades en una hoja de conciliación y conserva el documento que respalda cada cifra.",
+      "curiosity": "El conocimiento de embarque a la orden puede negociarse para transferir derechos sobre la mercancía mientras está en tránsito; no todo B/L es negociable.",
+      "source": "Perú · Ley de Títulos Valores N.º 27287, conocimiento de embarque",
+      "url": "https://www.leyes.congreso.gob.pe/Documentos/Leyes/27287.pdf"
+    },
+    {
+      "index": 1,
+      "title": "Versiones y trazabilidad",
+      "goal": "Aplicar la instrucción vigente y distinguir origen de embarque.",
+      "body": "Un archivo posterior no reemplaza automáticamente al anterior: comprueba su emisor, alcance y confirmación. Conserva la versión histórica como evidencia. El origen describe la procedencia económica según la regla aplicable; el puerto de embarque solo informa una etapa logística. Un traslado no confiere automáticamente origen preferencial.",
+      "diagram": [
+        "V1 → conservar historial",
+        "V2 autorizada → usar los campos sustituidos",
+        "Origen ≠ puerto de embarque"
+      ],
+      "example": "Producto fabricado en Italia, embarcado en Amberes. No se cambia origen a Bélgica sin fundamento.",
+      "error": "Modificar origen por coincidencia con puerto o usar un archivo obsoleto.",
+      "impact": "Riesgo de declarar datos sin sustento.",
+      "question": "Packing V1: 720 kg; V2 autorizada: 0.735 toneladas métricas. Registra el bruto vigente en kg.",
+      "answer": 735,
+      "solution": "0.735 × 1,000 = 735 kg.",
+      "kind": "number",
+      "tip": "Registra emisor, versión, fecha y campos sustituidos antes de editar una instrucción.",
+      "curiosity": "UNCITRAL trabaja en instrumentos que extienden la función de los documentos negociables de carga a otros modos de transporte, incluidos equivalentes electrónicos.",
+      "source": "UNCITRAL · documentos negociables de carga",
+      "url": "https://uncitral.un.org/en/working_groups/6/negotiablecargodocuments"
+    },
+    {
+      "index": 2,
+      "title": "Documentos de transporte y origen",
+      "goal": "Seleccionar documento y forma de liberación.",
+      "body": "B/L a la orden puede transferirse mediante endoso; Sea Waybill identifica destinatario sin título negociable; AWB acredita transporte aéreo y no es negociable. Télex Release es una instrucción de liberación tras entrega o rendición de originales cuando corresponde, no un tipo de B/L. Origen preferencial exige reglas y prueba del acuerdo; el no preferencial identifica origen para otras medidas.",
+      "diagram": [
+        "B/L a la orden → posible negociación",
+        "Sea Waybill / AWB → no negociables",
+        "Origen preferencial → acuerdo y prueba"
+      ],
+      "example": "Venta pagada y consignatario identificado: Sea Waybill evita circulación de originales negociables si transportista lo admite.",
+      "error": "Confundir Télex Release con Sea Waybill o certificado de origen con factura.",
+      "impact": "Demora de liberación o preferencia rechazada.",
+      "question": "Importación marítima urgente, 100% pagada, sin necesidad de originales endosables. ¿Alternativa para liberar según condiciones de naviera?",
+      "answer": "Sea Waybill / Télex Release",
+      "solution": "Sea Waybill si se emite así; si hay B/L original, Télex Release solo tras cumplir condiciones del transportista.",
+      "kind": "select",
+      "options": [
+        "B/L a la orden sin endoso",
+        "AWB",
+        "Sea Waybill / Télex Release",
+        "Certificado de origen"
+      ],
+      "tip": "Confirma instrucciones de liberación y requisitos del banco antes de emitir.",
+      "curiosity": "La negociabilidad del conocimiento de embarque se vincula con su forma de emisión, no con el simple transporte marítimo.",
+      "source": "Ley de Títulos Valores · Ley 27287 / SUNAT",
+      "url": "https://www.sunat.gob.pe/orientacionaduanera/procedimientos/especificos.html"
+    },
+    {
+      "index": 3,
+      "title": "UCP 600: tres fechas y un importe",
+      "goal": "Detectar discrepancias reales sin confundir la emisión del B/L con el embarque.",
+      "body": "Si el B/L lleva anotación de embarque a bordo fechada, esa es la fecha de embarque (art. 20). Sin otro plazo en el crédito, los documentos con transporte original se presentan dentro de 21 días calendario desde el embarque y nunca después del vencimiento (art. 14.c). Si el último día cae en inhábil bancario ordinario, pasa al siguiente día hábil (art. 29). Una factura que excede el crédito PUEDE ser aceptada por el banco designado, si no honra ni negocia por encima del importe permitido (art. 18.b).",
+      "diagram": [
+        "1. Embarque: fecha de la anotación a bordo",
+        "2. Plazo: 21 días y vencimiento, el que ocurra primero",
+        "3. Importe: distinguir lo facturado de lo que se paga"
+      ],
+      "example": "B/L emitido el 14/10 con anotación a bordo del 10/10: el plazo corre desde el 10/10 y termina el 31/10. Si ese día es sábado inhábil para el banco, se extiende al lunes 02/11.",
+      "error": "Contar los 21 días desde la emisión del B/L o desde que el exportador recibe los documentos.",
+      "impact": "El banco puede rechazar y el beneficiario pierde la seguridad de pago del crédito; queda sujeto a que el ordenante acepte la discrepancia.",
+      "question": "Crédito UCP 600: USD 80,000 (sin 'about'), último embarque 10/11/2026, vence 05/12/2026, sin plazo especial de presentación. B/L emitido el 12/11 con anotación a bordo del 08/11. Factura por USD 80,600; el cobro solicitado es USD 80,000. Peso bruto 18,400 kg. Documentos presentados el martes 01/12 (30/11 es hábil). ¿Cuál es el dictamen?",
+      "answer": "Presentación tardía; el exceso de la factura no es por sí solo causal obligatoria de rechazo",
+      "solution": "Embarque: 08/11, dentro del límite del 10/11. 08/11 + 21 días = 29/11 (domingo), por lo que el plazo pasa al lunes 30/11. Presentar el 01/12 es tardío aunque el crédito venza el 05/12. La factura de USD 80,600 puede aceptarse porque se cobra USD 80,000. El 12/11 y el peso son distractores.",
+      "kind": "select",
+      "options": [
+        "Presentación tardía; el exceso de la factura no es por sí solo causal obligatoria de rechazo",
+        "Embarque tardío, porque el B/L se emitió el 12/11",
+        "Sin discrepancias, porque el crédito vence recién el 05/12",
+        "Solo exceso de importe, que se cubre con la tolerancia automática del 10%"
+      ],
+      "tip": "Arma el calendario antes de enviar: embarque, día 21, vencimiento y feriados del banco.",
+      "curiosity": "El banco dispone de hasta cinco días hábiles bancarios para examinar; ese plazo no amplía el tuyo para presentar.",
+      "source": "ICC, UCP 600, arts. 14, 16, 18, 20 y 29",
+      "url": "https://library.iccwbo.org/content/tfb/RULES/tfb-ucp600-rules.htm"
+    },
+    {
+      "index": 4,
+      "title": "Origen CAN: cumplir la regla y probarla",
+      "goal": "Separar salto de partida, expedición directa y validez documental.",
+      "body": "Para productos sin requisito específico elaborados con insumos no originarios, la Decisión 416 usa como criterio de transformación el cambio de partida NANDINA (4 dígitos). La expedición directa admite tránsito por un tercer país si se justifica, la carga no entra a comercio o consumo y solo se manipula para conservarla (art. 9). La certificación debe coincidir o ser posterior a la factura (art. 12) y vale un año desde su emisión (art. 14, modificado por la Decisión 923 de 2024).",
+      "diagram": [
+        "1. Producto: insumos no originarios cambian de partida",
+        "2. Ruta: expedición directa acreditada",
+        "3. Prueba: certificado vigente y coherente con la factura"
+      ],
+      "example": "Una plancha eléctrica (partida 8516) fabricada con acero de la 7210 muestra un cambio de partida. Aun así, sin una certificación válida no queda sustentada la preferencia.",
+      "error": "Aplicar el antiguo plazo de 180 días o creer que todo transbordo rompe el origen.",
+      "impact": "La preferencia se observa: la aduana puede exigir garantía y, si no se subsana lo que corresponda, cobrar los gravámenes.",
+      "question": "Importación desde Colombia al amparo de la CAN. Producto 8516 sin requisito específico; insumos no originarios de las partidas 7210 y 8536. Tránsito justificado por Panamá, bajo control aduanero y sin comercialización. Factura del 10/03/2026; certificado emitido el 08/03/2026; despacho el 25/11/2026. Arancel general del caso: 6%. ¿Qué observas?",
+      "answer": "La certificación es anterior a la factura",
+      "solution": "Los insumos cambian a la partida 8516 y el tránsito descrito es compatible con la expedición directa. Al 25/11/2026 no ha pasado un año desde la emisión, aunque sí más de 180 días. El defecto es que el certificado (08/03) precede a la factura (10/03). El arancel de 6% no decide el origen.",
+      "kind": "select",
+      "options": [
+        "La certificación es anterior a la factura",
+        "El certificado venció a los 180 días",
+        "El paso por Panamá elimina siempre el origen",
+        "No hay cambio de partida porque existen insumos importados"
+      ],
+      "tip": "Revisa primero la regla del acuerdo invocado; las reglas CAN no se trasladan a un TLC. Cada TLC fija su prueba de origen, vigencia y condiciones de tránsito.",
+      "curiosity": "La factura puede emitirse desde un tercer país si las mercancías se expiden directamente y se cumplen los requisitos documentales.",
+      "source": "Comunidad Andina, Decisión 416 (arts. 2, 9 y 12) y Decisión 923",
+      "url": "https://normograma.dian.gov.co/dian/compilacion/docs/decision_comisioncandina_dec923.htm"
+    }
+  ],
+  "demos": [
+    {
+      "title": "Identifica la factura",
+      "doc": "invoice",
+      "prompt": "Localiza las referencias y registra la cantidad comercial de bicicletas.",
+      "field": {
+        "key": "a",
+        "label": "Quantity / Cantidad URB-26",
+        "expected": 80,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "La cantidad comercial se obtiene de la fila URB-26."
+    },
+    {
+      "title": "Contrasta el embarque",
+      "doc": "bl",
+      "prompt": "Abre también el packing list. Registra la cantidad correcta de cajas; el B/L mostrado es V1.",
+      "field": {
+        "key": "a",
+        "label": "Packages / Bultos correctos",
+        "expected": 85,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "Las 80 y 5 cajas suman 85, no 84."
+    },
+    {
+      "title": "Normaliza los pesos",
+      "doc": "packing",
+      "prompt": "Suma los pesos brutos de ambas referencias.",
+      "field": {
+        "key": "a",
+        "label": "Gross weight / Peso bruto total (kg)",
+        "expected": 1400,
+        "kind": "number",
+        "options": [],
+        "hint": ""
+      },
+      "feedback": "1320 + 80 = 1400 kg."
+    },
+    {
+      "title": "Decide con evidencia",
+      "doc": "bl",
+      "prompt": "El transportista aún no ha emitido la versión corregida. ¿Qué corresponde?",
+      "field": {
+        "key": "audit",
+        "label": "Actuación ante el B/L preliminar",
+        "expected": "Solicitar corrección al transportista",
+        "kind": "select",
+        "options": [
+          "Aceptar 84 bultos",
+          "Solicitar corrección al transportista",
+          "Modificar el B/L por cuenta propia"
+        ],
+        "hint": ""
+      },
+      "feedback": "El auxiliar solicita corrección; no cambia el documento del transportista."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "06-doble-facturacion-giro-paralelo",
+  "sourceRef": "ORD-17",
+  "title": "Doble facturación y giro paralelo (subvaluación)",
+  "level": "experto",
+  "taxYear": 2026,
+  "brief": "Contrasta la factura para aduana con los giros bancarios SWIFT MT103. Determina el valor real, los tributos dejados de pagar y la tipificación legal.",
+  "documents": [
+    {
+      "title": "Factura INV-904 (presentada para aduana)",
+      "rows": [
+        ["Incoterm", "FOB Shanghái"],
+        ["Total factura", "USD 10,000"],
+        ["Mercancía", "2,000 audífonos bluetooth (SPN 8518.30.00.00)"]
+      ]
+    },
+    {
+      "title": "Borrador de valoración 2026",
+      "rows": [
+        ["Flete internacional", "USD 1,500"],
+        ["Seguro", "USD 100"],
+        ["Valor en aduana declarado", "USD 11,600"],
+        ["Ad valorem / IGV + IPM", "6% / 15.5% + 2.5%"]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Anexo SWIFT MT103",
+      "text": "Dos giros al mismo proveedor: USD 10,000 y USD 15,000 bajo concepto 'soporte comercial' sin servicio distinto de la compra. FOB real pagado: USD 25,000."
+    },
+    {
+      "title": "Marco legal",
+      "text": "Ley N.° 28008, art. 4 (Defraudación de Rentas de Aduana): declarar un valor inferior al real para eludir tributos configura delito sin aplicar el umbral de 4 UIT. Referencia didáctica pendiente de revisión por especialista."
+    }
+  ],
+  "steps": [
+    {
+      "key": "va_real",
+      "label": "Valor en aduana real (USD)",
+      "kind": "number",
+      "expected": 26600,
+      "formula": "(10,000 + 15,000) + 1,500 + 100",
+      "explanation": "El segundo giro forma parte del precio realmente pagado (FOB real = 25,000). Sumando flete (1,500) y seguro (100) resulta USD 26,600."
+    },
+    {
+      "key": "evasion",
+      "label": "Tributos dejados de pagar (USD)",
+      "kind": "number",
+      "expected": 3762,
+      "formula": "(15,000 × 6%) + (15,900 × 18%)",
+      "explanation": "Sobre la diferencia no declarada (15,000): A/V omitido = 900; base IGV/IPM omitida = 15,900 × 18% = 2,862. Total dejado de pagar: USD 3,762."
+    },
+    {
+      "key": "riesgo",
+      "label": "Tipificación legal principal",
+      "kind": "select",
+      "expected": "Defraudación de Rentas de Aduana (Ley 28008, art. 4)",
+      "options": [
+        "Defraudación de Rentas de Aduana (Ley 28008, art. 4)",
+        "Contrabando por mercancía no declarada (Ley 28008)",
+        "Infracción administrativa por error de declaración (LGA)",
+        "Receptación aduanera (Ley 28008)"
+      ],
+      "formula": "Subvaluación intencional → Ley 28008, art. 4",
+      "explanation": "Subvaluar mercancías mediante doble facturación para pagar menos tributos tipifica Defraudación de Rentas de Aduana (sin umbral de 4 UIT)."
+    }
+  ],
+  "hint": "Suma ambos giros bancarios para hallar el FOB real antes de calcular la diferencia tributaria.",
+  "summary": "VA real USD 26,600 (vs. 11,600 declarados); tributos dejados de pagar USD 3,762. Tipifica Defraudación de Rentas de Aduana (Ley 28008, art. 4). No procede numerar el borrador.",
+  "legalBasis": "Ley N.° 28008, art. 4; Acuerdo de Valoración OMC, art. 1; R.S. 102-2026/SUNAT (referencia didáctica)."
+}

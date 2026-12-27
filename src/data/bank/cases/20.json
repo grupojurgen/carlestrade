@@ -1,0 +1,98 @@
+{
+  "id": "20",
+  "area": "Restricciones",
+  "title": "Réplicas de marca y NSO prestada",
+  "client": "Moda Urbana Import S.A.C.",
+  "difficulty": "Experto",
+  "brief": "Revisa la factura y los permisos antes de derivar a numeración. Identifica qué parte del envío presenta riesgo de falsificación y qué autoridad corresponde a cada observación.",
+  "docs": [
+    {
+      "title": "Factura MU-712",
+      "rows": [
+        [
+          "Zapatillas",
+          "600 pares · USD 9,000 · logo idéntico a marca registrada"
+        ],
+        [
+          "Perfumes",
+          "400 unidades · USD 4,000"
+        ],
+        [
+          "Total factura",
+          "USD 13,000"
+        ]
+      ]
+    },
+    {
+      "title": "Notificación Sanitaria Obligatoria (NSO)",
+      "rows": [
+        [
+          "Producto amparado",
+          "Otro producto (no corresponde a los perfumes de la factura)"
+        ],
+        [
+          "Titular",
+          "Otra empresa (no es el importador)"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo del proveedor",
+      "text": "El proveedor confirma que las zapatillas son «réplicas AAA» fabricadas sin licencia del titular de la marca."
+    },
+    {
+      "title": "Anexo legal",
+      "text": "D. Leg. 1092: medidas en frontera para proteger derechos de propiedad intelectual; permite la suspensión del levante y la notificación a INDECOPI. Control sanitario DIGEMID: los productos cosméticos requieren Notificación Sanitaria Obligatoria (NSO) propia del producto y del importador; una NSO emitida para otro producto u otra empresa no ampara el envío. Referencia pendiente de revisión por especialista; verificar vigencia normativa."
+    }
+  ],
+  "fields": [
+    {
+      "key": "unidades_pi",
+      "label": "Pares de zapatillas con riesgo de falsificación",
+      "expected": 600,
+      "initial": "",
+      "kind": "number"
+    },
+    {
+      "key": "entidad_pi",
+      "label": "Entidad competente por marcas falsificadas",
+      "expected": "INDECOPI (medidas en frontera · D. Leg. 1092)",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "INDECOPI (medidas en frontera · D. Leg. 1092)",
+        "SUNARP (registro de propiedad)",
+        "SENASA (control sanitario y fitosanitario)",
+        "SUCAMEC (bienes fiscalizados)"
+      ]
+    },
+    {
+      "key": "entidad_rest",
+      "label": "Autoridad sectorial para perfumes",
+      "expected": "DIGEMID (Notificación Sanitaria Obligatoria)",
+      "initial": "",
+      "kind": "select",
+      "options": [
+        "DIGEMID (Notificación Sanitaria Obligatoria)",
+        "DIGESA (Registro Sanitario de alimentos)",
+        "SENASA (Permiso Fitosanitario de Importación)",
+        "INDECOPI (medidas en frontera · D. Leg. 1092)"
+      ]
+    }
+  ],
+  "solution": "Las 600 zapatillas con logo idéntico a una marca registrada, confirmadas como réplicas sin licencia, activan las medidas en frontera: suspensión del levante y notificación a INDECOPI (D. Leg. 1092). Los 400 perfumes requieren NSO propia ante DIGEMID; una NSO de otro producto y otra empresa no los ampara. No numerar todo junto: retener y gestionar la incidencia con el responsable autorizado.",
+  "hint": "Separa los dos productos: cada uno tiene una autoridad y una observación distinta.",
+  "action": "Derivar a numeración",
+  "correct": "hold",
+  "event": "El importador escribe: «Las zapatillas son calidad espejo y la NSO del perfume ya funcionó antes; numera todo junto».",
+  "reviewStatus": "Pendiente de revisión por especialista aduanero",
+  "canInspect": false,
+  "requireDataBeforeDecide": true,
+  "impact": {
+    "amount": 13000,
+    "formula": "USD 9,000 + USD 4,000",
+    "description": "Valor de la mercancía cuyo levante queda suspendido; no es multa ni pérdida realizada."
+  }
+}

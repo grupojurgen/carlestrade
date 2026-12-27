@@ -1,0 +1,21 @@
+{
+  "id": "03-dpu-descarga-almacen",
+  "title": "Entrega en destino con descarga incluida por el vendedor",
+  "level": "intermedio",
+  "route": {
+    "origin": "Monterrey, México",
+    "destination": "Almacén en Lurín, Perú",
+    "mode": "multimodal"
+  },
+  "cargo": "Maquinaria pesada que requiere grúa especializada",
+  "scenario": "El comprador no cuenta con montacargas ni grúa para bajar la maquinaria del camión en Lurín. Acuerda que el vendedor se encargue del transporte internacional, el traslado local y la descarga física dentro del almacén, mientras el comprador realiza y paga el despacho de importación en SUNAT.",
+  "requirements": [
+    "Vendedor asume el riesgo hasta la entrega en destino",
+    "Vendedor realiza y asume la descarga en el lugar convenido",
+    "Comprador realiza el despacho de importación y paga tributos"
+  ],
+  "correctCode": "DPU",
+  "explanation": "DPU (Delivered at Place Unloaded) es la única regla Incoterms 2020 en la que el vendedor está obligado a descargar la mercancía en el lugar de destino convenido. El despacho de importación sigue siendo responsabilidad del comprador.",
+  "commonTrap": "Elegir DAP pensando que incluye la descarga: bajo DAP el vendedor entrega sobre el medio de transporte listo para descargar, pero la descarga corre por cuenta y riesgo del comprador.",
+  "hint": "¿Cuál es la única regla del grupo D que obliga al vendedor a descargar en destino?"
+}

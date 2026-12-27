@@ -1,0 +1,113 @@
+{
+  "id": "09",
+  "area": "Exportación",
+  "title": "Cambio de última hora",
+  "client": "Agrofrío Export",
+  "difficulty": "Avanzado",
+  "brief": "Actualiza las instrucciones de embarque de la versión vigente, no del pedido original.",
+  "docs": [
+    {
+      "title": "Orden comercial",
+      "rows": [
+        [
+          "Producto",
+          "Mango congelado"
+        ],
+        [
+          "Destino",
+          "Valencia"
+        ],
+        [
+          "Temperatura contractual",
+          "-18 °C"
+        ]
+      ]
+    },
+    {
+      "title": "Booking V1",
+      "rows": [
+        [
+          "Bultos",
+          "500"
+        ],
+        [
+          "Neto",
+          "10,000 kg"
+        ],
+        [
+          "Bruto",
+          "10,600 kg"
+        ],
+        [
+          "Puerto",
+          "Valencia"
+        ]
+      ]
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Packing list V2 · definitivo",
+      "text": "480 cajas × 20 kg netos. Cada caja pesa 1.2 kg de embalaje. 10 pallets de 25 kg cada uno, incluidos en bruto de carga, no tara del contenedor."
+    },
+    {
+      "title": "Instrucción del cliente V2",
+      "text": "Puerto de descarga confirmado: Algeciras. Mantener temperatura contractual de -18 °C. V2 reemplaza booking V1 para estos datos."
+    }
+  ],
+  "fields": [
+    {
+      "key": "net",
+      "label": "Peso neto de carga (kg)",
+      "expected": 9600,
+      "initial": 10000,
+      "kind": "number"
+    },
+    {
+      "key": "gross",
+      "label": "Peso bruto de carga (kg)",
+      "expected": 10426,
+      "initial": 10600,
+      "kind": "number"
+    },
+    {
+      "key": "temp",
+      "label": "Temperatura de consigna (°C)",
+      "expected": -18,
+      "initial": -12,
+      "kind": "number"
+    },
+    {
+      "key": "boxes",
+      "label": "Bultos (cajas)",
+      "expected": 480,
+      "initial": 500,
+      "kind": "number"
+    },
+    {
+      "key": "port",
+      "label": "Puerto de descarga",
+      "expected": "Algeciras",
+      "initial": "Valencia",
+      "kind": "select",
+      "options": [
+        "Valencia",
+        "Algeciras",
+        "Barcelona",
+        "Róterdam"
+      ]
+    }
+  ],
+  "solution": "480 × 20 = 9,600 netos. Bruto = 9,600 + 576 de cajas + 250 de pallets = 10,426 kg. Puerto Algeciras; -18 °C. No confundir bruto de carga con VGM del contenedor. Criterio técnico: instrucciones de embarque vigentes, peso bruto de carga y masa bruta verificada del contenedor diferenciados (SOLAS, cap. VI, regla 2).",
+  "hint": "Revisa qué versión está vigente y distingue embalaje, pallet y tara.",
+  "action": "Enviar instrucciones",
+  "correct": "send",
+  "event": "Llegó el packing list definitivo; comprueba la versión.",
+  "canInspect": false,
+  "requireDataBeforeDecide": false,
+  "impact": {
+    "amount": 240,
+    "formula": "480 cajas × USD 0.50",
+    "description": "Costo hipotético de reetiquetado; tarifa interna supuesta por caja."
+  }
+}

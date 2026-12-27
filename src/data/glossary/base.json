@@ -1,0 +1,1453 @@
+{
+  "version": "1.4.0",
+  "terms": [
+    {
+      "id": "base-1",
+      "p": 1,
+      "cat": "Logística",
+      "es": "Activos logísticos",
+      "en": "Logistics assets",
+      "def": "Infraestructura y recursos que permiten producir, almacenar y transportar mercancías, como puertos, vías y almacenes."
+    },
+    {
+      "id": "base-2",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Abandono legal",
+      "en": "Legal abandonment",
+      "def": "Situación aduanera que se configura al vencer determinados plazos legales. La recuperación puede proceder antes de la disposición efectiva, según la normativa."
+    },
+    {
+      "id": "base-3",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Aforo",
+      "en": "Customs examination",
+      "def": "Verificación aduanera de datos y características de la mercancía mediante revisión documental o reconocimiento físico, según corresponda."
+    },
+    {
+      "id": "base-4",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Agente de aduana",
+      "en": "Customs broker",
+      "def": "Persona autorizada para gestionar trámites aduaneros por cuenta de terceros dentro de sus facultades legales."
+    },
+    {
+      "id": "base-5",
+      "p": 1,
+      "cat": "Transporte marítimo",
+      "es": "Agente de carga internacional",
+      "en": "Freight forwarder",
+      "def": "Organiza embarques, consolida o desconsolida carga y emite documentos propios de su actividad. No equivale necesariamente al shipper."
+    },
+    {
+      "id": "base-6",
+      "p": 1,
+      "cat": "Transporte marítimo",
+      "es": "Agentes generales",
+      "en": "General shipping agents",
+      "def": "Representantes comerciales de una naviera o principal que actúan conforme a su mandato."
+    },
+    {
+      "id": "base-7",
+      "p": 1,
+      "cat": "Transporte marítimo",
+      "es": "Agentes marítimos o agencias portuarias",
+      "en": "Shipping agents",
+      "def": "Representan al buque o a su principal en las gestiones portuarias, administrativas y de atención a la nave."
+    },
+    {
+      "id": "base-8",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Almacén aduanero",
+      "en": "Customs warehouse",
+      "def": "Instalación autorizada para almacenar mercancías bajo control aduanero; comprende depósitos temporales y aduaneros."
+    },
+    {
+      "id": "base-9",
+      "p": 1,
+      "cat": "Transporte marítimo",
+      "es": "Flete todo incluido (All in)",
+      "en": "All-in freight rate",
+      "def": "Tarifa que reúne el flete y determinados recargos. Confirma por escrito qué conceptos incluye y cuáles excluye."
+    },
+    {
+      "id": "base-10",
+      "p": 2,
+      "cat": "Transporte marítimo",
+      "es": "Armador",
+      "en": "Shipowner / ship operator",
+      "def": "Responsable de la explotación y gestión operativa del buque, sea o no su propietario."
+    },
+    {
+      "id": "base-11",
+      "p": 2,
+      "cat": "Documentación",
+      "es": "Reserva de espacio (Booking note)",
+      "en": "Booking note",
+      "def": "Confirmación o documento de reserva de espacio que indica condiciones e instrucciones del transporte contratado."
+    },
+    {
+      "id": "base-12",
+      "p": 2,
+      "cat": "Transporte marítimo",
+      "es": "Carga fraccionada (break bulk)",
+      "en": "Break bulk",
+      "def": "Carga manipulada en piezas individuales, fuera de la modalidad habitual de contenedor estándar."
+    },
+    {
+      "id": "base-13",
+      "p": 2,
+      "cat": "Transporte marítimo",
+      "es": "Cabotaje",
+      "en": "Cabotage",
+      "def": "Transporte nacional entre puntos del mismo país. En el Perú, su alcance marítimo se determina por la legislación aplicable."
+    },
+    {
+      "id": "base-14",
+      "p": 2,
+      "cat": "Logística",
+      "es": "Cadena de frío",
+      "en": "Cold chain",
+      "def": "Cadena de suministro que mantiene la temperatura requerida del producto durante almacenamiento y transporte."
+    },
+    {
+      "id": "base-15",
+      "p": 2,
+      "cat": "Transporte marítimo",
+      "es": "Capitán del buque",
+      "en": "Ship master",
+      "def": "Responsable del mando y gobierno de la nave, con las atribuciones establecidas por la normativa."
+    },
+    {
+      "id": "base-16",
+      "p": 2,
+      "cat": "Logística",
+      "es": "Carga NNUU (mercancías peligrosas)",
+      "en": "Dangerous goods / UN number",
+      "def": "Mercancías sujetas a reglas especiales de seguridad; el número ONU identifica sustancias o artículos peligrosos cuando corresponde."
+    },
+    {
+      "id": "base-17",
+      "p": 2,
+      "cat": "Logística",
+      "es": "Código IMDG",
+      "en": "International Maritime Dangerous Goods Code",
+      "def": "Código internacional para el transporte marítimo de mercancías peligrosas."
+    },
+    {
+      "id": "base-18",
+      "p": 2,
+      "cat": "Documentación",
+      "es": "Consignante",
+      "en": "Shipper / consignor",
+      "def": "Persona que expide la mercancía hacia un destinatario. En los documentos de transporte figura según las condiciones de emisión."
+    },
+    {
+      "id": "base-19",
+      "p": 2,
+      "cat": "Documentación",
+      "es": "Consignatario",
+      "en": "Consignee",
+      "def": "Persona a cuyo nombre se consigna la mercancía o que adquiere derechos mediante el documento de transporte, cuando corresponde."
+    },
+    {
+      "id": "base-20",
+      "p": 2,
+      "cat": "Logística",
+      "es": "Consolidación",
+      "en": "Consolidation",
+      "def": "Agrupación de distintos envíos para aprovechar una misma unidad o servicio de transporte."
+    },
+    {
+      "id": "base-21",
+      "p": 2,
+      "cat": "Tecnología",
+      "es": "Contenedores inteligentes",
+      "en": "Smart containers",
+      "def": "Contenedores con dispositivos que permiten registrar y comunicar ubicación, estado u otras variables."
+    },
+    {
+      "id": "base-22",
+      "p": 2,
+      "cat": "Finanzas",
+      "es": "Crédito (obligación)",
+      "en": "Credit / claim",
+      "def": "Derecho del acreedor a exigir el cumplimiento de una prestación al deudor. En financiación, también designa fondos concedidos bajo condiciones pactadas."
+    },
+    {
+      "id": "base-23",
+      "p": 2,
+      "cat": "Logística",
+      "es": "Carga consolidada",
+      "en": "Consolidated cargo",
+      "def": "Mercancías agrupadas para su transporte conjunto, con la documentación de transporte correspondiente."
+    },
+    {
+      "id": "base-24",
+      "p": 2,
+      "cat": "Aduanas",
+      "es": "Depósito aduanero",
+      "en": "Customs warehouse / warehousing",
+      "def": "Local autorizado para mercancías destinadas al régimen de depósito aduanero."
+    },
+    {
+      "id": "base-25",
+      "p": 2,
+      "cat": "Aduanas",
+      "es": "Depósito temporal",
+      "en": "Temporary storage facility",
+      "def": "Local autorizado para almacenar temporalmente mercancías pendientes de las actuaciones aduaneras aplicables."
+    },
+    {
+      "id": "base-26",
+      "p": 2,
+      "cat": "Logística",
+      "es": "Desconsolidación",
+      "en": "Deconsolidation",
+      "def": "Separación de envíos agrupados para distribuirlos a sus destinatarios."
+    },
+    {
+      "id": "base-27",
+      "p": 3,
+      "cat": "Aduanas",
+      "es": "Despacho aduanero",
+      "en": "Customs clearance",
+      "def": "Conjunto de formalidades necesarias para someter mercancías a un régimen aduanero."
+    },
+    {
+      "id": "base-28",
+      "p": 3,
+      "cat": "Aduanas",
+      "es": "Despachador de aduana",
+      "en": "Customs declarant / broker",
+      "def": "Persona facultada para gestionar el despacho según la Ley General de Aduanas y sus requisitos."
+    },
+    {
+      "id": "base-29",
+      "p": 3,
+      "cat": "Tecnología",
+      "es": "EDI",
+      "en": "Electronic Data Interchange",
+      "def": "Intercambio electrónico de datos comerciales estructurados entre sistemas, como pedidos o facturas."
+    },
+    {
+      "id": "base-30",
+      "p": 3,
+      "cat": "Logística",
+      "es": "Embalaje",
+      "en": "Packaging",
+      "def": "Material y preparación que protegen la mercancía durante almacenamiento y transporte; no confundir con estiba."
+    },
+    {
+      "id": "base-31",
+      "p": 3,
+      "cat": "Tecnología",
+      "es": "Embalaje inteligente",
+      "en": "Smart packaging",
+      "def": "Sistema de envase o embalaje capaz de registrar o comunicar información del producto o su entorno."
+    },
+    {
+      "id": "base-32",
+      "p": 3,
+      "cat": "Logística",
+      "es": "Empresa de servicio de entrega rápida",
+      "en": "Express delivery company",
+      "def": "Operador autorizado que presta servicios internacionales de envíos de entrega rápida."
+    },
+    {
+      "id": "base-33",
+      "p": 3,
+      "cat": "Logística",
+      "es": "Empresa del servicio postal",
+      "en": "Postal service operator",
+      "def": "Operador autorizado que presta servicios postales internacionales."
+    },
+    {
+      "id": "base-34",
+      "p": 3,
+      "cat": "Finanzas",
+      "es": "Endosar",
+      "en": "Endorse",
+      "def": "Transferir o legitimar derechos mediante endoso cuando el título y la legislación lo permiten."
+    },
+    {
+      "id": "base-35",
+      "p": 3,
+      "cat": "Incoterms y comercio",
+      "es": "Entrega",
+      "en": "Delivery",
+      "def": "En Incoterms, punto o acto en que el vendedor cumple la entrega y se transmite el riesgo conforme a la regla pactada."
+    },
+    {
+      "id": "base-36",
+      "p": 3,
+      "cat": "Logística",
+      "es": "Entrega rápida",
+      "en": "Express delivery / courier",
+      "def": "Servicio de envío urgente de documentos o mercancías con su documentación correspondiente."
+    },
+    {
+      "id": "base-37",
+      "p": 3,
+      "cat": "Tecnología",
+      "es": "ERP",
+      "en": "Enterprise Resource Planning",
+      "def": "Sistema que integra procesos y datos empresariales, como compras, inventarios y finanzas."
+    },
+    {
+      "id": "base-38",
+      "p": 3,
+      "cat": "Logística",
+      "es": "Eslinga",
+      "en": "Sling",
+      "def": "Elemento de izaje utilizado para elevar o manipular carga con equipos apropiados."
+    },
+    {
+      "id": "base-39",
+      "p": 4,
+      "cat": "Logística",
+      "es": "Estiba",
+      "en": "Stowage",
+      "def": "Colocación y distribución de la carga en un espacio de transporte o almacenamiento, atendiendo a seguridad y estabilidad."
+    },
+    {
+      "id": "base-40",
+      "p": 4,
+      "cat": "Tecnología",
+      "es": "Etiquetas RFID",
+      "en": "Radio-frequency identification tags",
+      "def": "Etiquetas que permiten identificar objetos mediante radiofrecuencia y facilitar la captura de datos."
+    },
+    {
+      "id": "base-41",
+      "p": 4,
+      "cat": "Transporte marítimo",
+      "es": "FCL",
+      "en": "Full Container Load",
+      "def": "Servicio de contenedor completo asignado a un envío; no exige que se ocupe físicamente todo su volumen."
+    },
+    {
+      "id": "base-42",
+      "p": 4,
+      "cat": "Aduanas",
+      "es": "Formalidad aduanera",
+      "en": "Customs formality",
+      "def": "Acción o requisito exigido por la legislación aduanera a los interesados o a la autoridad."
+    },
+    {
+      "id": "base-43",
+      "p": 4,
+      "cat": "Transporte marítimo",
+      "es": "Ingreso al terminal (Gate in)",
+      "en": "Gate in",
+      "def": "Registro de ingreso del contenedor a una instalación; puede ser lleno o vacío según el movimiento."
+    },
+    {
+      "id": "base-44",
+      "p": 4,
+      "cat": "Transporte marítimo",
+      "es": "Salida del terminal (Gate out)",
+      "en": "Gate out",
+      "def": "Registro de salida del contenedor de una instalación; puede ser lleno o vacío según el movimiento."
+    },
+    {
+      "id": "base-45",
+      "p": 4,
+      "cat": "Logística",
+      "es": "Gestión de inventarios",
+      "en": "Inventory management",
+      "def": "Control de existencias, entradas, salidas, disponibilidad y reposición de productos."
+    },
+    {
+      "id": "base-46",
+      "p": 4,
+      "cat": "Transporte marítimo",
+      "es": "LCL",
+      "en": "Less than Container Load",
+      "def": "Servicio en el que la carga comparte contenedor con otros envíos consolidados."
+    },
+    {
+      "id": "base-47",
+      "p": 4,
+      "cat": "Aduanas",
+      "es": "Levante",
+      "en": "Customs release",
+      "def": "Autorización de la autoridad aduanera para disponer de la mercancía conforme al régimen solicitado."
+    },
+    {
+      "id": "base-48",
+      "p": 4,
+      "cat": "Transporte marítimo",
+      "es": "Condiciones de línea (Liner terms, LT)",
+      "en": "Liner terms",
+      "def": "Condiciones de flete de línea regular; la inclusión de carga, descarga y estiba depende de la tarifa y contrato."
+    },
+    {
+      "id": "base-49",
+      "p": 4,
+      "cat": "Logística",
+      "es": "Logística inversa",
+      "en": "Reverse logistics",
+      "def": "Gestión de devoluciones, reparación, reutilización, reciclaje y otros flujos de retorno."
+    },
+    {
+      "id": "base-50",
+      "p": 4,
+      "cat": "Logística",
+      "es": "Mapa de flujo de valor (VSM)",
+      "en": "Value Stream Mapping",
+      "def": "Representación de flujos de materiales e información para identificar valor, tiempos y desperdicios."
+    },
+    {
+      "id": "base-51",
+      "p": 4,
+      "cat": "Incoterms y comercio",
+      "es": "Maquila",
+      "en": "Contract manufacturing / processing",
+      "def": "Producción o transformación por encargo, frecuentemente con insumos aportados por terceros para exportación."
+    },
+    {
+      "id": "base-52",
+      "p": 4,
+      "cat": "Documentación",
+      "es": "MSDS (hoja de seguridad)",
+      "en": "Material Safety Data Sheet / SDS",
+      "def": "Documento de información sobre riesgos, manejo y seguridad de materiales; actualmente también se denomina SDS."
+    },
+    {
+      "id": "base-53",
+      "p": 5,
+      "cat": "Aduanas",
+      "es": "Mercancía",
+      "en": "Goods",
+      "def": "Bien susceptible de clasificación arancelaria y de destinación a un régimen aduanero."
+    },
+    {
+      "id": "base-54",
+      "p": 5,
+      "cat": "Transporte marítimo",
+      "es": "Naviera",
+      "en": "Shipping line",
+      "def": "Empresa que ofrece o gestiona comercialmente servicios de transporte marítimo."
+    },
+    {
+      "id": "base-55",
+      "p": 5,
+      "cat": "Documentación",
+      "es": "Parte a notificar (Notify party)",
+      "en": "Notify party",
+      "def": "Persona a la que se debe avisar de la llegada de la carga; no necesariamente es el consignatario."
+    },
+    {
+      "id": "base-56",
+      "p": 5,
+      "cat": "Documentación",
+      "es": "Nota de tarja",
+      "en": "Tally sheet",
+      "def": "Registro que documenta la recepción física de mercancías y permite contrastarla con la información declarada."
+    },
+    {
+      "id": "base-57",
+      "p": 5,
+      "cat": "Transporte marítimo",
+      "es": "Carga sobredimensionada (OOG)",
+      "en": "Out of Gauge cargo",
+      "def": "Carga cuyas dimensiones exceden las de un contenedor estándar y puede requerir equipos especiales."
+    },
+    {
+      "id": "base-58",
+      "p": 5,
+      "cat": "Aduanas",
+      "es": "Operador de comercio exterior (OCE)",
+      "en": "Foreign trade operator",
+      "def": "Persona autorizada por la Administración Aduanera para realizar actividades previstas en la legislación; distinguir del operador interviniente."
+    },
+    {
+      "id": "base-59",
+      "p": 5,
+      "cat": "Logística",
+      "es": "Operador de transporte multimodal internacional",
+      "en": "Multimodal transport operator",
+      "def": "Contrata y asume responsabilidad por un transporte multimodal conforme al documento y condiciones aplicables."
+    },
+    {
+      "id": "base-60",
+      "p": 5,
+      "cat": "Logística",
+      "es": "Operadores logísticos (3PL)",
+      "en": "Third-party logistics provider",
+      "def": "Empresa que presta servicios logísticos externalizados, como almacenamiento, transporte o preparación de pedidos."
+    },
+    {
+      "id": "base-61",
+      "p": 5,
+      "cat": "Logística",
+      "es": "Empaque (Packing)",
+      "en": "Packing",
+      "def": "Preparación y embalado de productos de un pedido antes del envío."
+    },
+    {
+      "id": "base-62",
+      "p": 5,
+      "cat": "Logística",
+      "es": "Preparación de pedidos (Picking)",
+      "en": "Picking",
+      "def": "Selección y recolección de productos del almacén para preparar un pedido."
+    },
+    {
+      "id": "base-63",
+      "p": 5,
+      "cat": "Transporte marítimo",
+      "es": "Porteador (transportista)",
+      "en": "Carrier",
+      "def": "Parte que asume la obligación contractual de transportar y entregar mercancías en las condiciones convenidas."
+    },
+    {
+      "id": "base-64",
+      "p": 6,
+      "cat": "Transporte marítimo",
+      "es": "Preapilamiento (Pre-stacking)",
+      "en": "Pre-stacking",
+      "def": "Zona de preapilamiento o preparación temporal de contenedores antes de su movimiento portuario."
+    },
+    {
+      "id": "base-65",
+      "p": 6,
+      "cat": "Transporte marítimo",
+      "es": "Puerto",
+      "en": "Port",
+      "def": "Infraestructura y espacio que permiten la atención de naves y el intercambio de carga o pasajeros."
+    },
+    {
+      "id": "base-66",
+      "p": 6,
+      "cat": "Logística",
+      "es": "Servicio postal",
+      "en": "Postal service",
+      "def": "Actividades de admisión, clasificación, transporte y entrega de envíos postales."
+    },
+    {
+      "id": "base-67",
+      "p": 6,
+      "cat": "Finanzas",
+      "es": "Siniestro",
+      "en": "Insured event / loss",
+      "def": "Materialización de un riesgo que puede dar lugar a cobertura o indemnización conforme al contrato de seguro."
+    },
+    {
+      "id": "base-68",
+      "p": 6,
+      "cat": "Logística",
+      "es": "SKU",
+      "en": "Stock Keeping Unit",
+      "def": "Código interno que identifica una referencia o variante de producto para gestionar inventarios."
+    },
+    {
+      "id": "base-69",
+      "p": 6,
+      "cat": "Logística",
+      "es": "Asignación de ubicaciones (Slotting)",
+      "en": "Slotting",
+      "def": "Asignación de ubicaciones a productos para optimizar almacenamiento y preparación de pedidos."
+    },
+    {
+      "id": "base-70",
+      "p": 6,
+      "cat": "Transporte marítimo",
+      "es": "Bastidor de izaje (Spreader)",
+      "en": "Container spreader",
+      "def": "Dispositivo de izaje que se acopla a las esquinas del contenedor para levantarlo."
+    },
+    {
+      "id": "base-71",
+      "p": 6,
+      "cat": "Transporte marítimo",
+      "es": "Apilador de contenedores (Stacker)",
+      "en": "Reach stacker / stacker",
+      "def": "Equipo móvil utilizado para manipular y apilar contenedores, según su configuración."
+    },
+    {
+      "id": "base-72",
+      "p": 6,
+      "cat": "Finanzas",
+      "es": "Cobertura de mercancías en tránsito y almacén (Stock throughput)",
+      "en": "Stock throughput",
+      "def": "En seguros, cobertura integrada de mercancías a lo largo del tránsito y almacenamiento, según contrato. No equivale a consolidación de carga."
+    },
+    {
+      "id": "base-73",
+      "p": 6,
+      "cat": "Finanzas",
+      "es": "SWIFT",
+      "en": "Society for Worldwide Interbank Financial Telecommunication",
+      "def": "Red de mensajería financiera estandarizada y segura; transmite instrucciones, no mueve fondos por sí misma."
+    },
+    {
+      "id": "base-74",
+      "p": 6,
+      "cat": "Logística",
+      "es": "Terminal",
+      "en": "Terminal",
+      "def": "Instalación donde se reciben, transfieren, almacenan o despachan cargas o pasajeros."
+    },
+    {
+      "id": "base-75",
+      "p": 6,
+      "cat": "Transporte marítimo",
+      "es": "THC",
+      "en": "Terminal Handling Charge",
+      "def": "Cargo por manipulación en terminal; su alcance y responsable de pago dependen de la cotización."
+    },
+    {
+      "id": "base-76",
+      "p": 7,
+      "cat": "Finanzas",
+      "es": "Título valor",
+      "en": "Negotiable instrument / security",
+      "def": "Documento o registro que incorpora derechos patrimoniales conforme a ley; su circulación y endoso dependen de su naturaleza."
+    },
+    {
+      "id": "base-77",
+      "p": 7,
+      "cat": "Logística",
+      "es": "Tracción",
+      "en": "Container trucking / drayage",
+      "def": "Traslado terrestre de un contenedor entre instalaciones logísticas o portuarias."
+    },
+    {
+      "id": "base-78",
+      "p": 7,
+      "cat": "Aduanas",
+      "es": "Trámites aduaneros",
+      "en": "Customs procedures",
+      "def": "Gestiones y requisitos documentales, de información o control previstos en la normativa aduanera."
+    },
+    {
+      "id": "base-79",
+      "p": 7,
+      "cat": "Transporte marítimo",
+      "es": "Transferencia (portuaria)",
+      "en": "Terminal transfer",
+      "def": "Traslado de carga o contenedores entre áreas del terminal y el muelle, según la operación."
+    },
+    {
+      "id": "base-80",
+      "p": 7,
+      "cat": "Transporte marítimo",
+      "es": "Transitario",
+      "en": "Freight forwarder",
+      "def": "Organiza y coordina el transporte y servicios logísticos por cuenta de sus clientes; véase agente de carga internacional."
+    },
+    {
+      "id": "base-81",
+      "p": 7,
+      "cat": "Logística",
+      "es": "Transporte multimodal internacional",
+      "en": "International multimodal transport",
+      "def": "Transporte internacional mediante dos o más modos bajo un contrato multimodal."
+    },
+    {
+      "id": "base-82",
+      "p": 7,
+      "cat": "Transporte marítimo",
+      "es": "Transportista o su representante en el país",
+      "en": "Carrier or local representative",
+      "def": "Prestador del transporte internacional o su representante, sujeto a los requisitos aplicables."
+    },
+    {
+      "id": "base-83",
+      "p": 7,
+      "cat": "Logística",
+      "es": "Trazabilidad",
+      "en": "Traceability",
+      "def": "Capacidad de seguir el historial, ubicación y trayectoria de un producto o lote mediante registros identificables."
+    },
+    {
+      "id": "base-84",
+      "p": 7,
+      "cat": "Logística",
+      "es": "Trincar",
+      "en": "Lashing / securing",
+      "def": "Sujetar o asegurar la carga para limitar sus movimientos durante el transporte."
+    },
+    {
+      "id": "base-85",
+      "p": 7,
+      "cat": "Transporte marítimo",
+      "es": "Trimar",
+      "en": "Trimming",
+      "def": "Distribuir o nivelar carga a granel dentro de las bodegas conforme a criterios de seguridad y operación."
+    },
+    {
+      "id": "base-86",
+      "p": 8,
+      "cat": "Finanzas",
+      "es": "Warrant",
+      "en": "Warehouse warrant",
+      "def": "Título valor emitido por un almacén general de depósito que permite constituir una garantía sobre mercancías depositadas, según ley."
+    },
+    {
+      "id": "base-87",
+      "p": 8,
+      "cat": "Tecnología",
+      "es": "WMS",
+      "en": "Warehouse Management System",
+      "def": "Software de gestión de almacenes, ubicaciones, inventarios y preparación de pedidos."
+    },
+    {
+      "id": "base-88",
+      "p": 8,
+      "cat": "Aduanas",
+      "es": "Zona franca",
+      "en": "Free zone",
+      "def": "Área delimitada que cuenta con un tratamiento aduanero especial en los términos de su normativa."
+    },
+    {
+      "id": "base-89",
+      "p": 8,
+      "cat": "Aduanas",
+      "es": "Zona primaria",
+      "en": "Primary customs zone",
+      "def": "Parte del territorio aduanero habilitada para operaciones y servicios bajo control aduanero."
+    },
+    {
+      "id": "base-90",
+      "p": 8,
+      "cat": "Aduanas",
+      "es": "Zona secundaria",
+      "en": "Secondary customs zone",
+      "def": "Parte del territorio aduanero no comprendida como zona primaria o zona franca."
+    },
+    {
+      "id": "base-91",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Declaración Aduanera de Mercancías (DAM)",
+      "en": "Goods declaration",
+      "def": "Declaración mediante la cual se solicita un régimen aduanero y se proporciona información de las mercancías."
+    },
+    {
+      "id": "base-92",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Canal verde",
+      "en": "Green channel",
+      "def": "Canal que, según el procedimiento aplicable, no requiere revisión documental ni reconocimiento físico ordinario para el levante; deben cumplirse las demás formalidades."
+    },
+    {
+      "id": "base-93",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Canal naranja",
+      "en": "Orange channel",
+      "def": "Canal de revisión documentaria, sujeto a las actuaciones adicionales que correspondan."
+    },
+    {
+      "id": "base-94",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Canal rojo",
+      "en": "Red channel",
+      "def": "Canal de reconocimiento físico y revisión de la información aplicable."
+    },
+    {
+      "id": "base-95",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Numeración de la DAM",
+      "en": "Declaration registration",
+      "def": "Registro de la declaración aduanera por el sistema, con la asignación de su número."
+    },
+    {
+      "id": "base-96",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Régimen aduanero",
+      "en": "Customs procedure",
+      "def": "Destino jurídico que se solicita para las mercancías, como importación para el consumo o exportación definitiva."
+    },
+    {
+      "id": "base-97",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Mercancía restringida",
+      "en": "Restricted goods",
+      "def": "Mercancía cuyo ingreso o salida está condicionado a requisitos o autorizaciones sectoriales."
+    },
+    {
+      "id": "base-98",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "VUCE",
+      "en": "Single Window for Foreign Trade",
+      "def": "Ventanilla Única de Comercio Exterior: plataforma para tramitar procedimientos vinculados al comercio exterior."
+    },
+    {
+      "id": "base-99",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Despacho anticipado",
+      "en": "Advance clearance",
+      "def": "Modalidad en la que se numera la declaración antes de la llegada del medio de transporte, bajo las condiciones aplicables."
+    },
+    {
+      "id": "base-100",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "SUNAT",
+      "en": "National Superintendency of Customs and Tax Administration",
+      "def": "Entidad peruana que administra tributos internos y aduaneros, entre otras funciones."
+    },
+    {
+      "id": "base-101",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Importación para el consumo",
+      "en": "Import for home use",
+      "def": "Régimen que permite el ingreso de mercancías al territorio aduanero para su consumo, cumpliendo las formalidades y obligaciones aplicables."
+    },
+    {
+      "id": "base-102",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Exportación definitiva",
+      "en": "Permanent export",
+      "def": "Régimen que permite la salida de mercancías nacionales o nacionalizadas para su uso o consumo definitivo en el exterior."
+    },
+    {
+      "id": "base-103",
+      "p": 0,
+      "cat": "Aduanas",
+      "es": "Reconocimiento físico",
+      "en": "Physical examination",
+      "def": "Actuación aduanera que permite verificar físicamente la mercancía y contrastarla con lo declarado."
+    },
+    {
+      "id": "base-104",
+      "p": 0,
+      "cat": "Clasificación y origen",
+      "es": "Sistema Armonizado (SA)",
+      "en": "Harmonized System (HS)",
+      "def": "Nomenclatura internacional de mercancías organizada en capítulos, partidas y subpartidas de seis dígitos."
+    },
+    {
+      "id": "base-105",
+      "p": 0,
+      "cat": "Clasificación y origen",
+      "es": "NANDINA",
+      "en": "Andean tariff nomenclature",
+      "def": "Nomenclatura común de los países de la Comunidad Andina, basada en el Sistema Armonizado y expresada a ocho dígitos."
+    },
+    {
+      "id": "base-106",
+      "p": 0,
+      "cat": "Clasificación y origen",
+      "es": "Subpartida nacional",
+      "en": "National tariff subheading",
+      "def": "Código arancelario peruano de diez dígitos que identifica mercancías en el arancel nacional."
+    },
+    {
+      "id": "base-107",
+      "p": 0,
+      "cat": "Clasificación y origen",
+      "es": "RGI",
+      "en": "General Rules for the Interpretation (GRI)",
+      "def": "Reglas Generales para la Interpretación del Sistema Armonizado que determinan el proceso de clasificación."
+    },
+    {
+      "id": "base-108",
+      "p": 0,
+      "cat": "Clasificación y origen",
+      "es": "Merceología",
+      "en": "Commodity analysis",
+      "def": "Estudio de naturaleza, composición, función, elaboración y presentación de una mercancía para identificarla técnicamente."
+    },
+    {
+      "id": "base-109",
+      "p": 0,
+      "cat": "Clasificación y origen",
+      "es": "País de origen",
+      "en": "Country of origin",
+      "def": "País de obtención o fabricación según las reglas de origen aplicables; no necesariamente coincide con el país de embarque."
+    },
+    {
+      "id": "base-110",
+      "p": 0,
+      "cat": "Clasificación y origen",
+      "es": "Preferencia arancelaria",
+      "en": "Tariff preference",
+      "def": "Reducción o eliminación del derecho arancelario conforme a un acuerdo y al cumplimiento de sus requisitos."
+    },
+    {
+      "id": "base-111",
+      "p": 0,
+      "cat": "Clasificación y origen",
+      "es": "Certificado de origen",
+      "en": "Certificate of origin",
+      "def": "Documento que acredita el origen en los supuestos y bajo las condiciones establecidas por el acuerdo o régimen aplicable."
+    },
+    {
+      "id": "base-112",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "Ad valorem (A/V)",
+      "en": "Ad valorem customs duty",
+      "def": "Derecho arancelario calculado como porcentaje de una base de valor, según la tasa aplicable."
+    },
+    {
+      "id": "base-113",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "Valor en aduana (VA)",
+      "en": "Customs value",
+      "def": "Valor determinado conforme a las reglas de valoración aduanera, utilizado como base de los derechos cuando corresponda."
+    },
+    {
+      "id": "base-114",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "Valor de transacción",
+      "en": "Transaction value",
+      "def": "Precio realmente pagado o por pagar por las mercancías vendidas para exportación al país de importación, ajustado según las reglas aplicables y sujeto a sus requisitos."
+    },
+    {
+      "id": "base-115",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "IGV",
+      "en": "General sales tax / VAT",
+      "def": "Impuesto General a las Ventas peruano; en importación se aplica según el hecho gravado y la base legal correspondiente."
+    },
+    {
+      "id": "base-116",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "IPM",
+      "en": "Municipal promotion tax",
+      "def": "Impuesto de Promoción Municipal; componente tributario que debe distinguirse del IGV según el periodo de la operación."
+    },
+    {
+      "id": "base-117",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "ISC",
+      "en": "Selective consumption tax",
+      "def": "Impuesto Selectivo al Consumo, aplicable a determinados bienes y operaciones según la legislación."
+    },
+    {
+      "id": "base-118",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "Percepción del IGV",
+      "en": "VAT collection in advance",
+      "def": "Pago anticipado del IGV bajo el régimen de percepciones, cuando corresponde; no es un derecho arancelario."
+    },
+    {
+      "id": "base-119",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "Base imponible",
+      "en": "Taxable base",
+      "def": "Importe sobre el que se aplica la tasa de un tributo."
+    },
+    {
+      "id": "base-120",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "TPPS",
+      "en": "Average insurance percentage table",
+      "def": "Tabla de porcentajes promedio de seguro utilizada en los supuestos previstos por las reglas de valoración. Verificar su aplicación y vigencia."
+    },
+    {
+      "id": "base-121",
+      "p": 0,
+      "cat": "Tributación y valoración",
+      "es": "Prima de seguro",
+      "en": "Insurance premium",
+      "def": "Precio de la cobertura de seguro; no equivale al valor asegurado ni a la indemnización."
+    },
+    {
+      "id": "base-122",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "Costo de inventario",
+      "en": "Inventory cost",
+      "def": "Costo de adquisición y otros costos atribuibles a llevar el inventario a su ubicación y condición actuales; excluye impuestos recuperables."
+    },
+    {
+      "id": "base-123",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "Desembolso total de dinero (salida de caja)",
+      "en": "Total cash outflow",
+      "def": "Suma de pagos efectivamente realizados en el periodo del ejercicio; puede incluir impuestos recuperables que no forman parte del costo de inventario."
+    },
+    {
+      "id": "base-124",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "Costo unitario",
+      "en": "Unit cost",
+      "def": "Costo correspondiente a cada unidad del producto según el criterio de costeo establecido."
+    },
+    {
+      "id": "base-125",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "Crédito fiscal",
+      "en": "Input tax credit",
+      "def": "Derecho a deducir el impuesto de las adquisiciones o importaciones cuando se cumplen los requisitos legales."
+    },
+    {
+      "id": "base-126",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "Margen sobre ventas",
+      "en": "Sales margin",
+      "def": "Porcentaje del precio de venta que queda después de descontar el costo considerado."
+    },
+    {
+      "id": "base-127",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "Recargo sobre costo (markup)",
+      "en": "Markup",
+      "def": "Incremento expresado como porcentaje del costo; no equivale al margen sobre el precio de venta."
+    },
+    {
+      "id": "base-128",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "Carta de crédito",
+      "en": "Documentary credit / letter of credit (L/C)",
+      "def": "Compromiso bancario de honrar una presentación conforme a las condiciones del crédito y las reglas incorporadas."
+    },
+    {
+      "id": "base-129",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "UCP 600",
+      "en": "Uniform Customs and Practice for Documentary Credits",
+      "def": "Reglas de la ICC para créditos documentarios cuando el crédito las incorpora."
+    },
+    {
+      "id": "base-130",
+      "p": 0,
+      "cat": "Finanzas",
+      "es": "Tipo de cambio",
+      "en": "Exchange rate",
+      "def": "Relación de valor entre dos monedas; permite convertir importes de una moneda a otra."
+    },
+    {
+      "id": "base-131",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Incoterms®",
+      "en": "International Commercial Terms",
+      "def": "Reglas de la ICC que distribuyen obligaciones, costos y riesgos de entrega entre comprador y vendedor; no determinan por sí mismas la propiedad."
+    },
+    {
+      "id": "base-132",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "En fábrica (EXW)",
+      "en": "Ex Works",
+      "def": "El vendedor pone la mercancía a disposición del comprador en el lugar convenido, conforme a la regla."
+    },
+    {
+      "id": "base-133",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Franco transportista (FCA)",
+      "en": "Free Carrier",
+      "def": "Entrega al transportista o persona designada por el comprador en el punto convenido; admite distintos modos de transporte."
+    },
+    {
+      "id": "base-134",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Franco a bordo (FOB)",
+      "en": "Free On Board",
+      "def": "Regla marítima: entrega a bordo del buque en el puerto de embarque convenido; el comprador contrata el transporte principal."
+    },
+    {
+      "id": "base-135",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Costo y flete (CFR)",
+      "en": "Cost and Freight",
+      "def": "Regla marítima: vendedor paga el flete al puerto de destino convenido, pero la entrega y riesgo pasan a bordo en origen."
+    },
+    {
+      "id": "base-136",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Costo, seguro y flete (CIF)",
+      "en": "Cost, Insurance and Freight",
+      "def": "Regla marítima: vendedor contrata transporte y seguro conforme a la regla; riesgo pasa a bordo en origen."
+    },
+    {
+      "id": "base-137",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Transporte pagado hasta (CPT)",
+      "en": "Carriage Paid To",
+      "def": "Vendedor contrata transporte hasta destino convenido; riesgo pasa al entregar al transportista según la regla."
+    },
+    {
+      "id": "base-138",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Transporte y seguro pagados hasta (CIP)",
+      "en": "Carriage and Insurance Paid To",
+      "def": "Vendedor contrata transporte y seguro conforme a la regla; riesgo se transmite al entregar al transportista."
+    },
+    {
+      "id": "base-139",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Entregada en lugar (DAP)",
+      "en": "Delivered at Place",
+      "def": "Vendedor entrega en destino convenido, lista para descargar; comprador gestiona importación conforme a la regla."
+    },
+    {
+      "id": "base-140",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Entregada en lugar descargada (DPU)",
+      "en": "Delivered at Place Unloaded",
+      "def": "Vendedor entrega descargada la mercancía en el lugar de destino convenido."
+    },
+    {
+      "id": "base-141",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Entregada derechos pagados (DDP)",
+      "en": "Delivered Duty Paid",
+      "def": "Vendedor asume las obligaciones de despacho de importación y entrega conforme a la regla, sujeto a viabilidad legal."
+    },
+    {
+      "id": "base-142",
+      "p": 0,
+      "cat": "Incoterms y comercio",
+      "es": "Franco al costado del buque (FAS)",
+      "en": "Free Alongside Ship",
+      "def": "Regla marítima: vendedor entrega junto al buque en el puerto de embarque convenido."
+    },
+    {
+      "id": "base-143",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Factura comercial",
+      "en": "Commercial invoice",
+      "def": "Documento del vendedor con descripción, cantidades, precios, condiciones de venta y otros datos de la transacción."
+    },
+    {
+      "id": "base-144",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Conocimiento de embarque (B/L)",
+      "en": "Bill of Lading",
+      "def": "Documento marítimo que acredita recepción o embarque y evidencia el contrato de transporte; ciertas modalidades permiten transmitir derechos sobre la carga."
+    },
+    {
+      "id": "base-145",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Lista de empaque",
+      "en": "Packing list",
+      "def": "Documento que detalla bultos, cantidades, pesos y presentación de la mercancía."
+    },
+    {
+      "id": "base-146",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Instrucciones de embarque",
+      "en": "Shipping instructions (SI)",
+      "def": "Datos remitidos al transportista para preparar el documento de transporte; no equivalen al B/L emitido."
+    },
+    {
+      "id": "base-147",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Guía aérea (AWB)",
+      "en": "Air Waybill",
+      "def": "Documento de transporte aéreo que acredita el contrato y la recepción de la carga; normalmente no es negociable."
+    },
+    {
+      "id": "base-148",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Manifiesto de carga",
+      "en": "Cargo manifest",
+      "def": "Información de los envíos y documentos de transporte asociados a un medio de transporte, presentada conforme a las reglas aplicables."
+    },
+    {
+      "id": "base-149",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Factura proforma",
+      "en": "Pro forma invoice",
+      "def": "Documento preliminar de cotización o propuesta comercial; no equivale necesariamente a una factura comercial definitiva."
+    },
+    {
+      "id": "base-150",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Ficha técnica",
+      "en": "Technical data sheet",
+      "def": "Documento con características objetivas de un producto, como materiales, función, medidas y presentación."
+    },
+    {
+      "id": "base-151",
+      "p": 0,
+      "cat": "Documentación",
+      "es": "Número de factura",
+      "en": "Invoice number",
+      "def": "Identificador de la factura comercial que permite vincularla con los demás documentos."
+    },
+    {
+      "id": "base-152",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Flete",
+      "en": "Freight",
+      "def": "Precio del servicio de transporte de mercancías, según la ruta y las condiciones contratadas."
+    },
+    {
+      "id": "base-153",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Flete pagado",
+      "en": "Freight prepaid",
+      "def": "Indicación de que el flete se paga en origen o conforme a las condiciones de prepago pactadas."
+    },
+    {
+      "id": "base-154",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Flete por cobrar",
+      "en": "Freight collect",
+      "def": "Indicación de que el flete se cobra en destino conforme a las condiciones pactadas."
+    },
+    {
+      "id": "base-155",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Puerto de embarque (POL)",
+      "en": "Port of loading",
+      "def": "Puerto donde la carga se embarca en el buque según el documento de transporte."
+    },
+    {
+      "id": "base-156",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Puerto de descarga (POD)",
+      "en": "Port of discharge",
+      "def": "Puerto donde la carga se descarga del buque según el documento de transporte."
+    },
+    {
+      "id": "base-157",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "ETA",
+      "en": "Estimated Time of Arrival",
+      "def": "Fecha u hora estimada de llegada del medio de transporte; puede cambiar."
+    },
+    {
+      "id": "base-158",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "ETD",
+      "en": "Estimated Time of Departure",
+      "def": "Fecha u hora estimada de salida del medio de transporte."
+    },
+    {
+      "id": "base-159",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "TEU",
+      "en": "Twenty-foot Equivalent Unit",
+      "def": "Unidad equivalente a un contenedor nominal de veinte pies."
+    },
+    {
+      "id": "base-160",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "FEU",
+      "en": "Forty-foot Equivalent Unit",
+      "def": "Unidad equivalente a un contenedor nominal de cuarenta pies."
+    },
+    {
+      "id": "base-161",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Demora de contenedor (Demurrage)",
+      "en": "Demurrage",
+      "def": "Cargo asociado al uso del contenedor más allá del tiempo libre, normalmente dentro del terminal; las condiciones dependen del transportista."
+    },
+    {
+      "id": "base-162",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Detención de contenedor (Detention)",
+      "en": "Detention",
+      "def": "Cargo por retener el equipo fuera del terminal más allá del tiempo libre pactado, según contrato."
+    },
+    {
+      "id": "base-163",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Fecha u hora límite (Cut-off)",
+      "en": "Cut-off",
+      "def": "Plazo máximo para entregar carga, documentos u otra información requerida para un embarque."
+    },
+    {
+      "id": "base-164",
+      "p": 0,
+      "cat": "Transporte marítimo",
+      "es": "Precinto",
+      "en": "Seal",
+      "def": "Dispositivo de cierre identificado que permite evidenciar la apertura o alteración de una unidad de carga."
+    },
+    {
+      "id": "base-165",
+      "p": 0,
+      "cat": "Logística",
+      "es": "Peso neto",
+      "en": "Net weight",
+      "def": "Peso de la mercancía sin el embalaje que se excluye según el criterio del documento."
+    },
+    {
+      "id": "base-166",
+      "p": 0,
+      "cat": "Logística",
+      "es": "Peso bruto de carga",
+      "en": "Gross cargo weight",
+      "def": "Peso de la mercancía más sus embalajes; no equivale necesariamente al peso del contenedor lleno."
+    },
+    {
+      "id": "base-167",
+      "p": 0,
+      "cat": "Logística",
+      "es": "Tara",
+      "en": "Tare weight",
+      "def": "Peso del recipiente, pallet o contenedor vacío según el elemento considerado."
+    },
+    {
+      "id": "base-168",
+      "p": 0,
+      "cat": "Logística",
+      "es": "Bulto",
+      "en": "Package",
+      "def": "Unidad de carga embalada o presentada para transporte; puede contener varias unidades comerciales."
+    },
+    {
+      "id": "base-169",
+      "p": 0,
+      "cat": "Logística",
+      "es": "Paleta (pallet)",
+      "en": "Pallet",
+      "def": "Plataforma para agrupar y manipular carga con equipos de manutención."
+    },
+    {
+      "id": "base-170",
+      "p": 0,
+      "cat": "Logística",
+      "es": "VGM",
+      "en": "Verified Gross Mass",
+      "def": "Masa bruta verificada del contenedor lleno, incluidos carga, embalajes, elementos de sujeción y tara del contenedor."
+    },
+    {
+      "id": "base-171",
+      "p": 0,
+      "cat": "Logística",
+      "es": "Tiempo de ciclo / plazo de entrega (Lead time)",
+      "en": "Lead time",
+      "def": "Tiempo transcurrido entre un evento de inicio y su cumplimiento, según el proceso definido."
+    },
+    {
+      "id": "base-172",
+      "p": 0,
+      "cat": "Logística",
+      "es": "SLA",
+      "en": "Service Level Agreement",
+      "def": "Acuerdo sobre niveles de servicio y condiciones medibles, como plazo, capacidad o calidad."
+    },
+    {
+      "id": "base-173",
+      "p": 0,
+      "cat": "Logística",
+      "es": "Cubicaje",
+      "en": "Cargo volume calculation",
+      "def": "Cálculo del volumen y aprovechamiento del espacio de carga con las dimensiones y restricciones aplicables."
+    },
+    {
+      "id": "base-174",
+      "p": 0,
+      "cat": "Tecnología",
+      "es": "TMS",
+      "en": "Transportation Management System",
+      "def": "Sistema para planificar, ejecutar y controlar operaciones de transporte."
+    },
+    {
+      "id": "base-175",
+      "p": 0,
+      "cat": "Tecnología",
+      "es": "Código de barras",
+      "en": "Barcode",
+      "def": "Representación legible por equipos que permite identificar productos o unidades logísticas."
+    },
+    {
+      "id": "v112-0",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Declaración Andina del Valor (DAV)",
+      "en": "Andean Value Declaration",
+      "def": "Declaración de los datos y circunstancias de la transacción que sustentan el valor en aduana, cuando corresponde."
+    },
+    {
+      "id": "v112-1",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Admisión temporal",
+      "en": "Temporary admission",
+      "def": "Régimen de ingreso con suspensión de tributos sujeto a plazo, garantía y requisitos; para reexportación en el mismo estado o perfeccionamiento activo según corresponda."
+    },
+    {
+      "id": "v112-2",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Drawback (restitución de derechos arancelarios)",
+      "en": "Duty drawback",
+      "def": "Restitución simplificada de derechos arancelarios para exportadores productores elegibles, conforme a condiciones legales."
+    },
+    {
+      "id": "v112-3",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Derechos antidumping",
+      "en": "Anti-dumping duties",
+      "def": "Medidas correctivas aplicadas a importaciones objeto de dumping que causen daño conforme a investigación de INDECOPI; no equivalen a un arancel ordinario."
+    },
+    {
+      "id": "v112-4",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "Operador Económico Autorizado (OEA)",
+      "en": "Authorized Economic Operator",
+      "def": "Operador certificado por SUNAT que cumple condiciones de seguridad, cumplimiento y solvencia aplicables y accede a facilidades."
+    },
+    {
+      "id": "v112-5",
+      "p": 1,
+      "cat": "Aduanas",
+      "es": "SENASA",
+      "en": "National Agrarian Health Service",
+      "def": "Autoridad peruana de sanidad agraria que administra requisitos fito y zoosanitarios de mercancías bajo su competencia."
+    }
+  ]
+}
