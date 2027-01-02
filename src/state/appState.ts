@@ -10,7 +10,7 @@ export function resolveInstrumentVersion(
   return researchUsesLegacy ? '2.0.0' : '2.1.0';
 }
 
-export const APP_VERSION = '2.1.0';
+export const APP_VERSION = '2.1.1';
 export const INSTRUMENT_VERSION = resolveInstrumentVersion();
 export const APP_STATE_KEY = 'carlestrade-v2-state';
 export const EDU_SCHEMA = 3;

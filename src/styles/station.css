@@ -237,9 +237,14 @@ html.ui-station .st-meta-k {
 html.ui-station .st-meta-v {
   color: var(--ink);
   font-weight: 600;
-  max-width: 200px;
+  max-width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+html.ui-station .st-meta-v.is-full {
+  max-width: none;
+  overflow: visible;
 }
 
 html.ui-station .st-meta-sep {
@@ -475,6 +480,22 @@ html.ui-station .field > span {
   flex-direction: column;
 }
 
+.st-inbox-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.st-inbox-metrics b {
+  color: var(--ink);
+}
+
 .st-inbox-head {
   display: flex;
   flex-wrap: wrap;
@@ -523,10 +544,15 @@ html.ui-station .field > span {
 
 .st-inbox-table tbody tr {
   border-bottom: 1px solid #E2E6EA;
+  transition: background 0.1s ease;
+}
+
+.st-inbox-table tbody tr.st-inbox-row {
+  cursor: pointer;
 }
 
 .st-inbox-table tbody tr:hover {
-  background: #F4F7F5;
+  background: #EEF3F0;
 }
 
 .st-inbox-table td {
@@ -539,7 +565,59 @@ html.ui-station .field > span {
   font-weight: 600;
   color: var(--ink);
   white-space: normal;
-  min-width: 160px;
+  min-width: 150px;
+}
+
+.st-inbox-table td.st-col-subject {
+  color: var(--ink);
+  white-space: normal;
+  min-width: 210px;
+}
+
+.st-inbox-table th.st-col-action,
+.st-inbox-table td.st-col-action {
+  text-align: right;
+  width: 72px;
+}
+
+.st-row-open {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.st-inbox-row:hover .st-row-open {
+  text-decoration: underline;
+}
+
+.st-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.st-badge.is-pending {
+  background: var(--surface-subtle);
+  border-color: #CED4DA;
+  color: var(--muted);
+}
+
+.st-badge.is-warn {
+  background: var(--warn-bg);
+  border-color: #DFC08E;
+  color: var(--warn);
+}
+
+.st-badge.is-ok {
+  background: var(--ok-bg);
+  border-color: #9FC5AE;
+  color: var(--ok);
 }
 
 .st-ord-link {
@@ -910,3 +988,240 @@ html.ui-station .float-calc {
   }
 }
 
+
+/* ===== Portada técnica "Hoy" ===== */
+html.ui-station .st-top-meta.is-simple {
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+html.ui-station .st-top-meta.is-simple .st-meta-v {
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+html.ui-station .st-home {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+html.ui-station .st-home-head {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.ui-station .st-home-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+html.ui-station .st-home-rates {
+  color: var(--accent);
+}
+
+html.ui-station .st-home-head h1 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+html.ui-station .st-home-lead {
+  max-width: 78ch;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+html.ui-station .st-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+html.ui-station .st-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html.ui-station .st-route {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.ui-station .st-route-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+html.ui-station .st-route h2 {
+  font-size: 15px;
+}
+
+html.ui-station .st-route p {
+  font-size: 12.5px;
+  color: var(--muted);
+  flex: 1;
+}
+
+html.ui-station .st-route-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--surface-subtle);
+  font-size: 12.5px;
+}
+
+html.ui-station .st-route-links a,
+html.ui-station .st-route-main {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+html.ui-station .st-route-links a:not(.st-route-main) {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+html.ui-station .st-route-links a:hover,
+html.ui-station .st-route-main:hover {
+  text-decoration: underline;
+}
+
+html.ui-station .st-home-bottom {
+  display: grid;
+  grid-template-columns: 60fr 40fr;
+  gap: 10px;
+  align-items: start;
+}
+
+html.ui-station .st-home-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+html.ui-station .st-home-panel h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+html.ui-station .st-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.ui-station .st-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13px;
+}
+
+html.ui-station .st-steps .mono {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+html.ui-station .st-kv {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+html.ui-station .st-kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--surface-subtle);
+  font-size: 12.5px;
+}
+
+html.ui-station .st-kv-row dt {
+  color: var(--muted);
+}
+
+html.ui-station .st-kv-row dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+html.ui-station .st-home-foot {
+  padding-top: 2px;
+  font-size: 12.5px;
+}
+
+html.ui-station .st-mini-table th.num,
+html.ui-station .st-mini-table td.num {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  html.ui-station .st-routes {
+    grid-template-columns: 1fr;
+  }
+
+  html.ui-station .st-home-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  html.ui-station .st-home {
+    padding: 8px 4px 16px;
+  }
+
+  html.ui-station .st-home-head {
+    padding: 14px;
+  }
+
+  html.ui-station .st-home-head h1 {
+    font-size: 18px;
+  }
+
+  html.ui-station .st-home-actions .btn,
+  html.ui-station .st-route-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

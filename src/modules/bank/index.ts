@@ -9,6 +9,7 @@ import {
 } from '../../core/bankEngine';
 import { formatUsd } from '../../core/valuation';
 import { bankCases, bankMeta } from '../../data';
+import type { BankCase } from '../../data/schemas/bank';
 import {
   appendImmutableAttempt,
   can,
@@ -417,6 +418,79 @@ function renderModeSelector(): string {
   `;
 }
 
+export interface InboxCaseMeta {
+  customs: string;
+  regime: string;
+  subject: string;
+  docs: number;
+}
+
+const INBOX_SUBJECT_BY_ID: Record<string, string> = {
+  '01': 'Importación · INV-482 / B/L SHA-821 (China)',
+  '02': 'Importación · INV NB-2041 (China)',
+  '03': 'Importación · INV HMB-714 / B/L RTM-9920',
+  '04': 'Importación · INV CA-408 (China)',
+  '05': 'Importación · 2 series (10/12/2026)',
+  '06': 'Destinación · Convenio EXP-45 / EQ-2207',
+  '07': 'Importación · INV USB-904 / VUCE (EE. UU.)',
+  '08': 'Despacho · Volante VOL-26-00841 (Callao)',
+  '09': 'Exportación · OC-319 / BKG-7740 (Paita)',
+  '10': 'Cotización exportación · COT-510 (2,000 kg)',
+  '11': 'Exportación · LC-27-4410 / B/L CLL-HMB-772',
+  '12': 'Flete aéreo · Requerimiento REQ-120 (1,200 kg)',
+  '13': 'Importación · INV GM-813A / GM-813B (Japón)',
+  '14': 'Estiba · Orden ORD-350 (350 cajas)',
+  '15': 'Importación · INV MUM-1520 (India)',
+  '16': 'Importación · INV CTG-616 (Embarque Cartagena)',
+  '17': 'Importación · INV-904 (China · 2026)',
+  '18': 'Despacho · Acta ACT-AFO-1804 (Callao)',
+  '19': 'Exportación · B/L PAI-RTM-190 (Paita)',
+  '20': 'Importación · INV MU-712 (China)',
+};
+
+/**
+ * Deriva Vía/Aduana, Régimen y Asunto operativo neutro directamente de los
+ * documentos del caso, sin delatar la trampa ni campos evaluados (ej. régimen en ORD-06).
+ */
+export function deriveInboxMeta(c: BankCase): InboxCaseMeta {
+  const eff = getEffectiveBankCase(c);
+  const blob = [
+    ...eff.docs.map(
+      (d) =>
+        `${d.title} ${d.rows.map(([k, v]) => `${k} ${v}`).join(' ')} ${d.paper?.noise ? Object.values(d.paper.noise).join(' ') : ''}`,
+    ),
+  ].join(' ');
+
+  let customs = '118 Marítima';
+  if (/paita/i.test(blob)) {
+    customs = '046 Paita';
+  } else if (/aeropuerto|aéreo|aérea|\bawb\b|aerocargo|skybridge|rapidwing|usb-904/i.test(blob)) {
+    customs = '235 Aérea';
+  } else if (/parihuela|estiba|rack|ord-350/i.test(blob)) {
+    customs = 'Almacén · Callao';
+  }
+
+  let regime = '10 · Imp. Def.';
+  if (eff.fields.some((f) => f.key === 'regime')) {
+    regime = 'Por definir';
+  } else if (/aerocargo|skybridge|req-120/i.test(blob)) {
+    regime = 'Logística aérea';
+  } else if (/parihuela|estiba|ord-350/i.test(blob)) {
+    regime = 'Logística almacén';
+  } else if (
+    eff.area === 'Exportación' ||
+    /cot-510|lc-27-4410|pai-rtm-190|bkg-7740/i.test(blob)
+  ) {
+    regime = '40 · Exp. Def.';
+  }
+
+  const fallbackDoc = eff.docs[0]?.title ?? `ORD-${c.id}`;
+  const subject =
+    INBOX_SUBJECT_BY_ID[c.id] ?? `${regime.startsWith('40') ? 'Exportación' : 'Importación'} · ${fallbackDoc}`;
+
+  return { customs, regime, subject, docs: eff.docs.length };
+}
+
 export function getActiveBankTopMeta(routeParam?: string): TopBarCaseMeta | null {
   if (!routeParam || !routeParam.startsWith('case/')) return null;
   const id = routeParam.slice('case/'.length);
@@ -424,11 +498,12 @@ export function getActiveBankTopMeta(routeParam?: string): TopBarCaseMeta | null
   if (!c) return null;
   const mode = active?.c.id === id ? active.mode : getAppState().prefs.workMode;
   const limitSec = bankMeta.modes[mode].limitSeconds;
+  const meta = deriveInboxMeta(c);
   return {
     expediente: `ORD-${c.id}`,
     cliente: c.client,
-    aduana: '—',
-    regimen: '—',
+    aduana: meta.customs,
+    regimen: meta.regime,
     fechaNumeracion: c.numberingDate ? formatNumberingDate(c.numberingDate) : '—',
     plazo: limitSec > 0 ? formatClock(limitSec) : 'Sin límite',
   };
@@ -443,39 +518,67 @@ export function renderStationInboxTable(opts?: {
   const bests = bestByCase(history);
   const curMode = getAppState().prefs.workMode;
   const limitSec = bankMeta.modes[curMode].limitSeconds;
+  const showDeadlineCol = curMode !== 'learn';
   const plazoStr = limitSec > 0 ? formatClock(limitSec) : 'Sin límite';
   const q = normText(filters.q);
+
+  const metaMap = new Map<string, InboxCaseMeta>(
+    bankCases.map((c) => [c.id, deriveInboxMeta(c)]),
+  );
 
   const filtered = bankCases.filter((c) => {
     const first = firsts.get(c.id);
     const best = bests.get(c.id);
+    const meta = metaMap.get(c.id)!;
     if (can('feedback')) {
       if (filters.st === 'new' && first) return false;
       if (filters.st === 'ok' && !best?.ok) return false;
       if (filters.st === 'ref' && (!first || best?.ok)) return false;
     }
-    if (q && !normText(`ORD-${c.id} ${c.client} Despacho ORD-${c.id}`).includes(q)) {
+    if (
+      q &&
+      !normText(
+        `ORD-${c.id} ${c.client} ${meta.subject} ${meta.customs} ${meta.regime}`,
+      ).includes(q)
+    ) {
       return false;
     }
     return true;
   });
 
-  const doneCount = can('feedback')
-    ? bankCases.filter((c) => bests.get(c.id)?.ok).length
-    : firsts.size;
+  let pendingCount = 0;
+  let observedCount = 0;
+  let doneCount = 0;
+  const evaluatedAccs: number[] = [];
+
+  for (const c of bankCases) {
+    const first = firsts.get(c.id);
+    const best = bests.get(c.id);
+    if (!can('feedback')) {
+      if (first) doneCount++;
+      else pendingCount++;
+    } else if (!best) {
+      pendingCount++;
+    } else {
+      evaluatedAccs.push(best.accuracy);
+      if (best.ok) doneCount++;
+      else observedCount++;
+    }
+  }
+
+  const avgPrecision =
+    evaluatedAccs.length > 0
+      ? `${Math.round(evaluatedAccs.reduce((a, b) => a + b, 0) / evaluatedAccs.length)}%`
+      : '—';
+
+  const colCount = showDeadlineCol ? 9 : 8;
 
   const quickBar = opts?.isHome
     ? `
-    <div class="st-workbar" aria-label="Accesos operativos">
+    <div class="st-workbar" aria-label="Accesos operativos directos">
       <div class="st-quicklinks">
-        <a href="#/studio">Operación integral (IMP-2026-001)</a>
-        <a href="#/studio/taller">Taller documental</a>
-        ${can('game') ? '<a href="#/bank/turno">Turno semanal</a><a href="#/callao">Turno Callao</a><a href="#/control">Canal de Control</a>' : ''}
-        <a href="#/academy">Rutas Academia</a>
-        <a href="#/incoterms">Incoterms 2020</a>
-        <a href="#/valuation">Valoración</a>
-        <a href="#/valuation/calculadora">Calculadora</a>
-        <a href="#/clearance">Escenarios</a>
+        <a href="#/studio">Operación integral DAM</a>
+        ${can('game') ? '<a href="#/callao">Turno Callao</a><a href="#/control">Canal de Control</a>' : ''}
       </div>
       ${
         opts.resetUi?.show
@@ -491,10 +594,29 @@ export function renderStationInboxTable(opts?: {
   return `
     ${quickBar}
     <section class="st-inbox-panel" aria-label="Bandeja de expedientes">
+      <div class="st-inbox-metrics" role="status" aria-label="Resumen de bandeja">
+        ${
+          can('feedback')
+            ? `
+          <span><b class="mono">${pendingCount}</b> pendientes</span>
+          <span class="st-meta-sep">·</span>
+          <span><b class="mono">${observedCount}</b> observados</span>
+          <span class="st-meta-sep">·</span>
+          <span><b class="mono">${doneCount}</b> conformes</span>
+          <span class="st-meta-sep">·</span>
+          <span>Precisión <b class="mono">${avgPrecision}</b></span>
+        `
+            : `
+          <span><b class="mono">${pendingCount}</b> pendientes</span>
+          <span class="st-meta-sep">·</span>
+          <span><b class="mono">${doneCount}</b> registrados</span>
+        `
+        }
+      </div>
+
       <div class="st-inbox-head">
         <div class="row">
           <h1>Bandeja de expedientes</h1>
-          <span class="chip mono">${doneCount}/${bankCases.length} ${can('feedback') ? 'conformes' : 'registrados'}</span>
           ${!opts?.isHome && can('game') ? '<a class="btn" href="#/bank/turno">Turno semanal (3)</a>' : ''}
         </div>
 
@@ -505,8 +627,8 @@ export function renderStationInboxTable(opts?: {
             type="text"
             data-bank-filter="q"
             value="${esc(filters.q)}"
-            placeholder="Filtrar orden o cliente..."
-            aria-label="Filtrar por orden o cliente"
+            placeholder="Filtrar orden, cliente o aduana..."
+            aria-label="Filtrar por orden, cliente o aduana"
             autocomplete="off"
           />
           <div class="row" role="group" aria-label="Modo de trabajo">
@@ -562,40 +684,46 @@ export function renderStationInboxTable(opts?: {
               <th>Orden</th>
               <th>Cliente</th>
               <th>Asunto</th>
-              <th>Aduana</th>
-              <th>Recibido</th>
-              <th>Plazo</th>
+              <th>Vía / Aduana</th>
+              <th>Régimen</th>
+              <th>Docs</th>
+              ${showDeadlineCol ? '<th>Plazo</th>' : ''}
               <th>Estado</th>
+              <th class="st-col-action"><span class="sr-only">Acción</span></th>
             </tr>
           </thead>
           <tbody>
             ${
               filtered.length === 0
-                ? `<tr><td colspan="7" class="muted">Sin expedientes para el filtro actual. <button type="button" class="btn" data-bank-action="clear-filters">Limpiar filtro</button></td></tr>`
+                ? `<tr><td colspan="${colCount}" class="muted">Sin expedientes para el filtro actual. <button type="button" class="btn" data-bank-action="clear-filters">Limpiar filtro</button></td></tr>`
                 : filtered
                     .map((c) => {
                       const first = firsts.get(c.id);
                       const best = bests.get(c.id);
+                      const meta = metaMap.get(c.id)!;
                       const locked = !can('feedback') && Boolean(first);
                       let stLabel = 'Pendiente';
-                      let stCls = '';
+                      let badgeCls = 'is-pending';
                       if (!can('feedback')) {
                         stLabel = first ? 'Registrado' : 'Pendiente';
+                        badgeCls = first ? 'is-ok' : 'is-pending';
                       } else if (best) {
                         stLabel = best.ok ? 'Conforme' : 'Observado';
-                        stCls = best.ok ? 'ok' : 'warn';
+                        badgeCls = best.ok ? 'is-ok' : 'is-warn';
                       }
                       const ordText = `ORD-${esc(c.id)}`;
-                      const subjText = `Despacho ORD-${esc(c.id)}`;
+                      const href = `#/bank/case/${esc(c.id)}`;
                       return `
-                      <tr>
-                        <td class="mono">${locked ? ordText : `<a class="st-ord-link" href="#/bank/case/${esc(c.id)}">${ordText}</a>`}</td>
+                      <tr class="${locked ? '' : 'st-inbox-row'}" ${locked ? '' : `data-row-href="${href}"`}>
+                        <td class="mono">${locked ? ordText : `<a class="st-ord-link" href="${href}">${ordText}</a>`}</td>
                         <td class="st-col-client">${esc(c.client)}</td>
-                        <td>${locked ? subjText : `<a href="#/bank/case/${esc(c.id)}">${subjText}</a>`}</td>
-                        <td class="mono muted">—</td>
-                        <td class="mono muted">—</td>
-                        <td class="mono">${esc(plazoStr)}</td>
-                        <td><span class="chip ${stCls}">${stLabel}</span></td>
+                        <td class="st-col-subject">${esc(meta.subject)}</td>
+                        <td class="mono">${esc(meta.customs)}</td>
+                        <td class="mono">${esc(meta.regime)}</td>
+                        <td class="mono">${meta.docs} ${meta.docs === 1 ? 'doc' : 'docs'}</td>
+                        ${showDeadlineCol ? `<td class="mono">${esc(plazoStr)}</td>` : ''}
+                        <td><span class="st-badge ${badgeCls}">${stLabel}</span></td>
+                        <td class="st-col-action">${locked ? '<span class="muted">Registrado</span>' : `<a class="st-row-open" href="${href}">Abrir →</a>`}</td>
                       </tr>
                     `;
                     })
@@ -1391,6 +1519,14 @@ export function handleBankClick(
   rerender: () => void,
 ): boolean {
   rerenderFn = rerender;
+  const rowLink = target.closest<HTMLElement>('tr[data-row-href]');
+  if (rowLink && !target.closest('a, button, input, select')) {
+    const href = rowLink.dataset.rowHref;
+    if (href) {
+      window.location.hash = href;
+      return true;
+    }
+  }
   const btn = target.closest<HTMLElement>('[data-bank-action]');
   if (!btn) return false;
   const action = btn.dataset.bankAction;

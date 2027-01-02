@@ -57,7 +57,6 @@ import {
   handleBankClick,
   handleBankInput,
   renderBankView,
-  renderStationInboxTable,
   stopBankTimer,
   type TopBarCaseMeta,
 } from './modules/bank';
@@ -85,6 +84,7 @@ import {
 import { computeMeritRank } from './core/evidence';
 import { formatDateEs, ratesFor, ratesLabel } from './core/rates';
 import { useLegacyStimuli } from './core/stimuli';
+import { renderStationHome } from './modules/home';
 import {
   APP_VERSION,
   can,
@@ -242,8 +242,7 @@ function renderHome(): string {
     Object.keys(store.clearance).length > 0;
 
   if (!useLegacyStimuli(appState.prefs)) {
-    return renderStationInboxTable({
-      isHome: true,
+    return renderStationHome({
       resetUi: {
         show: hasAnyActivity && can('reset'),
         confirm: confirmReset,
@@ -533,14 +532,10 @@ function render(route: RouteMatch): void {
         </div>
       `
       : `
-        <div class="st-top-meta" aria-label="Parámetros vigentes">
-          <span class="st-meta-kv"><span class="st-meta-k">Exp</span><span class="st-meta-v mono">—</span></span>
+        <div class="st-top-meta is-simple" aria-label="Parámetros vigentes">
+          <span class="st-meta-kv"><span class="st-meta-k">Fecha</span><span class="st-meta-v mono is-full">${formatDateEs(today)}</span></span>
           <span class="st-meta-sep">·</span>
-          <span class="st-meta-kv"><span class="st-meta-k">Aduana</span><span class="st-meta-v mono">—</span></span>
-          <span class="st-meta-sep">·</span>
-          <span class="st-meta-kv"><span class="st-meta-k">Régimen</span><span class="st-meta-v mono">—</span></span>
-          <span class="st-meta-sep">·</span>
-          <span class="st-meta-kv"><span class="st-meta-k">Fecha</span><span class="st-meta-v mono">${formatDateEs(today)} · ${esc(ratesLabel(todayRates))}</span></span>
+          <span class="st-meta-kv"><span class="st-meta-k">Tasas</span><span class="st-meta-v mono is-full">${esc(ratesLabel(todayRates))}${todayRates.verified ? '' : ' · PENDIENTE'}</span></span>
         </div>
       `
     : '';

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { bankCases, studioData } from '../src/data';
 import { renderBankDocument } from '../src/modules/bank/documents';
+import { renderStationHome } from '../src/modules/home';
 import {
   getActiveBankTopMeta,
   renderBankView,
@@ -56,27 +57,80 @@ describe('Paso 1 · Estación de trabajo aduanera vs Modo Investigación legado'
     expect(resolveInstrumentVersion(false)).toBe('2.1.0');
   });
 
-  it('la Bandeja de expedientes muestra las 7 columnas exactas y oculta títulos, áreas y dificultades', () => {
-    const html = renderStationInboxTable({ isHome: true });
+  it('la Bandeja de expedientes (Casos) muestra columnas reales, métricas, Docs, oculta Plazo en Aprendizaje y no filtra títulos ni respuestas', () => {
+    const html = renderStationInboxTable({ isHome: false });
     for (const col of [
       '<th>Orden</th>',
       '<th>Cliente</th>',
       '<th>Asunto</th>',
-      '<th>Aduana</th>',
-      '<th>Recibido</th>',
-      '<th>Plazo</th>',
+      '<th>Vía / Aduana</th>',
+      '<th>Régimen</th>',
+      '<th>Docs</th>',
       '<th>Estado</th>',
     ]) {
       expect(html).toContain(col);
     }
+    expect(html).not.toContain('<th>Plazo</th>');
+    expect(html).toContain('3 docs');
+    expect(html).not.toContain('Rutas Academia');
+    expect(html).toContain('pendientes');
+    expect(html).toContain('Precisión');
+    expect(html).toContain('Abrir →');
+    expect(html).toContain('118 Marítima');
+    expect(html).toContain('046 Paita');
+    expect(html).toContain('Por definir');
+    expect(html).not.toContain('Admisión temporal');
 
     for (const c of bankCases) {
       expect(html).toContain(`ORD-${c.id}`);
-      expect(html).toContain(`Despacho ORD-${c.id}`);
       expect(html).not.toContain(c.title);
     }
     expect(html).not.toContain('Intermedio');
     expect(html).not.toContain('Experto');
+
+    // En modo Turno profesional sí aparece la columna Plazo
+    const s = getAppState();
+    s.prefs.workMode = 'pro';
+    saveAppState(s);
+    const proHtml = renderStationInboxTable({ isHome: false });
+    expect(proHtml).toContain('<th>Plazo</th>');
+    expect(proHtml).toContain('6:00');
+    s.prefs.workMode = 'learn';
+    saveAppState(s);
+  });
+
+  it('Hoy (portada técnica): cabecera, 3 rutas, panel 60/40, sin tabla de 20 filas ni cinta de botones', () => {
+    const html = renderStationHome();
+    expect(html).toContain('ESTACIÓN DE ENTRENAMIENTO ADUANERO · PERU'.replace('PERU', 'PERÚ'));
+    expect(html).toContain('CarlesTrade — Despacho y liquidación aduanera');
+    expect(html).toContain('Ley 32387');
+    expect(html).toContain('Abrir operación integral (DAM)');
+    expect(html).not.toContain('Continuar último expediente');
+    expect(html).toContain('Ir a bandeja de expedientes (20)');
+    expect(html).toContain('Operación integral (DAM)');
+    expect(html).toContain('Bandeja de expedientes (20)');
+    expect(html).toContain('Base técnica y normativa');
+    expect(html).toContain('Cómo operar en la estación');
+    expect(html).toContain('Expedientes conformes');
+    expect(html).toContain('0 / 20');
+    expect(html).toContain('0 / 30 lecciones');
+    expect(html).toContain('0 / 6 etapas');
+    expect(html).toContain('href="#/progress"');
+    expect(html).toContain('Turno Callao');
+    expect(html).toContain('Glosario');
+    expect(html).not.toContain('st-inbox-table');
+    expect(html).not.toContain('Rutas Academia');
+
+    // Modo Investigación: la portada respeta can('game') y can('glossary')
+    const s = getAppState();
+    s.prefs.researchMode = true;
+    saveAppState(s);
+    const restricted = renderStationHome();
+    expect(restricted).not.toContain('Turno Callao');
+    expect(restricted).not.toContain('Canal de Control');
+    expect(restricted).not.toContain('>Glosario<');
+    expect(restricted).not.toContain('gloss');
+    expect(restricted).toContain('Calculadora');
   });
 
   it('renderBankView(case/01) en estación oculta título/área/dificultad, conserva data-* y muestra divisor 55/45', () => {
@@ -97,8 +151,8 @@ describe('Paso 1 · Estación de trabajo aduanera vs Modo Investigación legado'
     expect(getActiveBankTopMeta('case/01')).toEqual({
       expediente: 'ORD-01',
       cliente: 'Industrial Pacífico',
-      aduana: '—',
-      regimen: '—',
+      aduana: '118 Marítima',
+      regimen: '10 · Imp. Def.',
       fechaNumeracion: '—',
       plazo: 'Sin límite',
     });

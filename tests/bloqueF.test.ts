@@ -119,7 +119,7 @@ describe('Bloque F · Evidencias, Rango, Logros y Exportación CSV/JSON', () => 
     expect(csv).toContain("\"'=SUM(1,2)\"");
 
     const backup = JSON.parse(buildBackupJson(s));
-    expect(backup.appVersion).toBe('2.1.0');
+    expect(backup.appVersion).toBe('2.1.1');
     expect(backup.state.bankHistory).toHaveLength(3);
   });
 });
