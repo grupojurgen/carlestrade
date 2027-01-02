@@ -20,31 +20,105 @@ export const BankFieldSchema = z
 
 export type BankField = z.infer<typeof BankFieldSchema>;
 
+export const BankDocKindSchema = z.enum([
+  'invoice',
+  'bl',
+  'packing',
+  'mt103',
+  'volante',
+  'ticket',
+  'email',
+  'generic',
+]);
+
+export type BankDocKind = z.infer<typeof BankDocKindSchema>;
+
+export const BankPaperItemSchema = z.object({
+  marks: z.string().optional(),
+  cartons: z.string().optional(),
+  description: z.string().min(1),
+  qty: z.string().optional(),
+  qtyPerCarton: z.string().optional(),
+  unitPrice: z.string().optional(),
+  amount: z.string().optional(),
+  nw: z.string().optional(),
+  gw: z.string().optional(),
+  dimensions: z.string().optional(),
+  cbm: z.string().optional(),
+});
+
+export type BankPaperItem = z.infer<typeof BankPaperItemSchema>;
+
+export const BankMt103MessageSchema = z.object({
+  senderBic: z.string().min(4).optional(),
+  receiverBic: z.string().min(4).optional(),
+  ref20: z.string().min(1),
+  op23B: z.string().min(1),
+  val32A: z.string().min(1),
+  ord50K: z.string().min(1),
+  ben59: z.string().min(1),
+  rem70: z.string().min(1),
+  chg71A: z.string().min(1),
+});
+
+export type BankMt103Message = z.infer<typeof BankMt103MessageSchema>;
+
+export const BankPaperMetaSchema = z.object({
+  template: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  issuer: z.string().optional(),
+  issuerAddress: z.string().optional(),
+  issuerContact: z.string().optional(),
+  counterparty: z.string().optional(),
+  counterpartyAddress: z.string().optional(),
+  notifyParty: z.string().optional(),
+  number: z.string().optional(),
+  date: z.string().optional(),
+  placeOfIssue: z.string().optional(),
+  status: z.enum(['draft', 'issued']).optional(),
+  currency: z.string().optional(),
+  stamps: z.array(z.string().min(1)).optional(),
+  slots: z.record(z.string(), z.string()).optional(),
+  noise: z.record(z.string(), z.string()).optional(),
+  items: z.array(BankPaperItemSchema).optional(),
+  mt103Messages: z.array(BankMt103MessageSchema).optional(),
+});
+
+export type BankPaperMeta = z.infer<typeof BankPaperMetaSchema>;
+
+export const BankDocSchema = z.object({
+  title: z.string().min(2),
+  rows: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1),
+  ref: z.string().optional(),
+  date: z.string().optional(),
+  kind: BankDocKindSchema.optional(),
+  paper: BankPaperMetaSchema.optional(),
+});
+
+export type BankDoc = z.infer<typeof BankDocSchema>;
+
+export const BankAnnexSchema = z.object({
+  title: z.string().min(2),
+  text: z.string().min(5),
+  kind: BankDocKindSchema.optional(),
+  paper: BankPaperMetaSchema.optional(),
+});
+
+export type BankAnnex = z.infer<typeof BankAnnexSchema>;
+
 export const BankCaseSchema = z.object({
   id: z.string().regex(/^\d{2,}$/),
   area: z.string().min(2),
   title: z.string().min(4),
   client: z.string().min(2),
   difficulty: z.enum(['Intermedio', 'Avanzado', 'Experto']),
+  /** Fecha de numeración (solo pantalla): YYYY, YYYY-MM o YYYY-MM-DD. Opcional. */
+  numberingDate: z
+    .string()
+    .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/)
+    .optional(),
   brief: z.string().min(10),
-  docs: z
-    .array(
-      z.object({
-        title: z.string().min(2),
-        rows: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1),
-        ref: z.string().optional(),
-        date: z.string().optional(),
-      }),
-    )
-    .min(1),
-  annexes: z
-    .array(
-      z.object({
-        title: z.string().min(2),
-        text: z.string().min(5),
-      }),
-    )
-    .min(1),
+  docs: z.array(BankDocSchema).min(1),
+  annexes: z.array(BankAnnexSchema).min(1),
   fields: z.array(BankFieldSchema).min(1),
   solution: z.string().min(10),
   hint: z.string().min(5),

@@ -1,3 +1,4 @@
+import { formatDateEs, ratesFor, ratesLabel } from '../../core/rates';
 import { taxRates } from '../../data';
 import { esc } from '../../ui/escape';
 import { openFloatingCalc } from '../../ui/floatingCalc';
@@ -32,6 +33,8 @@ const OFFICIAL_PORTALS: readonly { name: string; desc: string; url: string }[] =
 
 export function renderToolsView(): string {
   const years = Object.keys(taxRates.years).sort();
+  const nowDate = new Date();
+  const today = ratesFor(nowDate);
 
   return `
     <div class="inc-head">
@@ -66,6 +69,7 @@ export function renderToolsView(): string {
         <div class="kicker">Referencia tributaria</div>
         <h2>Tasas IGV e IPM por periodo (Ley 32387)</h2>
         <p class="muted">${esc(taxRates.source)}</p>
+        <p><b>Hoy (${formatDateEs(nowDate)}):</b> <span class="mono">${esc(ratesLabel(today))}</span>${today.verified ? '' : ' · PENDIENTE DE VERIFICAR (año fuera de la tabla)'}</p>
         <div class="ct-table-wrap">
           <table class="ct-table">
             <thead>
@@ -80,10 +84,10 @@ export function renderToolsView(): string {
               ${years
                 .map((y) => {
                   const r = taxRates.years[y];
-                  const isDef = Number(y) === taxRates.defaultYear;
+                  const isDef = today.verified && Number(y) === today.year;
                   return `
                   <tr>
-                    <td class="mono"><b>${y}</b> ${isDef ? '<span class="chip gold">Por defecto</span>' : ''}</td>
+                    <td class="mono"><b>${y}</b> ${isDef ? '<span class="chip gold">Vigente hoy</span>' : ''}</td>
                     <td class="mono">${r.igv}%</td>
                     <td class="mono">${r.ipm}%</td>
                     <td class="mono">${r.combined}%</td>

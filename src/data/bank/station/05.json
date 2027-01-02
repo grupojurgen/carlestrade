@@ -1,0 +1,88 @@
+{
+  "id": "05",
+  "brief": "Revisa la pre-liquidación tributaria de las dos series de Importadora del Sur S.A.C. (numeración 10/12/2026) y registra los importes definitivos.",
+  "event": "El asistente que armó la hoja preliminar comenta que la suma total de tributos ya cuadra al 18%.",
+  "docs": [
+    {
+      "title": "Hoja de serie 001",
+      "kind": "generic",
+      "rows": [
+        ["Mercancía", "Platos reutilizables de polipropileno"],
+        ["Subpartida nacional", "3924.10.90.00"],
+        ["País de origen", "India"],
+        ["Valor en aduana", "USD 12,500"],
+        ["Trato preferencial", "No solicitado"]
+      ],
+      "paper": {
+        "issuer": "Carpeta DAM · Importadora del Sur S.A.C.",
+        "number": "DAM-S001",
+        "date": "10/12/2026"
+      }
+    },
+    {
+      "title": "Hoja de serie 002",
+      "kind": "generic",
+      "rows": [
+        ["Mercancía", "Baldes domésticos de plástico sin escurridor"],
+        ["Subpartida nacional", "3924.90.00.00"],
+        ["País de origen", "Colombia"],
+        ["Valor en aduana", "USD 7,500"],
+        ["Acuerdo invocado", "Comunidad Andina (CAN)"]
+      ],
+      "paper": {
+        "issuer": "Carpeta DAM · Importadora del Sur S.A.C.",
+        "number": "DAM-S002",
+        "date": "10/12/2026"
+      }
+    },
+    {
+      "title": "Pre-liquidación en sistema",
+      "kind": "generic",
+      "rows": [
+        ["IGV calculado", "USD 3,320"],
+        ["IPM calculado", "USD 415"],
+        ["Total tributos", "USD 4,485"]
+      ],
+      "paper": {
+        "issuer": "Módulo de pre-liquidación · Plantilla heredada",
+        "number": "LIQ-PRE-05",
+        "date": "10/12/2026",
+        "stamps": ["POR VALIDAR"]
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Expediente de origen y alcance del despacho",
+      "kind": "email",
+      "text": "Se adjunta Certificado de Origen CAN vigente y conforme para la Serie 002 (mercancía producida íntegramente en Colombia y embarcada en expedición directa Buenaventura–Callao). La Serie 001 (origen India) ingresa bajo trato general.\nNota de alcance de la ficha: registrar derechos ad valorem, base imponible e IGV/IPM de importación (sin ISC, antidumping ni percepción).",
+      "paper": {
+        "issuer": "revision-origen@agencia-aduanas-sim.example",
+        "counterparty": "liquidaciones@agencia-aduanas-sim.example",
+        "date": "10/12/2026 08:40",
+        "number": "Conformidad documental Serie 002 (CAN) — Orden 05"
+      }
+    },
+    {
+      "title": "Tabla legal de tasas IGV / IPM · Ley N.° 32387",
+      "kind": "generic",
+      "text": "Cronograma Ley N.° 32387 (tasa conjunta 18% sobre Valor en Aduana + Ad Valorem):\n- Ejercicio 2025: IGV 16.0% · IPM 2.0%\n- Ejercicio 2026: IGV 15.5% · IPM 2.5%\n- Ejercicio 2027: IGV 15.0% · IPM 3.0%",
+      "paper": {
+        "issuer": "Referencia normativa tributaria",
+        "number": "LEY-32387",
+        "date": "2026"
+      }
+    },
+    {
+      "title": "Consulta de tratamiento arancelario · Cap. 39",
+      "kind": "generic",
+      "text": "- 3924.10.90.00 (demás vajillas y artículos de mesa o cocina de plástico): A/V general 6%.\n- 3924.90.00.00 (demás artículos de uso doméstico de plástico): A/V general 6%.\n- Programa de Liberación Comunidad Andina (Decisión 416): liberación del 100% del A/V para mercancía originaria con expedición directa y certificado válido.",
+      "paper": {
+        "issuer": "Arancel de Aduanas D.S. 404-2021-EF (p. 130)",
+        "number": "TAR-3924",
+        "date": "10/12/2026"
+      }
+    }
+  ],
+  "closingNote": "La plantilla anterior aplicó las alícuotas de 2025 (16% / 2%) en lugar de las vigentes a la fecha de numeración 10/12/2026 (15.5% / 2.5%, Ley 32387). Aunque la suma conjunta (18% = USD 3,735 + 750 A/V = USD 4,485) coincide, cada tributo se determina por separado."
+}

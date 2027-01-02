@@ -9,7 +9,6 @@ import {
 } from '../../core/bankEngine';
 import { formatUsd } from '../../core/valuation';
 import { bankCases, bankMeta } from '../../data';
-import type { BankCase } from '../../data/schemas/bank';
 import {
   appendImmutableAttempt,
   can,
@@ -20,10 +19,31 @@ import {
   type WorkMode,
 } from '../../state/appState';
 import { setLastActivity } from '../../state/storage';
+import {
+  getEffectiveBankCase,
+  type EffectiveBankCase,
+} from '../../core/stationContent';
+import { useLegacyStimuli } from '../../core/stimuli';
+import { formatNumberingDate } from '../../core/rates';
 import { esc } from '../../ui/escape';
 import { closeFloatingCalc, openFloatingCalc } from '../../ui/floatingCalc';
 import { closeGlossaryModal, openGlossaryModal } from '../../ui/glossaryModal';
+import {
+  printActivePaper,
+  renderBankAnnexRichContent,
+  renderPaperToolbarHtml,
+} from '../../ui/papers';
+import { getSplitPct, renderSplitterHtml } from '../../ui/splitter';
 import { openExpandedDocumentModal, renderBankDocument } from './documents';
+
+export interface TopBarCaseMeta {
+  expediente: string;
+  cliente: string;
+  aduana: string;
+  regimen: string;
+  fechaNumeracion: string;
+  plazo: string;
+}
 
 interface BankFilterState {
   q: string;
@@ -41,7 +61,7 @@ interface ChatState {
 }
 
 interface ActiveCaseSession {
-  c: BankCase;
+  c: EffectiveBankCase;
   mode: WorkMode;
   draft: Record<string, string>;
   read: Set<number>;
@@ -154,8 +174,9 @@ function renderOfficeChatHtml(chat: ChatState | null): string {
 
 function startCaseSession(caseId: string, resetQueue = false): void {
   stopBankTimer();
-  const c = bankCases.find((x) => x.id === caseId);
-  if (!c) return;
+  const baseCase = bankCases.find((x) => x.id === caseId);
+  if (!baseCase) return;
+  const c = getEffectiveBankCase(baseCase);
 
   if (resetQueue || !queue.includes(caseId)) {
     queue = [caseId];
@@ -194,7 +215,12 @@ function startCaseSession(caseId: string, resetQueue = false): void {
     notice: '',
   };
 
-  setLastActivity(`#/bank/case/${c.id}`, `Expediente ORD-${c.id} · ${c.title}`);
+  setLastActivity(
+    `#/bank/case/${c.id}`,
+    useLegacyStimuli()
+      ? `Expediente ORD-${c.id} · ${c.title}`
+      : `Despacho ORD-${c.id} · ${c.client}`,
+  );
 
   tickHandle = window.setInterval(() => {
     if (!active || active.ended) return;
@@ -391,7 +417,201 @@ function renderModeSelector(): string {
   `;
 }
 
+export function getActiveBankTopMeta(routeParam?: string): TopBarCaseMeta | null {
+  if (!routeParam || !routeParam.startsWith('case/')) return null;
+  const id = routeParam.slice('case/'.length);
+  const c = active?.c.id === id ? active.c : bankCases.find((x) => x.id === id);
+  if (!c) return null;
+  const mode = active?.c.id === id ? active.mode : getAppState().prefs.workMode;
+  const limitSec = bankMeta.modes[mode].limitSeconds;
+  return {
+    expediente: `ORD-${c.id}`,
+    cliente: c.client,
+    aduana: '—',
+    regimen: '—',
+    fechaNumeracion: c.numberingDate ? formatNumberingDate(c.numberingDate) : '—',
+    plazo: limitSec > 0 ? formatClock(limitSec) : 'Sin límite',
+  };
+}
+
+export function renderStationInboxTable(opts?: {
+  isHome?: boolean;
+  resetUi?: { show: boolean; confirm: boolean };
+}): string {
+  const history = getOwnBankHistory();
+  const firsts = firstByCase(history);
+  const bests = bestByCase(history);
+  const curMode = getAppState().prefs.workMode;
+  const limitSec = bankMeta.modes[curMode].limitSeconds;
+  const plazoStr = limitSec > 0 ? formatClock(limitSec) : 'Sin límite';
+  const q = normText(filters.q);
+
+  const filtered = bankCases.filter((c) => {
+    const first = firsts.get(c.id);
+    const best = bests.get(c.id);
+    if (can('feedback')) {
+      if (filters.st === 'new' && first) return false;
+      if (filters.st === 'ok' && !best?.ok) return false;
+      if (filters.st === 'ref' && (!first || best?.ok)) return false;
+    }
+    if (q && !normText(`ORD-${c.id} ${c.client} Despacho ORD-${c.id}`).includes(q)) {
+      return false;
+    }
+    return true;
+  });
+
+  const doneCount = can('feedback')
+    ? bankCases.filter((c) => bests.get(c.id)?.ok).length
+    : firsts.size;
+
+  const quickBar = opts?.isHome
+    ? `
+    <div class="st-workbar" aria-label="Accesos operativos">
+      <div class="st-quicklinks">
+        <a href="#/studio">Operación integral (IMP-2026-001)</a>
+        <a href="#/studio/taller">Taller documental</a>
+        ${can('game') ? '<a href="#/bank/turno">Turno semanal</a><a href="#/callao">Turno Callao</a><a href="#/control">Canal de Control</a>' : ''}
+        <a href="#/academy">Rutas Academia</a>
+        <a href="#/incoterms">Incoterms 2020</a>
+        <a href="#/valuation">Valoración</a>
+        <a href="#/valuation/calculadora">Calculadora</a>
+        <a href="#/clearance">Escenarios</a>
+      </div>
+      ${
+        opts.resetUi?.show
+          ? opts.resetUi.confirm
+            ? `<div class="row"><button type="button" class="btn" data-home-action="cancel-reset">Cancelar</button><button type="button" class="btn danger" data-home-action="confirm-reset">Confirmar borrado</button></div>`
+            : `<button type="button" class="btn" data-home-action="ask-reset">Reiniciar progreso</button>`
+          : ''
+      }
+    </div>
+  `
+    : '';
+
+  return `
+    ${quickBar}
+    <section class="st-inbox-panel" aria-label="Bandeja de expedientes">
+      <div class="st-inbox-head">
+        <div class="row">
+          <h1>Bandeja de expedientes</h1>
+          <span class="chip mono">${doneCount}/${bankCases.length} ${can('feedback') ? 'conformes' : 'registrados'}</span>
+          ${!opts?.isHome && can('game') ? '<a class="btn" href="#/bank/turno">Turno semanal (3)</a>' : ''}
+        </div>
+
+        <div class="st-inbox-tools">
+          <input
+            id="bf-q"
+            class="st-inbox-search"
+            type="text"
+            data-bank-filter="q"
+            value="${esc(filters.q)}"
+            placeholder="Filtrar orden o cliente..."
+            aria-label="Filtrar por orden o cliente"
+            autocomplete="off"
+          />
+          <div class="row" role="group" aria-label="Modo de trabajo">
+            ${(['learn', 'pro', 'race'] as const)
+              .map(
+                (m) => `
+              <button
+                type="button"
+                class="pill-btn ${curMode === m ? 'active' : ''}"
+                data-bank-action="set-mode"
+                data-mode="${m}"
+                aria-pressed="${curMode === m}"
+              >${esc(bankMeta.modes[m].label)}</button>
+            `,
+              )
+              .join('')}
+          </div>
+          ${
+            can('feedback')
+              ? `
+            <div class="row" role="group" aria-label="Estado del expediente">
+              ${(
+                [
+                  ['all', 'Todos'],
+                  ['new', 'Pendientes'],
+                  ['ok', 'Conformes'],
+                  ['ref', 'Observados'],
+                ] as const
+              )
+                .map(
+                  ([k, label]) => `
+                <button
+                  type="button"
+                  class="pill-btn ${filters.st === k ? 'active' : ''}"
+                  data-bank-action="filter-st"
+                  data-st="${k}"
+                  aria-pressed="${filters.st === k}"
+                >${label}</button>
+              `,
+                )
+                .join('')}
+            </div>
+          `
+              : ''
+          }
+        </div>
+      </div>
+
+      <div class="st-inbox-wrap">
+        <table class="st-inbox-table">
+          <thead>
+            <tr>
+              <th>Orden</th>
+              <th>Cliente</th>
+              <th>Asunto</th>
+              <th>Aduana</th>
+              <th>Recibido</th>
+              <th>Plazo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              filtered.length === 0
+                ? `<tr><td colspan="7" class="muted">Sin expedientes para el filtro actual. <button type="button" class="btn" data-bank-action="clear-filters">Limpiar filtro</button></td></tr>`
+                : filtered
+                    .map((c) => {
+                      const first = firsts.get(c.id);
+                      const best = bests.get(c.id);
+                      const locked = !can('feedback') && Boolean(first);
+                      let stLabel = 'Pendiente';
+                      let stCls = '';
+                      if (!can('feedback')) {
+                        stLabel = first ? 'Registrado' : 'Pendiente';
+                      } else if (best) {
+                        stLabel = best.ok ? 'Conforme' : 'Observado';
+                        stCls = best.ok ? 'ok' : 'warn';
+                      }
+                      const ordText = `ORD-${esc(c.id)}`;
+                      const subjText = `Despacho ORD-${esc(c.id)}`;
+                      return `
+                      <tr>
+                        <td class="mono">${locked ? ordText : `<a class="st-ord-link" href="#/bank/case/${esc(c.id)}">${ordText}</a>`}</td>
+                        <td class="st-col-client">${esc(c.client)}</td>
+                        <td>${locked ? subjText : `<a href="#/bank/case/${esc(c.id)}">${subjText}</a>`}</td>
+                        <td class="mono muted">—</td>
+                        <td class="mono muted">—</td>
+                        <td class="mono">${esc(plazoStr)}</td>
+                        <td><span class="chip ${stCls}">${stLabel}</span></td>
+                      </tr>
+                    `;
+                    })
+                    .join('')
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
 function renderLibrary(): string {
+  if (!useLegacyStimuli()) {
+    return renderStationInboxTable({ isHome: false });
+  }
   const history = getOwnBankHistory();
   const firsts = firstByCase(history);
   const bests = bestByCase(history);
@@ -575,8 +795,9 @@ function renderWeeklyShift(): string {
     return `<section class="card"><h1>Evaluación controlada</h1><p class="muted">Selecciona los expedientes pendientes desde la biblioteca.</p><div><a class="btn primary" href="#/bank">Ir a Biblioteca</a></div></section>`;
   }
   const shift = selectWeeklyShift(bankCases, getOwnBankHistory(), 3);
+  const legacy = useLegacyStimuli();
   return `
-    ${renderSubnav('turno')}
+    ${legacy ? renderSubnav('turno') : ''}
     <section class="card">
       <div class="kicker">Práctica dirigida</div>
       <h2>Turno semanal (3 expedientes prioritarios)</h2>
@@ -585,13 +806,24 @@ function renderWeeklyShift(): string {
       <div class="val-cascade">
         ${shift
           .map(
-            (c, i) => `
+            (c, i) =>
+              legacy
+                ? `
           <div class="val-cascade-row">
             <div class="val-cascade-info">
               <b>${i + 1}. ORD-${esc(c.id)} · ${esc(c.title)}</b>
               <span class="muted">${esc(c.client)} · ${esc(c.area)} · ${esc(c.difficulty)}</span>
             </div>
             <span class="chip ${c.difficulty === 'Experto' ? 'err' : 'gold'}">${esc(c.difficulty)}</span>
+          </div>
+        `
+                : `
+          <div class="val-cascade-row">
+            <div class="val-cascade-info">
+              <b>${i + 1}. ORD-${esc(c.id)} · ${esc(c.client)}</b>
+              <span class="muted">Despacho ORD-${esc(c.id)}</span>
+            </div>
+            <span class="chip mono">ORD-${esc(c.id)}</span>
           </div>
         `,
           )
@@ -615,6 +847,171 @@ function renderActiveCase(): string {
       : formatClock(Math.max(0, s.limit - s.elapsed));
   const hideHelp = !can('hints') || s.mode === 'race';
 
+  if (!useLegacyStimuli()) {
+    return `
+      <div class="bank-mobile-tabs" role="tablist" aria-label="Secciones del expediente">
+        <button type="button" role="tab" aria-selected="${s.pane === 'docs'}" class="seg-tab ${s.pane === 'docs' ? 'active' : ''}" data-bank-action="pane" data-pane="docs">Documentos</button>
+        <button type="button" role="tab" aria-selected="${s.pane === 'annex'}" class="seg-tab ${s.pane === 'annex' ? 'active' : ''}" data-bank-action="pane" data-pane="annex">Anexos (${s.read.size}/${c.annexes.length})</button>
+        <button type="button" role="tab" aria-selected="${s.pane === 'task'}" class="seg-tab ${s.pane === 'task' ? 'active' : ''}" data-bank-action="pane" data-pane="task">Ficha</button>
+      </div>
+
+      <div
+        class="st-split-workspace"
+        data-split-root="bank"
+        data-pane="${s.pane}"
+        style="--split-left:${getSplitPct('bank')}%"
+      >
+        <div class="st-pane-viewer" data-scroll-pane="bank-viewer">
+          <div class="st-doc-tabs" role="tablist" aria-label="Documentos del expediente">
+            ${c.docs
+              .map(
+                (d, i) => `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${i === s.docTab}"
+                class="st-doc-tab ${i === s.docTab ? 'active' : ''}"
+                data-bank-action="doc-tab"
+                data-doc="${i}"
+              >${esc(d.title)}</button>
+            `,
+              )
+              .join('')}
+            <span class="st-doc-tab-spacer"></span>
+            <button type="button" class="st-doc-action" data-bank-action="expand-doc">Ampliar</button>
+          </div>
+
+          ${renderPaperToolbarHtml(`ORD-${c.id} · DOC ${s.docTab + 1}/${c.docs.length}`, true, 'data-bank-action="print-doc"')}
+
+          <div class="st-viewer-canvas">
+            <div class="bank-pane-docs">
+              ${renderBankDocument(c, s.docTab, s.marks, true)}
+            </div>
+
+            <section class="card bank-pane-annex">
+              <div class="row between">
+                <h3>Anexos del expediente</h3>
+                <small class="mono muted" id="bank-annex-count">Consultados ${s.read.size}/${c.annexes.length}</small>
+              </div>
+              <div class="val-annexes">
+                ${c.annexes
+                  .map(
+                    (an, i) => `
+                  <details class="val-annex ${s.read.has(i) ? 'is-read' : ''}" data-bank-annex="${i}" ${s.read.has(i) ? 'open' : ''}>
+                    <summary>
+                      <span>${esc(an.title)}</span>
+                      <span class="chip ${s.read.has(i) ? 'ok' : ''}" data-annex-badge="${i}">${s.read.has(i) ? 'Consultado' : 'Pendiente'}</span>
+                    </summary>
+                    ${renderBankAnnexRichContent(c, an, i)}
+                  </details>
+                `,
+                  )
+                  .join('')}
+              </div>
+            </section>
+          </div>
+
+          <div class="st-statusbar" role="status" aria-live="polite">
+            <span class="mono">ORD-${esc(c.id)} · DOC ${s.docTab + 1}/${c.docs.length}</span>
+            <span>Anexos: <b class="mono" id="bank-annex-status">${s.read.size}/${c.annexes.length}</b> · Marcas: <b class="mono" id="bank-marks-count">${s.marks.size}</b></span>
+          </div>
+        </div>
+
+        ${renderSplitterHtml('bank')}
+
+        <section class="st-pane-sheet" data-scroll-pane="bank-sheet">
+          <div class="st-sheet-bar">
+            <div class="row">
+              <a class="btn" href="#/bank">← Bandeja</a>
+              <div>
+                <div class="kicker mono">ORD-${esc(c.id)} · ${queueIndex + 1}/${Math.max(1, queue.length)}</div>
+                <b>Despacho ORD-${esc(c.id)} · ${esc(c.client)}</b>
+              </div>
+            </div>
+            <div class="row">
+              <span class="chip">${esc(bankMeta.modes[s.mode].label)}</span>
+              <span class="bank-clock mono" id="bank-clock" aria-label="Cronómetro">${clockStr}</span>
+              ${can('glossary') && !hideHelp ? '<button type="button" class="btn" data-bank-action="open-glossary">Glosario</button>' : ''}
+              <button type="button" class="btn" data-bank-action="open-calc">Calculadora</button>
+              ${!hideHelp ? `<button type="button" class="btn" data-bank-action="toggle-hint" aria-expanded="${s.showHint}">${s.showHint ? 'Ocultar pista' : 'Pista'}</button>` : ''}
+            </div>
+          </div>
+
+          <div class="st-brief-box">
+            <b>Encargo:</b> ${esc(c.brief)}
+            ${c.numberingDate ? `<div class="mono muted">Fecha de numeración: ${esc(formatNumberingDate(c.numberingDate))}</div>` : ''}
+          </div>
+
+          ${s.showHint && !hideHelp ? `<p class="inc-hint-inline" role="note">${esc(c.hint)}</p>` : ''}
+
+          <div id="bank-chat-slot" class="${s.chat ? '' : 'hidden'}" aria-live="polite">
+            ${renderOfficeChatHtml(s.chat)}
+          </div>
+
+          ${s.notice ? `<div class="inc-alert" role="alert">${esc(s.notice)}</div>` : ''}
+
+          <div class="val-steps-form">
+            ${c.fields
+              .map((f) => {
+                const val = s.draft[f.key] ?? '';
+                if (f.kind === 'select' && f.options) {
+                  const opts = shuffledOptions(f.options, `${c.id}:${f.key}`);
+                  return `
+                  <div class="field">
+                    <label for="bf-${esc(f.key)}">${esc(f.label)}</label>
+                    <select id="bf-${esc(f.key)}" data-bank-field="${esc(f.key)}">
+                      ${String(f.initial ?? '') === '' ? '<option value="">Selecciona una opción...</option>' : ''}
+                      ${opts
+                        .map(
+                          (o) =>
+                            `<option value="${esc(o)}" ${val === o ? 'selected' : ''}>${esc(o)}</option>`,
+                        )
+                        .join('')}
+                    </select>
+                  </div>
+                `;
+                }
+                return `
+                <div class="field">
+                  <label for="bf-${esc(f.key)}">${esc(f.label)}</label>
+                  <input
+                    id="bf-${esc(f.key)}"
+                    data-bank-field="${esc(f.key)}"
+                    type="${f.kind === 'number' ? 'number' : 'text'}"
+                    ${f.kind === 'number' ? 'step="any" inputmode="decimal"' : ''}
+                    class="mono"
+                    value="${esc(val)}"
+                    autocomplete="off"
+                  />
+                </div>
+              `;
+              })
+              .join('')}
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" data-bank-audit ${s.auditConfirmed ? 'checked' : ''} />
+            <span>Confirmo haber revisado documentos y anexos vigentes</span>
+          </label>
+
+          <div class="bank-actions">
+            <button type="button" class="btn primary" data-bank-action="decide" data-decision="send">${esc(c.action)}</button>
+            ${
+              c.canInspect
+                ? '<button type="button" class="btn" data-bank-action="decide" data-decision="inspect">Coordinar reconocimiento</button>'
+                : ''
+            }
+            <button type="button" class="btn" data-bank-action="decide" data-decision="hold">Retener / gestionar incidencia</button>
+          </div>
+
+          <small class="muted">
+            ${can('feedback') ? 'Las respuestas y el análisis técnico aparecen al finalizar.' : 'Evaluación controlada: soluciones reservadas para investigación.'}
+          </small>
+        </section>
+      </div>
+    `;
+  }
+
   return `
     <div class="bank-topbar">
       <div class="row">
@@ -637,6 +1034,7 @@ function renderActiveCase(): string {
         <div class="row">
           <span class="chip ${c.difficulty === 'Experto' ? 'err' : 'gold'}">${esc(c.difficulty)}</span>
           <span class="chip">${esc(c.area)}</span>
+          ${!useLegacyStimuli() && c.numberingDate ? `<span class="chip mono">Numeración ${esc(formatNumberingDate(c.numberingDate))}</span>` : ''}
         </div>
         ${s.marks.size > 0 ? `<span class="chip err">${s.marks.size} ${s.marks.size === 1 ? 'marca sospechosa' : 'marcas sospechosas'}</span>` : ''}
       </div>
@@ -881,6 +1279,7 @@ function renderResult(): string {
 
       <div class="inc-trap-box">
         <b>Solución y sustento técnico:</b> ${esc(c.solution)}
+        ${c.closingNote ? `<br><b>Marco legal y parámetros del cierre:</b> ${esc(c.closingNote)}` : ''}
         ${c.reviewStatus ? `<br><small class="muted"><em>${esc(c.reviewStatus)}</em></small>` : ''}
       </div>
 
@@ -1057,15 +1456,31 @@ export function handleBankClick(
   if (action === 'toggle-mark') {
     const key = btn.dataset.mark;
     if (key) {
-      if (active.marks.has(key)) active.marks.delete(key);
-      else active.marks.add(key);
-      rerender();
+      const nowMarked = !active.marks.has(key);
+      if (nowMarked) active.marks.add(key);
+      else active.marks.delete(key);
+
+      if (!useLegacyStimuli()) {
+        btn.classList.toggle('is-marked', nowMarked);
+        btn.setAttribute('aria-pressed', String(nowMarked));
+        const marksEl = document.getElementById('bank-marks-count');
+        if (marksEl) marksEl.textContent = String(active.marks.size);
+      } else {
+        rerender();
+      }
     }
     return true;
   }
 
   if (action === 'expand-doc') {
     openExpandedDocumentModal(active.c, active.docTab, active.marks);
+    return true;
+  }
+
+  if (action === 'print-doc') {
+    printActivePaper(
+      document.querySelector<HTMLElement>('.bank-pane-docs .ppr-stage'),
+    );
     return true;
   }
 
@@ -1174,5 +1589,9 @@ export function handleBankAnnexToggle(detailsEl: HTMLDetailsElement): void {
   const counter = document.getElementById('bank-annex-count');
   if (counter) {
     counter.textContent = `Consultados ${active.read.size}/${active.c.annexes.length}`;
+  }
+  const statusEl = document.getElementById('bank-annex-status');
+  if (statusEl) {
+    statusEl.textContent = `${active.read.size}/${active.c.annexes.length}`;
   }
 }

@@ -10,6 +10,8 @@ import '@fontsource/ibm-plex-mono/500.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
+import './styles/station.css';
+import './styles/papers.css';
 
 import { onRouteChange, type RouteMatch } from './router';
 import {
@@ -28,12 +30,12 @@ import {
   incotermCases,
   incotermRules,
   studioData,
-  taxRates,
   totalAcademyDemos,
   totalAcademyLessons,
   valuationExercises,
 } from './data';
 import {
+  getActiveStudioTopMeta,
   handleStudioClick,
   handleStudioInput,
   renderStudioView,
@@ -50,11 +52,14 @@ import {
   renderAcademyView,
 } from './modules/academy';
 import {
+  getActiveBankTopMeta,
   handleBankAnnexToggle,
   handleBankClick,
   handleBankInput,
   renderBankView,
+  renderStationInboxTable,
   stopBankTimer,
+  type TopBarCaseMeta,
 } from './modules/bank';
 import {
   handleControlClick,
@@ -78,6 +83,8 @@ import {
   renderSystemView,
 } from './modules/system';
 import { computeMeritRank } from './core/evidence';
+import { formatDateEs, ratesFor, ratesLabel } from './core/rates';
+import { useLegacyStimuli } from './core/stimuli';
 import {
   APP_VERSION,
   can,
@@ -105,6 +112,12 @@ import {
   resetProgress,
 } from './state/storage';
 import { esc } from './ui/escape';
+import { initPaperZoomListeners } from './ui/papers';
+import {
+  capturePaneScrolls,
+  initSplitterListeners,
+  restorePaneScrolls,
+} from './ui/splitter';
 
 const ICONS = {
   home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg>',
@@ -200,8 +213,8 @@ function getContinueTarget(): { href: string; label: string; isResume: boolean }
 }
 
 function renderHome(): string {
-  const y = taxRates.defaultYear;
-  const r = taxRates.years[String(y)];
+  const today = new Date();
+  const r = ratesFor(today);
   const appState = getAppState();
   const rank = computeMeritRank(appState);
   const store = getProgress();
@@ -219,18 +232,31 @@ function renderHome(): string {
   ).size;
 
   const hasAnyActivity =
+    appState.bankHistory.length > 0 ||
+    appState.studio.attempts.length > 0 ||
+    appState.academy.records.length > 0 ||
     stats.totalDone > 0 ||
     stats.bestStreak > 0 ||
     Object.keys(store.incoterms).length > 0 ||
     Object.keys(store.valuation).length > 0 ||
     Object.keys(store.clearance).length > 0;
 
+  if (!useLegacyStimuli(appState.prefs)) {
+    return renderStationInboxTable({
+      isHome: true,
+      resetUi: {
+        show: hasAnyActivity && can('reset'),
+        confirm: confirmReset,
+      },
+    });
+  }
+
   return `
     <section class="hero">
       <div class="hero-copy">
-        <div class="kicker">${appState.prefs.researchMode ? 'Evaluación controlada · Modo Investigación' : `Entrenamiento práctico · Perú ${y}`}</div>
+        <div class="kicker">${appState.prefs.researchMode ? 'Evaluación controlada · Modo Investigación' : 'Entrenamiento práctico · Perú'}</div>
         <h1>${opName ? `Hola, ${esc(opName)} · ` : ''}Domina Incoterms, valoración y despacho con casos reales</h1>
-        <p>Practica decisiones de comercio exterior con desglose paso a paso y retroalimentación inmediata. Tasas vigentes por defecto: IGV ${r.igv}% + IPM ${r.ipm}%.</p>
+        <p>Practica decisiones de comercio exterior con desglose paso a paso y retroalimentación inmediata. Tasas a la fecha (${formatDateEs(today)}): ${ratesLabel(r)}${r.verified ? '' : ' · PENDIENTE DE VERIFICAR'}.</p>
         <div class="hero-actions">
           <a class="btn accent" href="${esc(cont.href)}">
             ${cont.isResume ? 'Continuar donde quedaste →' : 'Empezar entrenamiento →'}
@@ -421,12 +447,16 @@ function render(route: RouteMatch): void {
   const app = document.getElementById('app');
   if (!app) return;
 
+  const scrollSnap = routeChanged ? new Map<string, number>() : capturePaneScrolls();
+
   if (route.name !== 'bank') stopBankTimer();
   if (route.name !== 'control') stopControlGame();
   if (route.name !== 'callao') stopCallaoClock();
 
   const appState = getAppState();
   const prefs = appState.prefs;
+  const legacy = useLegacyStimuli(prefs);
+  document.documentElement.classList.toggle('ui-station', !legacy);
   const dest = resolveDestination(route);
   const activeTab = getActiveSubtab(route, prefs, bankCases.length);
   if (activeTab && (dest === 'cases' || dest === 'academy' || dest === 'progress')) {
@@ -470,12 +500,57 @@ function render(route: RouteMatch): void {
   const isHelpActive = route.name === 'system' && route.param === 'ayuda';
   const rank = computeMeritRank(appState);
 
+  const isSplitHost =
+    !legacy &&
+    (route.name === 'studio' ||
+      (route.name === 'bank' && Boolean(route.param?.startsWith('case/'))));
+
+  const activeTopMeta: TopBarCaseMeta | null = !legacy
+    ? route.name === 'bank'
+      ? getActiveBankTopMeta(route.param)
+      : route.name === 'studio'
+        ? getActiveStudioTopMeta()
+        : null
+    : null;
+
+  const today = new Date();
+  const todayRates = ratesFor(today);
+  const topMetaHtml = !legacy
+    ? activeTopMeta
+      ? `
+        <div class="st-top-meta" aria-label="Ficha de cabecera del expediente">
+          <span class="st-meta-kv"><span class="st-meta-k">Exp</span><span class="st-meta-v mono">${esc(activeTopMeta.expediente)}</span></span>
+          <span class="st-meta-sep">·</span>
+          <span class="st-meta-kv"><span class="st-meta-k">Cliente</span><span class="st-meta-v">${esc(activeTopMeta.cliente)}</span></span>
+          <span class="st-meta-sep">·</span>
+          <span class="st-meta-kv"><span class="st-meta-k">Aduana</span><span class="st-meta-v mono">${esc(activeTopMeta.aduana)}</span></span>
+          <span class="st-meta-sep">·</span>
+          <span class="st-meta-kv"><span class="st-meta-k">Régimen</span><span class="st-meta-v mono">${esc(activeTopMeta.regimen)}</span></span>
+          <span class="st-meta-sep">·</span>
+          <span class="st-meta-kv"><span class="st-meta-k">Numeración</span><span class="st-meta-v mono">${esc(activeTopMeta.fechaNumeracion)}</span></span>
+          <span class="st-meta-sep">·</span>
+          <span class="st-meta-kv"><span class="st-meta-k">Plazo</span><span class="st-meta-v mono">${esc(activeTopMeta.plazo)}</span></span>
+        </div>
+      `
+      : `
+        <div class="st-top-meta" aria-label="Parámetros vigentes">
+          <span class="st-meta-kv"><span class="st-meta-k">Exp</span><span class="st-meta-v mono">—</span></span>
+          <span class="st-meta-sep">·</span>
+          <span class="st-meta-kv"><span class="st-meta-k">Aduana</span><span class="st-meta-v mono">—</span></span>
+          <span class="st-meta-sep">·</span>
+          <span class="st-meta-kv"><span class="st-meta-k">Régimen</span><span class="st-meta-v mono">—</span></span>
+          <span class="st-meta-sep">·</span>
+          <span class="st-meta-kv"><span class="st-meta-k">Fecha</span><span class="st-meta-v mono">${formatDateEs(today)} · ${esc(ratesLabel(todayRates))}</span></span>
+        </div>
+      `
+    : '';
+
   app.innerHTML = `
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
     <div class="shell ${collapsed ? 'is-collapsed' : ''}">
       <aside class="sidebar" aria-label="Navegación principal">
         <div class="brand">
-          <div class="brand-name">${collapsed ? 'CT' : 'Carles Trade'}</div>
+          <div class="brand-name">${!legacy || collapsed ? 'CT' : 'Carles Trade'}</div>
           <div class="brand-sub">Operations Studio</div>
         </div>
 
@@ -489,6 +564,7 @@ function render(route: RouteMatch): void {
                 class="nav-link ${isAct ? 'active' : ''}"
                 href="${esc(item.href)}"
                 title="${esc(item.label)}"
+                aria-label="${esc(item.label)}"
                 ${isAct ? 'aria-current="page"' : ''}
               >
                 ${ICONS[item.id]}
@@ -504,6 +580,7 @@ function render(route: RouteMatch): void {
             class="nav-link ${isSettingsActive ? 'active' : ''}"
             href="#/system"
             title="Configuración"
+            aria-label="Configuración"
             ${isSettingsActive ? 'aria-current="page"' : ''}
           >
             ${ICONS.settings}
@@ -513,6 +590,7 @@ function render(route: RouteMatch): void {
             class="nav-link ${isHelpActive ? 'active' : ''}"
             href="#/system/ayuda"
             title="Ayuda"
+            aria-label="Ayuda"
             ${isHelpActive ? 'aria-current="page"' : ''}
           >
             ${ICONS.help}
@@ -532,7 +610,7 @@ function render(route: RouteMatch): void {
         </div>
       </aside>
 
-      <div class="workspace-col">
+      <div class="workspace-col ${isSplitHost ? 'has-split' : ''}">
         <header class="top">
           <nav class="top-breadcrumb" aria-label="Ruta de navegación">
             <span class="crumb-brand">Carles Trade</span>
@@ -544,6 +622,8 @@ function render(route: RouteMatch): void {
                 : ''
             }
           </nav>
+
+          ${topMetaHtml}
 
           <div class="top-actions">
             ${
@@ -622,7 +702,7 @@ function render(route: RouteMatch): void {
             : ''
         }
 
-        <main class="main" id="main-content" tabindex="-1">
+        <main class="main ${isSplitHost ? 'is-split-host' : ''}" id="main-content" tabindex="-1">
           ${content}
         </main>
       </div>
@@ -649,6 +729,8 @@ function render(route: RouteMatch): void {
 
   if (routeChanged) {
     window.scrollTo({ top: 0, behavior: 'auto' });
+  } else {
+    restorePaneScrolls(scrollSnap);
   }
 }
 
@@ -690,7 +772,9 @@ document.addEventListener('click', (event) => {
     return;
   }
 
-  if (currentRoute.name === 'studio') {
+  if (currentRoute.name === 'home' && !useLegacyStimuli()) {
+    handleBankClick(target, () => render(currentRoute));
+  } else if (currentRoute.name === 'studio') {
     handleStudioClick(target, () => render(currentRoute));
   } else if (currentRoute.name === 'bank') {
     handleBankClick(target, () => render(currentRoute));
@@ -726,7 +810,9 @@ document.addEventListener('click', (event) => {
 document.addEventListener('input', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLElement)) return;
-  if (currentRoute.name === 'studio') {
+  if (currentRoute.name === 'home' && !useLegacyStimuli()) {
+    handleBankInput(target, () => render(currentRoute));
+  } else if (currentRoute.name === 'studio') {
     handleStudioInput(target);
   } else if (currentRoute.name === 'bank') {
     handleBankInput(target, () => render(currentRoute));
@@ -744,7 +830,9 @@ document.addEventListener('input', (event) => {
 document.addEventListener('change', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLElement)) return;
-  if (currentRoute.name === 'studio') {
+  if (currentRoute.name === 'home' && !useLegacyStimuli()) {
+    handleBankInput(target, () => render(currentRoute));
+  } else if (currentRoute.name === 'studio') {
     handleStudioInput(target);
   } else if (currentRoute.name === 'bank') {
     handleBankInput(target, () => render(currentRoute));
@@ -793,4 +881,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+initSplitterListeners();
+initPaperZoomListeners();
 onRouteChange(render);

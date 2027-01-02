@@ -1,0 +1,98 @@
+{
+  "id": "15",
+  "brief": "Concilia el costo de inventario (total y unitario) y el desembolso total de tesorería para la importación de Comercial del Norte S.A.C.",
+  "event": "Contabilidad y Tesorería piden cuadrar la hoja de costeo de almacén contra la programación de pagos bancarios de la semana.",
+  "docs": [
+    {
+      "title": "Commercial Invoice MUM-1520",
+      "kind": "invoice",
+      "rows": [
+        ["FOB Value", "20,000.00"],
+        ["Prepaid Ocean Freight", "1,400.00"],
+        ["Marine Insurance Premium", "100.00"],
+        ["Salable Quantity", "1,000 PCS"],
+        ["Description", "Reusable polypropylene kitchen mixing bowls set"],
+        ["HS Code Reference", "3924.10.90.00"],
+        ["Country of Origin", "INDIA (no tariff preference claimed)"]
+      ],
+      "paper": {
+        "template": 3,
+        "issuer": "MUMBAI POLYWARE EXPORTS PVT. LTD.",
+        "issuerAddress": "Plot 42, MIDC Andheri East, Mumbai 400093, India",
+        "issuerContact": "Tel: +91-22-5550-9100 · exports@mumbai-polyware.example",
+        "counterparty": "Comercial del Norte S.A.C.",
+        "counterpartyAddress": "Av. América Norte 1840, Trujillo, Peru · finanzas@comercial-norte.example",
+        "number": "MUM-1520",
+        "date": "24/11/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "total",
+          "3": "qty",
+          "4": "description",
+          "6": "origin"
+        },
+        "noise": {
+          "incoterm": "CIF CALLAO (INCOTERMS® 2020)",
+          "marks": "COM-NORTE / TRUJILLO",
+          "unitPrice": "20.00 (FOB)",
+          "paymentTerms": "T/T PRIOR TO ARRIVAL",
+          "bank": "BHARAT TRADE BANK LTD. · MUMBAI · SWIFT: BHTBINBBXXX",
+          "totalInWords": "US DOLLARS TWENTY-ONE THOUSAND FIVE HUNDRED AND 00/100 CIF CALLAO ONLY."
+        }
+      }
+    },
+    {
+      "title": "Liquidación de tributos de importación",
+      "kind": "generic",
+      "rows": [
+        ["Ad Valorem determinado", "USD 1,290"],
+        ["IGV + IPM determinados", "USD 4,102.20"],
+        ["Alícuota A/V aplicada", "6%"]
+      ],
+      "paper": {
+        "issuer": "Hoja de liquidación aduanera · Orden 15",
+        "counterparty": "Comercial del Norte S.A.C.",
+        "number": "LIQ-1520",
+        "date": "08/12/2026"
+      }
+    },
+    {
+      "title": "Comprobantes de operadores locales",
+      "kind": "generic",
+      "rows": [
+        ["Servicios de agencia de aduana y terminal (valor neto)", "USD 520"],
+        ["Flete terrestre puerto a almacén del importador (valor neto)", "USD 380"]
+      ],
+      "paper": {
+        "issuer": "Resumen de comprobantes logísticos locales",
+        "counterparty": "Comercial del Norte S.A.C.",
+        "number": "LOC-1520",
+        "date": "09/12/2026"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo Contabilidad y Tributos · contabilidad@comercial-norte.example",
+      "kind": "email",
+      "text": "Parámetros contables y tributarios aplicables a esta operación:\n1. La empresa destina los bienes a operaciones gravadas con derecho pleno a crédito fiscal del IGV/IPM.\n2. Condición del contribuyente: importador habitual sujeto a régimen de percepción del IGV a la tasa del 3.5% sobre (Valor en Aduana + tributos de importación), aplicable como crédito contra el IGV mensual (Ley N.° 29173).\n3. Para efectos de esta conciliación en USD: expresar importes con dos decimales sin redondeo a entero ni conversión cambiaria; considerar los gastos locales por sus valores netos sin impuestos adicionales y pagados al contado en el mismo mes, al igual que el proveedor y la aduana. Sin mermas ni sobrecostos anormales.",
+      "paper": {
+        "issuer": "contabilidad@comercial-norte.example",
+        "counterparty": "finanzas@comercial-norte.example",
+        "date": "09/12/2026 10:30",
+        "number": "Criterios NIC 2 y tesorería — Orden MUM-1520"
+      }
+    },
+    {
+      "title": "Extracto NIC 2 y consulta arancelaria 3924.10.90.00",
+      "kind": "generic",
+      "text": "- NIC 2 (Inventarios), párr. 11: el costo de adquisición comprende el precio de compra, los aranceles de importación y otros impuestos que no sean recuperables posteriormente de las autoridades fiscales, el transporte, manejo y otros costos directamente atribuibles a la adquisición.\n- Subpartida 3924.10.90.00 (D.S. 404-2021-EF, p. 130): demás vajillas y artículos de mesa o cocina de plástico · A/V general: 6%.",
+      "paper": {
+        "issuer": "Referencia contable y arancelaria",
+        "number": "NIC2-3924",
+        "date": "2026"
+      }
+    }
+  ],
+  "closingNote": "Costo inventario NIC 2 = CIF (21,500) + A/V (1,290) + agencia/terminal (520) + transporte local (380) = USD 23,690 (unitario USD 23.69). Percepción = (21,500 + 1,290 + 4,102.20) × 3.5% = USD 941.23. Desembolso de caja = 23,690 + 4,102.20 + 941.23 = USD 28,733.43."
+}

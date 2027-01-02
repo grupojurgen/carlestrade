@@ -1,6 +1,9 @@
+import { ratesFor, ratesLabel } from '../core/rates';
+import { useLegacyStimuli } from '../core/stimuli';
 import { formatUsd } from '../core/valuation';
 import type { StudioFile } from '../data/schemas/studio';
 import { esc } from './escape';
+import { getPaperZoom, renderStudioPaperSheet } from './papers';
 
 export type StudioDocId =
   | 'invoice'
@@ -73,6 +76,7 @@ function paperWrap(
   body: string,
   issuer?: string,
 ): string {
+  const legacy = useLegacyStimuli();
   return `
     <article class="bank-paper">
       <header class="bank-paper-head">
@@ -84,6 +88,7 @@ function paperWrap(
         <span class="bank-paper-stamp mono">SIMULADO</span>
       </header>
       ${body}
+      ${!legacy ? '<div class="st-watermark">SIMULACIÓN DE ENTRENAMIENTO · SIN VALOR ADUANERO</div>' : ''}
     </article>
   `;
 }
@@ -112,6 +117,9 @@ export function renderStudioDocument(
   c: ShipmentCase,
   blCorrected = false,
 ): string {
+  if (!useLegacyStimuli()) {
+    return `<div class="ppr-stage" data-zoom="${getPaperZoom()}">${renderStudioPaperSheet(docId, c, blCorrected)}</div>`;
+  }
   const items = c.items;
 
   if (docId === 'invoice') {
@@ -269,7 +277,7 @@ export function renderStudioDocument(
         `,
           )
           .join('')}
-        ${tariffExtractHtml()}
+        ${useLegacyStimuli() ? tariffExtractHtml() : ''}
       `,
     );
   }
@@ -295,6 +303,7 @@ export function renderStudioDocument(
   }
 
   if (docId === 'tariff') {
+    const numberingRates = ratesFor(c.numberingYear ?? c.date);
     return paperWrap(
       'Tariff Extract / Extracto arancelario',
       '2026 · SUPUESTO',
@@ -302,7 +311,7 @@ export function renderStudioDocument(
         ${tariffExtractHtml()}
         <div class="inc-risk-box">
           <b>Parámetros tributarios del ejercicio</b>
-          <p>IGV 15.5% · IPM 2.5% (Ley 32387). Base VA + A/V. Sin ISC ni otros derechos en el supuesto.</p>
+          <p>${esc(ratesLabel(numberingRates))} (Ley 32387, año de numeración ${numberingRates.year}). Base VA + A/V. Sin ISC ni otros derechos en el supuesto.</p>
         </div>
       `,
     );

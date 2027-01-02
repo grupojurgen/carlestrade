@@ -1,0 +1,98 @@
+{
+  "id": "19",
+  "brief": "Verifica la documentación de ingreso a terminal del contenedor reefer de exportación de AgroExport Piura S.A.C. y ejecuta la actuación que corresponda.",
+  "event": "El transportista llama apurado: «Seguro tipearon mal el precinto en planta; dale pase rápido que perdemos el cut-off en Paita».",
+  "docs": [
+    {
+      "title": "Shipping Instructions / Draft B/L PAI-RTM-190",
+      "kind": "bl",
+      "rows": [
+        ["Description", "Fresh Organic Cavendish Bananas · 40'RH Reefer"],
+        ["Port of Loading", "PAITA, PERU"],
+        ["Port of Discharge", "ROTTERDAM, NETHERLANDS"],
+        ["Declared Seal No.", "HL-884210"],
+        ["Declared Cargo Gross Weight", "19,800 KG"]
+      ],
+      "paper": {
+        "issuer": "EURO-ANDEAN REEFER LINE B.V. · docs@euroandean-reefer.example",
+        "counterparty": "GREENPORT FRUIT IMPORTERS B.V. · ROTTERDAM",
+        "notifyParty": "GREENPORT FRUIT IMPORTERS B.V.",
+        "number": "PAI-RTM-190",
+        "date": "11/12/2026",
+        "status": "draft",
+        "placeOfIssue": "PAITA · 11/12/2026",
+        "slots": {
+          "0": "description",
+          "1": "pol",
+          "2": "pod",
+          "3": "container",
+          "4": "gross"
+        },
+        "noise": {
+          "shipper": "AGROEXPORT PIURA S.A.C. · SULLANA, PIURA",
+          "bookingNo": "EARL-8842",
+          "vessel": "M.V. NORTHERN REEFER / V.512E",
+          "pkgs": "1,080 BOXES ON 20 PALLETS",
+          "cbm": "54.000 CBM",
+          "freightTerms": "FREIGHT COLLECT",
+          "onBoard": "PENDING GATE-IN"
+        }
+      }
+    },
+    {
+      "title": "Ticket de balanza y garita · Terminal Portuario Norte",
+      "kind": "ticket",
+      "rows": [
+        ["Precinto físico leído en puerta", "HL-884299"],
+        ["Inspección visual de cerradura", "Marcas recientes de palanca y manipulación en falleba de puerta derecha"],
+        ["Peso bruto de carga registrado en balanza", "20,120 kg"]
+      ],
+      "paper": {
+        "issuer": "TERMINAL PORTUARIO PAITA SIMULADO S.A. · GARITA Y BALANZA N° 02",
+        "issuerAddress": "Muelle Norte s/n, Paita · seguridad-garita@terminal-paita.example",
+        "counterparty": "AgroExport Piura S.A.C.",
+        "number": "TCK-PAI-99412",
+        "date": "11/12/2026",
+        "slots": {
+          "0": "seal",
+          "2": "gross"
+        },
+        "noise": {
+          "manifest": "EXP-046-2026-190",
+          "bl": "PAI-RTM-190",
+          "container": "EARU9481210 (40'RH)",
+          "pkgs": "CONTENEDOR CERRADO",
+          "tare": "4,460 kg (descontada)",
+          "net": "VER DETALLE PLANTA",
+          "plate": "P3W-884 / T1R-992",
+          "timeIn": "17:42",
+          "timeOut": "RETENIDO EN ANTEPUERTO"
+        }
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Procedimiento de Seguridad de la Cadena Logística · POE-SEG-04",
+      "kind": "generic",
+      "text": "Extracto POE-SEG-04 (Control de Integridad de Contenedores y Prevención de Contaminación Ilícita):\n- Nivel 1 (error documental puro sin indicios físicos ni variación de masa): requiere verificación con acta de llenado de planta y autorización expresa de seguridad antes de cualquier rectificación.\n- Nivel 3 (alerta roja: numeración de precinto distinta asociada a huellas físicas de forzamiento/manipulación o incremento positivo de peso en ruta planta–puerto): prohibido abrir las puertas, prohibido colocar nuevo precinto, prohibido rectificar documentos para igualar el número leído y prohibido autorizar embarque. Aislar/inmovilizar de inmediato la unidad y notificar simultáneamente a Seguridad de la Terminal, SUNAT-Aduanas y Policía Antidrogas.",
+      "paper": {
+        "issuer": "Manual BASC / Seguridad Portuaria (Simulado)",
+        "number": "POE-SEG-04",
+        "date": "2026"
+      }
+    },
+    {
+      "title": "Aviso automático de ventana de embarque · Operaciones Paita",
+      "kind": "email",
+      "text": "Recordatorio operativo nave M.V. NORTHERN REEFER V.512E: cierre de recepción (cut-off) programado para las 18:30 h de hoy. Nota de cumplimiento portuario: ninguna ventana comercial exime los controles obligatorios de integridad de precintos en garita.",
+      "paper": {
+        "issuer": "operaciones@terminal-paita.example",
+        "counterparty": "embarques@agroexport-piura.example",
+        "date": "11/12/2026 17:45",
+        "number": "Aviso de cut-off 18:30 h — Nave Northern Reefer"
+      }
+    }
+  ],
+  "closingNote": "Concurren los tres indicadores críticos de contaminación de carga en ruta: precinto distinto (HL-884299 vs. HL-884210), huellas físicas de manipulación en puerta derecha y +320 kg de sobrepeso (20,120 − 19,800 kg). Obligación inmediata: inmovilizar sin abrir y escalar a terminal, SUNAT y autoridad policial/antidrogas."
+}

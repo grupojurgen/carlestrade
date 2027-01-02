@@ -1,0 +1,83 @@
+{
+  "id": "12",
+  "brief": "Evalúa las tres cotizaciones logísticas recibidas para el embarque urgente de Tecnología del Norte S.A.C. y adjudica la opción viable.",
+  "event": "Compras reenvía un recordatorio del agente B destacando su tarifa base de tramo principal.",
+  "docs": [
+    {
+      "title": "Requerimiento de transporte REQ-120",
+      "kind": "generic",
+      "rows": [
+        ["Peso bruto total del lote (indivisible)", "1,200 kg"],
+        ["Lead-time máximo puerta a puerta", "8 días calendario"],
+        ["Tope presupuestal aprobado", "USD 3,000"]
+      ],
+      "paper": {
+        "issuer": "Gerencia de Operaciones · Tecnología del Norte S.A.C.",
+        "number": "REQ-120",
+        "date": "04/12/2026"
+      }
+    },
+    {
+      "title": "Cotización · Oferta A (AeroCargo Express)",
+      "kind": "generic",
+      "rows": [
+        ["Tránsito aeropuerto a aeropuerto", "4 días"],
+        ["Capacidad máxima reservable", "1,500 kg"],
+        ["Flete tramo principal", "USD 1,750"],
+        ["Cargos de recogida en origen y entrega final", "USD 600"]
+      ],
+      "paper": {
+        "issuer": "quotes@aerocargo-exp.example",
+        "counterparty": "Tecnología del Norte S.A.C.",
+        "number": "QT-A-881",
+        "date": "04/12/2026"
+      }
+    },
+    {
+      "title": "Cotización · Oferta B (SkyBridge Logistics)",
+      "kind": "generic",
+      "rows": [
+        ["Tránsito aeropuerto a aeropuerto", "6 días"],
+        ["Capacidad máxima reservable", "1,500 kg"],
+        ["Flete tramo principal", "USD 1,400"],
+        ["Cargos de recogida en origen y entrega final", "USD 350"]
+      ],
+      "paper": {
+        "issuer": "pricing@skybridge-log.example",
+        "counterparty": "Tecnología del Norte S.A.C.",
+        "number": "QT-B-442",
+        "date": "04/12/2026"
+      }
+    },
+    {
+      "title": "Cotización · Oferta C (RapidWing Freight)",
+      "kind": "generic",
+      "rows": [
+        ["Tránsito aeropuerto a aeropuerto", "3 días"],
+        ["Capacidad máxima reservable", "1,000 kg"],
+        ["Flete tramo principal", "USD 1,100"],
+        ["Cargos de recogida en origen y entrega final", "USD 500"]
+      ],
+      "paper": {
+        "issuer": "desk@rapidwing-freight.example",
+        "counterparty": "Tecnología del Norte S.A.C.",
+        "number": "QT-C-109",
+        "date": "04/12/2026"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Condiciones operativas de tramo terrestre y despacho",
+      "kind": "email",
+      "text": "Confirmación técnica aplicable por igual a las tres ofertas:\n1. Las operaciones de recojo en planta de origen, handling y entrega en almacén final adicionan exactamente 3 días calendario al tránsito principal (sin solapamiento).\n2. Por calibración del equipo, el embarque de 1,200 kg no admite embarques parciales ni fraccionamiento en dos guías.\n3. Las tarifas cotizadas son all-in (no existen recargos adicionales).",
+      "paper": {
+        "issuer": "trafico@tecnologia-norte.example",
+        "counterparty": "compras@tecnologia-norte.example",
+        "date": "04/12/2026 16:00",
+        "number": "Parámetros de evaluación puerta a puerta — REQ-120"
+      }
+    }
+  ],
+  "closingNote": "Oferta A: 4 + 3 = 7 días (≤ 8), capacidad 1,500 kg (≥ 1,200 kg) y costo total 1,750 + 600 = USD 2,350 (≤ 3,000). La Oferta B excede el plazo (6 + 3 = 9 días) y la Oferta C no cubre la capacidad requerida (1,000 kg < 1,200 kg)."
+}

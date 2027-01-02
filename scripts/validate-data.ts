@@ -11,6 +11,7 @@ import {
 } from '../src/data/schemas/valuation.ts';
 import { ClearanceScenarioSchema } from '../src/data/schemas/clearance.ts';
 import { BankCaseSchema, BankMetaSchema } from '../src/data/schemas/bank.ts';
+import { BankStationOverrideSchema } from '../src/data/schemas/bank-station.ts';
 import { AcademyRouteSchema } from '../src/data/schemas/academy.ts';
 import { StudioFileSchema } from '../src/data/schemas/studio.ts';
 import { GlossaryFileSchema } from '../src/data/schemas/glossary.ts';
@@ -88,6 +89,14 @@ validateFolder('clearance/scenarios', ClearanceScenarioSchema);
 // Full v1.4.0 migrated datasets
 validateFile('bank/meta.json', BankMetaSchema);
 validateFolder('bank/cases', BankCaseSchema);
+if (fs.existsSync(path.join(dataDir, 'bank', 'station'))) {
+  const stFiles = fs
+    .readdirSync(path.join(dataDir, 'bank', 'station'))
+    .filter((f) => f.endsWith('.json'));
+  if (stFiles.length > 0) {
+    validateFolder('bank/station', BankStationOverrideSchema);
+  }
+}
 validateFolder('academy/routes', AcademyRouteSchema);
 validateFile('studio/imp-2026-001.json', StudioFileSchema);
 validateFile('glossary/base.json', GlossaryFileSchema);

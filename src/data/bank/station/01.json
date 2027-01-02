@@ -1,0 +1,151 @@
+{
+  "id": "01",
+  "brief": "Prepara y valida la hoja de trabajo de valoración de la orden de Industrial Pacífico con los documentos del embarque y la carpeta de correos antes de pasarla al despachador.",
+  "event": "Jefatura consulta si la orden de Industrial Pacífico queda lista para revisión antes del cierre de turno.",
+  "docs": [
+    {
+      "title": "Commercial Invoice INV-482",
+      "kind": "invoice",
+      "rows": [
+        ["Delivery Terms", "CFR Callao"],
+        ["Invoice Total", "13,600.00"],
+        ["Quantity", "1,000 PCS"],
+        [
+          "Description",
+          "Injection-molded polypropylene protective housings, 1,000 pcs"
+        ]
+      ],
+      "paper": {
+        "template": 1,
+        "issuer": "NINGBO HARBOR INDUSTRIAL EXPORT CO., LTD.",
+        "issuerAddress": "No. 218 Binhai Trade Ave., Beilun District, Ningbo 315800, China",
+        "issuerContact": "Tel: +86-574-5501-0190 · sales@ningbo-harbor.example",
+        "counterparty": "Industrial Pacífico S.A.C.",
+        "counterpartyAddress": "Av. Argentina 2840, Callao, Peru · compras@industrial-pacifico.example",
+        "number": "INV-482",
+        "date": "28/11/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "incoterm",
+          "1": "total",
+          "2": "qty",
+          "3": "description"
+        },
+        "noise": {
+          "origin": "CHINA",
+          "marks": "IND-PAC / CALLAO / 01-50",
+          "unitPrice": "13.60",
+          "paymentTerms": "T/T 100% AGAINST B/L COPY",
+          "totalInWords": "US DOLLARS THIRTEEN THOUSAND SIX HUNDRED AND 00/100 CFR CALLAO ONLY."
+        }
+      }
+    },
+    {
+      "title": "Bill of Lading SHA-821",
+      "kind": "bl",
+      "rows": [
+        ["Freight & Charges", "FREIGHT PREPAID"],
+        ["Gross Weight", "1,250 KG"]
+      ],
+      "paper": {
+        "issuer": "PACIFIC MARITIME TRAINING LINE LTD.",
+        "issuerAddress": "Harbor Operational Center 12F, Hong Kong · docs@pacific-maritime.example",
+        "counterparty": "INDUSTRIAL PACÍFICO S.A.C. · CALLAO, PERU",
+        "notifyParty": "INDUSTRIAL PACÍFICO S.A.C. · CALLAO, PERU",
+        "number": "SHA-821",
+        "date": "01/12/2026",
+        "status": "issued",
+        "placeOfIssue": "SHANGHAI · 01/12/2026",
+        "slots": {
+          "0": "freight",
+          "1": "gross"
+        },
+        "noise": {
+          "shipper": "NINGBO HARBOR INDUSTRIAL EXPORT CO., LTD. · NINGBO, CHINA",
+          "bookingNo": "BKG-82104",
+          "vessel": "M.V. PACIFIC MERIDIAN / V.118E",
+          "pol": "SHANGHAI, CHINA",
+          "pod": "CALLAO, PERU",
+          "pkgs": "50 CARTONS",
+          "description": "POLYPROPYLENE PROTECTIVE HOUSINGS (HS REF 3926)",
+          "cbm": "4.800 CBM",
+          "container": "PMTU4019821 / SEAL HL-552019",
+          "onBoard": "01/12/2026"
+        }
+      }
+    },
+    {
+      "title": "Packing List PL-482",
+      "kind": "packing",
+      "rows": [
+        ["Net Weight", "1,100 KG"],
+        ["Gross Weight", "1,250 KG"]
+      ],
+      "paper": {
+        "issuer": "NINGBO HARBOR INDUSTRIAL EXPORT CO., LTD.",
+        "issuerAddress": "No. 218 Binhai Trade Ave., Ningbo 315800, China · logistics@ningbo-harbor.example",
+        "counterparty": "Industrial Pacífico S.A.C.",
+        "number": "PL-482",
+        "date": "28/11/2026",
+        "slots": {
+          "0": "net",
+          "1": "gross"
+        },
+        "items": [
+          {
+            "cartons": "001–050 (50 CTNS)",
+            "description": "Polypropylene protective housings · Model IP-39",
+            "qtyPerCarton": "20",
+            "qty": "1,000 PCS",
+            "nw": "1,100",
+            "gw": "1,250",
+            "dimensions": "60×40×40",
+            "cbm": "4.80"
+          }
+        ],
+        "noise": {
+          "marks": "IND-PAC / INV-482 / CALLAO",
+          "container": "PMTU4019821 / HL-552019",
+          "totalCartons": "50 CARTONS (1,000 PCS)",
+          "totalCbm": "4.80 CBM"
+        }
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo proveedor · sales@ningbo-harbor.example",
+      "kind": "email",
+      "text": "Dear Purchasing Team,\nAs requested for your customs broker, please note our lump-sum invoice INV-482 (CFR Callao 13,600.00) includes prepaid ocean freight Shanghai–Callao of USD 1,600.00.\nRegards,\nExport Desk — Ningbo Harbor Industrial Export Co., Ltd.",
+      "paper": {
+        "issuer": "sales@ningbo-harbor.example",
+        "counterparty": "compras@industrial-pacifico.example",
+        "date": "01/12/2026 09:18",
+        "number": "RE: Invoice INV-482 ocean freight breakdown"
+      }
+    },
+    {
+      "title": "Correo interno · Ingeniería y Compras (Industrial Pacífico)",
+      "kind": "email",
+      "text": "Estimados,\nConfirmamos que la matriz metálica de inyección enviada sin cargo desde Lima a la planta del proveedor en octubre (costo contable USD 400.00, vida útil asignada íntegramente a este lote de 1,000 carcasas) no figura facturada en INV-482. No existen regalías, comisiones ni otros cargos vinculados a la orden.\nAtentamente,\nJefatura de Ingeniería de Planta.",
+      "paper": {
+        "issuer": "ingenieria@industrial-pacifico.example",
+        "counterparty": "comex@industrial-pacifico.example",
+        "date": "03/12/2026 11:40",
+        "number": "Matriz de inyección lote INV-482"
+      }
+    },
+    {
+      "title": "Comprobantes de seguro y transporte interno",
+      "kind": "generic",
+      "text": "1) Certificado de aplicación Póliza Flotante N.° PF-8841 (Aseguradora del Pacífico Simulada): prima neta tramo marítimo Shanghái–Callao = USD 120.00.\n2) Factura electrónica F001-009412 — Transportes Terrestres Lima S.A.C.: servicio de traslado local Terminal Callao → Almacén Ate (posterior a la descarga) = USD 250.00, facturado por separado.",
+      "paper": {
+        "issuer": "Carpeta contable Industrial Pacífico S.A.C.",
+        "counterparty": "Agencia de Aduanas Simulada",
+        "number": "SOP-482-LOC",
+        "date": "05/12/2026"
+      }
+    }
+  ],
+  "closingNote": "Acuerdo de Valoración OMC, arts. 1, 8.1.b.ii (moldes y matrices suministrados gratuitamente por el comprador), 8.2 y Nota Interpretativa al art. 1 (el transporte interno posterior a la importación facturado por separado no integra el valor en aduana); Procedimiento DESPA-PE.01.10a v7."
+}

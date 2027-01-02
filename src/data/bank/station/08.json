@@ -1,0 +1,77 @@
+{
+  "id": "08",
+  "brief": "Revisa el estado del despacho de Terminal Norte S.A.C. asignado a reconocimiento físico y define la actuación operativa inmediata.",
+  "event": "El transportista asignado por el cliente consulta desde garita si ya puede ingresar la unidad para retiro de carga.",
+  "docs": [
+    {
+      "title": "Consulta de estado DAM en sistema",
+      "kind": "generic",
+      "rows": [
+        ["Canal de control", "Rojo"],
+        ["Bultos declarados en DAM", "100"],
+        ["Estado de levante", "Pendiente"]
+      ],
+      "paper": {
+        "issuer": "Consulta operativa de despacho",
+        "counterparty": "Terminal Norte S.A.C.",
+        "number": "DAM-118-08",
+        "date": "09/12/2026",
+        "stamps": ["CANAL ROJO"]
+      }
+    },
+    {
+      "title": "Volante y acta de conteo en depósito temporal",
+      "kind": "volante",
+      "rows": [
+        ["Bultos recibidos", "98"],
+        ["Precinto verificado", "Coincidente con manifiesto"]
+      ],
+      "paper": {
+        "issuer": "DEPÓSITO TEMPORAL PACÍFICO SUR S.A. (CÓD. SIMULADO 3042)",
+        "issuerAddress": "Av. Néstor Gambetta Km 14.2, Callao · tarja@deposito-pacifico.example",
+        "counterparty": "Terminal Norte S.A.C.",
+        "number": "VOL-26-00841",
+        "date": "09/12/2026",
+        "slots": {
+          "0": "pkgs",
+          "1": "seal"
+        },
+        "noise": {
+          "manifest": "118-2026-02914",
+          "bl": "PMTL-SHA-0882",
+          "container": "PMTU4081208",
+          "gross": "4,410 kg",
+          "tare": "3,850 kg",
+          "net": "4,120 kg",
+          "plate": "B9K-842",
+          "timeIn": "08:15",
+          "timeOut": "09:05"
+        }
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Reporte de campo del auxiliar de patio",
+      "kind": "email",
+      "text": "Se apertura contenedor en zona de aforo con precinto de origen íntegro. En el conteo físico sobre parihuelas resultan 98 cajas frente a las 100 consignadas en la declaración numerada. La diligencia de reconocimiento físico aún no ha sido cerrada en sistema.",
+      "paper": {
+        "issuer": "patio-callao@agencia-aduanas-sim.example",
+        "counterparty": "operaciones@agencia-aduanas-sim.example",
+        "date": "09/12/2026 11:22",
+        "number": "Conteo en zona de aforo — Orden 08"
+      }
+    },
+    {
+      "title": "Extracto DESPA-PE.00.03 y directiva interna de despacho",
+      "kind": "generic",
+      "text": "- Mientras la declaración se encuentre en Canal Rojo con diligencia abierta y sin levante autorizado, el depósito temporal no puede permitir la salida de la mercancía.\n- Toda discrepancia de bultos detectada en aforo se documenta y gestiona a través del despachador autorizado ante el funcionario aduanero asignado al reconocimiento físico (DESPA-PE.00.03 / DESPA-PG.01); el auxiliar no rectifica declaraciones numeradas ni solicita retiro unilateral.",
+      "paper": {
+        "issuer": "Procedimiento interno de control aduanero",
+        "number": "PROC-AFORO-03",
+        "date": "2026"
+      }
+    }
+  ],
+  "closingNote": "Diferencia absoluta: 100 − 98 = 2 bultos. Con Canal Rojo abierto y levante pendiente no procede solicitar retiro: corresponde coordinar la actuación de reconocimiento y rectificación/incidencia con el despachador autorizado (DESPA-PE.00.03)."
+}

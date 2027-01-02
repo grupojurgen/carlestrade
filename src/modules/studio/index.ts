@@ -1,10 +1,12 @@
 import { shuffledOptions } from '../../core/bankEngine';
+import { useLegacyStimuli } from '../../core/stimuli';
 import {
   evaluateStudioFields,
   isStageUnlocked,
 } from '../../core/studioEngine';
 import { formatUsd } from '../../core/valuation';
 import { studioData } from '../../data';
+import stationOverrides from '../../data/studio/station-overrides.json';
 import type { StudioField } from '../../data/schemas/studio';
 import {
   appendImmutableAttempt,
@@ -19,10 +21,41 @@ import { esc } from '../../ui/escape';
 import { openFloatingCalc } from '../../ui/floatingCalc';
 import { openGlossaryModal } from '../../ui/glossaryModal';
 import {
+  getPaperZoom,
+  printActivePaper,
+  renderDamSimulationSheets,
+  renderPaperToolbarHtml,
+} from '../../ui/papers';
+import { getSplitPct, renderSplitterHtml } from '../../ui/splitter';
+import {
   renderStudioDocument,
   STUDIO_DOC_TABS,
   type StudioDocId,
 } from '../../ui/studioDocs';
+import type { TopBarCaseMeta } from '../bank';
+
+export function getActiveStudioTopMeta(): TopBarCaseMeta {
+  const s = getAppState();
+  const c = studioData.caseData;
+  return {
+    expediente: c.id,
+    cliente: c.buyer,
+    aduana: '118 · Marítima del Callao',
+    regimen: s.studio.completedStages.includes(3) ? '10 · Imp. consumo' : '—',
+    fechaNumeracion: '10/12/2026',
+    plazo: 'Sin límite',
+  };
+}
+
+export function getEffectiveStageFields(stageIdx: number): StudioField[] {
+  const raw = studioData.stages[stageIdx]?.fields ?? [];
+  if (useLegacyStimuli()) return [...raw];
+  const map = stationOverrides.stageFieldLabels as Record<string, string>;
+  return raw.map((f) => {
+    const over = map[`${stageIdx}:${f.key}`];
+    return over ? { ...f, label: over } : f;
+  });
+}
 
 interface StudioUiState {
   step: number;
@@ -158,6 +191,17 @@ function renderDamPreview(): string {
   const s4 = getStageDraft(4);
   const s5 = getStageDraft(5);
 
+  if (!useLegacyStimuli()) {
+    return `
+      <div class="ppr-stage" id="ct-print-output" data-zoom="${getPaperZoom()}">
+        ${renderDamSimulationSheets(c, { s0, s1, s2, s3, s4, s5 })}
+      </div>
+      <div class="row">
+        <button type="button" class="btn" data-st-action="print-dam">Imprimir DAM y percepción (A4)</button>
+      </div>
+    `;
+  }
+
   return `
     <article class="bank-paper" id="ct-print-output">
       <header class="bank-paper-head">
@@ -198,6 +242,171 @@ function renderOperationView(): string {
   const pct = Math.round((completed.length / stages.length) * 100);
 
   setLastActivity('#/studio', `Operación DAM · Etapa ${ui.step + 1} (${stage.name})`);
+
+  if (!useLegacyStimuli()) {
+    const effFields = getEffectiveStageFields(ui.step);
+    const showObsNotice =
+      ui.step === 0 && !blCorrected && (Boolean(checks) || recorded.has(0));
+
+    return `
+      <div
+        class="st-split-workspace"
+        data-split-root="studio"
+        style="--split-left:${getSplitPct('studio')}%"
+      >
+        <div class="st-pane-viewer" data-scroll-pane="studio-viewer">
+          <div class="st-doc-tabs" role="tablist" aria-label="Documentos de la operación">
+            ${STUDIO_DOC_TABS.map(
+              ([id, label]) => `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${ui.activeDoc === id}"
+                class="st-doc-tab ${ui.activeDoc === id ? 'active' : ''}"
+                data-st-action="doc-tab"
+                data-doc="${id}"
+              >${label}</button>
+            `,
+            ).join('')}
+            <span class="st-doc-tab-spacer"></span>
+            <button type="button" class="st-doc-action" data-st-action="toggle-output">
+              ${ui.showOutput ? 'Ocultar DAM' : 'Borrador DAM'}
+            </button>
+          </div>
+
+          ${renderPaperToolbarHtml(`${studioData.caseData.id} · ${ui.activeDoc.toUpperCase()}`, true, 'data-st-action="print"')}
+
+          <div class="st-viewer-canvas">
+            ${renderStudioDocument(ui.activeDoc, studioData.caseData, blCorrected)}
+            ${ui.showOutput ? renderDamPreview() : ''}
+          </div>
+
+          <div class="st-statusbar" role="status">
+            <span class="mono">${esc(studioData.caseData.id)} · DOC: ${esc(ui.activeDoc.toUpperCase())}</span>
+            <span>Etapas conformes: <b class="mono">${completed.length}/${stages.length} (${pct}%)</b></span>
+          </div>
+        </div>
+
+        ${renderSplitterHtml('studio')}
+
+        <section class="st-pane-sheet" data-scroll-pane="studio-sheet">
+          <ol class="st-stage-bar" aria-label="Etapas de la operación integral">
+            ${stages
+              .map((st, i) => {
+                const unlocked = isStageUnlocked(
+                  i,
+                  completed,
+                  blCorrected,
+                  s.prefs.researchMode,
+                  recorded,
+                );
+                const done = completed.includes(i);
+                const isAct = i === ui.step;
+                const lockTitle =
+                  !unlocked && i === 1 && !blCorrected
+                    ? ' title="Quedan observaciones documentales sin gestionar"'
+                    : '';
+                return `
+                <li>
+                  <button
+                    type="button"
+                    class="st-stage-btn ${isAct ? 'active' : ''} ${done ? 'done' : ''}"
+                    data-st-action="select-stage"
+                    data-stage="${i}"${lockTitle}
+                    ${unlocked ? '' : 'disabled'}
+                  >
+                    <span class="mono">${done ? '✓' : i + 1}</span>
+                    <span>${esc(st.name)}</span>
+                  </button>
+                </li>
+              `;
+              })
+              .join('')}
+          </ol>
+
+          ${
+            allSixDone && can('feedback')
+              ? `
+            <div class="clr-feedback is-ok">
+              <b>Operación integral ${esc(studioData.caseData.id)} completada</b>
+              <p>Las seis etapas quedaron conformes. El borrador DAM está disponible para revisión e impresión.</p>
+            </div>
+          `
+              : ''
+          }
+
+          <div class="st-sheet-bar">
+            <div>
+              <div class="kicker">Etapa ${ui.step + 1} de ${stages.length}</div>
+              <h2>${esc(stage.name)}</h2>
+            </div>
+            <div class="row">
+              ${can('glossary') ? '<button type="button" class="btn" data-st-action="open-glossary">Glosario</button>' : ''}
+              <button type="button" class="btn" data-st-action="open-calc">Calculadora</button>
+              ${
+                can('hints')
+                  ? `<button type="button" class="btn" data-st-action="toggle-hint" aria-expanded="${ui.showHint}">${ui.showHint ? 'Ocultar orientación' : 'Orientación'}</button>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          <p class="muted">${esc(stage.sub)}</p>
+          ${ui.showHint && can('hints') ? `<p class="inc-hint-inline">${esc(stage.hint)}</p>` : ''}
+          ${showObsNotice ? '<div class="st-obs-banner" role="status">Quedan observaciones documentales sin gestionar</div>' : ''}
+
+          <div class="val-steps-form">
+            ${renderFields(effFields, draft, checks, 'stage', `${studioData.caseData.id}:stage:${ui.step}`)}
+          </div>
+
+          <div class="row between inc-submit-bar">
+            <div class="row">
+              <button type="button" class="btn primary" data-st-action="check-stage">
+                ${can('feedback') ? 'Comprobar etapa' : 'Registrar etapa'}
+              </button>
+              ${
+                ui.step === 0
+                  ? `<button type="button" class="btn" data-st-action="correct-bl" ${blCorrected ? 'disabled' : ''}>${blCorrected ? 'Corrección documental gestionada' : 'Solicitar corrección documental'}</button>`
+                  : ''
+              }
+            </div>
+            <div class="row">
+              <button type="button" class="btn" data-st-action="toggle-output">
+                ${ui.showOutput ? 'Ocultar borrador DAM' : 'Ver borrador DAM'}
+              </button>
+              ${
+                ui.step + 1 < stages.length &&
+                isStageUnlocked(
+                  ui.step + 1,
+                  completed,
+                  blCorrected,
+                  s.prefs.researchMode,
+                  recorded,
+                )
+                  ? `<button type="button" class="btn primary" data-st-action="select-stage" data-stage="${ui.step + 1}">Siguiente etapa →</button>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          ${
+            checks && can('feedback')
+              ? `
+            <div class="clr-feedback ${stageDone ? 'is-ok' : 'is-warn'}" aria-live="polite">
+              <b>${stageDone ? '✓ Etapa conforme' : `Revisa los campos marcados (${checks.filter((c) => c.ok).length}/${checks.length} conformes)`}</b>
+              ${
+                stageDone && ui.step === 0 && !blCorrected
+                  ? '<p>Quedan observaciones documentales sin gestionar.</p>'
+                  : ''
+              }
+            </div>
+          `
+              : ''
+          }
+        </section>
+      </div>
+    `;
+  }
 
   return `
     ${renderSubnav(false)}
@@ -442,6 +651,91 @@ function renderWorkshopView(): string {
   const checks = ui.workChecks[ui.workIdx];
   const passed = s.studio.completedWork.includes(ui.workIdx);
 
+  if (!useLegacyStimuli()) {
+    return `
+      <div
+        class="st-split-workspace"
+        data-split-root="studio"
+        style="--split-left:${getSplitPct('studio')}%"
+      >
+        <div class="st-pane-viewer" data-scroll-pane="studio-viewer">
+          <div class="st-doc-tabs" role="tablist" aria-label="Documentos de referencia">
+            ${STUDIO_DOC_TABS.slice(0, 5)
+              .map(
+                ([id, label]) => `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${ui.activeDoc === id}"
+                class="st-doc-tab ${ui.activeDoc === id ? 'active' : ''}"
+                data-st-action="doc-tab"
+                data-doc="${id}"
+              >${label}</button>
+            `,
+              )
+              .join('')}
+          </div>
+          ${renderPaperToolbarHtml(`TALLER · ${studioData.caseData.id}`, true, 'data-st-action="print"')}
+          <div class="st-viewer-canvas">
+            ${renderStudioDocument(ui.activeDoc, studioData.caseData, true)}
+            ${ui.showOutput || passed ? renderWorkshopPreview(ui.workIdx, draft) : ''}
+          </div>
+          <div class="st-statusbar">
+            <span class="mono">TALLER · ${esc(studioData.caseData.id)}</span>
+            <span class="mono">${s.studio.completedWork.length}/3 documentos conformes</span>
+          </div>
+        </div>
+
+        ${renderSplitterHtml('studio')}
+
+        <section class="st-pane-sheet" data-scroll-pane="studio-sheet">
+          <div class="st-sheet-bar">
+            <div class="row" role="tablist" aria-label="Formatos del taller">
+              ${studioData.workshop
+                .map(
+                  (item, i) => `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="${i === ui.workIdx}"
+                  class="pill-btn ${i === ui.workIdx ? 'active' : ''}"
+                  data-st-action="select-work"
+                  data-work="${i}"
+                >${s.studio.completedWork.includes(i) ? '✓ ' : ''}${esc(item.name)}</button>
+              `,
+                )
+                .join('')}
+            </div>
+            <button type="button" class="btn" data-st-action="open-calc">Calculadora</button>
+          </div>
+
+          <h2>${esc(w.name)}</h2>
+
+          <div class="val-steps-form">
+            ${renderFields(w.fields, draft, checks, 'work', `${studioData.caseData.id}:work:${ui.workIdx}`)}
+          </div>
+
+          <div class="row between inc-submit-bar">
+            <button type="button" class="btn primary" data-st-action="check-work">Comprobar documento</button>
+            <button type="button" class="btn" data-st-action="toggle-output">
+              ${ui.showOutput ? 'Ocultar vista imprimible' : 'Vista previa imprimible'}
+            </button>
+          </div>
+
+          ${
+            checks && can('feedback')
+              ? `
+            <div class="clr-feedback ${passed ? 'is-ok' : 'is-warn'}" aria-live="polite">
+              <b>${passed ? '✓ Documento conforme · listo para imprimir' : `Revisa los campos marcados (${checks.filter((c) => c.ok).length}/${checks.length} conformes)`}</b>
+            </div>
+          `
+              : ''
+          }
+        </section>
+      </div>
+    `;
+  }
+
   return `
     ${renderSubnav(true)}
 
@@ -552,7 +846,17 @@ export function handleStudioClick(
     return true;
   }
   if (action === 'print') {
-    window.print();
+    if (!useLegacyStimuli()) {
+      printActivePaper(
+        document.querySelector<HTMLElement>('.st-pane-viewer .ppr-stage'),
+      );
+    } else {
+      window.print();
+    }
+    return true;
+  }
+  if (action === 'print-dam') {
+    printActivePaper(document.getElementById('ct-print-output'));
     return true;
   }
   if (action === 'toggle-hint') {
@@ -615,8 +919,9 @@ export function handleStudioClick(
   }
   if (action === 'check-stage') {
     const stage = studioData.stages[ui.step];
+    const effFields = getEffectiveStageFields(ui.step);
     const draft = getStageDraft(ui.step);
-    const res = evaluateStudioFields(stage.fields, draft);
+    const res = evaluateStudioFields(effFields, draft);
     ui.stageChecks[ui.step] = res.checks;
     if (res.allCorrect && !s.studio.completedStages.includes(ui.step)) {
       s.studio.completedStages.push(ui.step);

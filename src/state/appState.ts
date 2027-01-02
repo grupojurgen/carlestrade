@@ -1,10 +1,17 @@
 import { canPerform, type Capability } from '../core/permissions';
+import { RESEARCH_USES_LEGACY_STIMULI } from '../core/stimuliConfig';
 import type { GlossaryTerm } from '../data/schemas/glossary';
 import type { StorageLike } from './storage';
 export type { StorageLike };
 
-export const APP_VERSION = '2.0.1';
-export const INSTRUMENT_VERSION = '2.0.0';
+export function resolveInstrumentVersion(
+  researchUsesLegacy: boolean = RESEARCH_USES_LEGACY_STIMULI,
+): string {
+  return researchUsesLegacy ? '2.0.0' : '2.1.0';
+}
+
+export const APP_VERSION = '2.1.0';
+export const INSTRUMENT_VERSION = resolveInstrumentVersion();
 export const APP_STATE_KEY = 'carlestrade-v2-state';
 export const EDU_SCHEMA = 3;
 

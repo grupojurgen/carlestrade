@@ -1,0 +1,90 @@
+{
+  "id": "18",
+  "brief": "Revisa el acta preliminar levantada durante el aforo físico de Distribuciones Pacífico Norte S.A.C., cuantifica el hallazgo y define la actuación legal y operativa.",
+  "event": "El representante del cliente pide retirar rápido las 200 cajas declaradas y «dejar las otras 15 para arreglar después».",
+  "docs": [
+    {
+      "title": "Estado de DAM en sistema de despacho",
+      "kind": "generic",
+      "rows": [
+        ["Canal de control", "Rojo"],
+        ["Mercancía y bultos declarados", "200 cajas · fundas protectoras de silicona"],
+        ["Valor FOB total declarado", "USD 4,000"],
+        ["Estado de levante", "Pendiente"]
+      ],
+      "paper": {
+        "issuer": "Consulta de despacho aduanero · Orden 18",
+        "counterparty": "Distribuciones Pacífico Norte S.A.C.",
+        "number": "DAM-118-18",
+        "date": "10/12/2026",
+        "stamps": ["CANAL ROJO · EN AFORO"]
+      }
+    },
+    {
+      "title": "Acta preliminar de reconocimiento físico",
+      "kind": "volante",
+      "rows": [
+        ["Total de cajas físicas en contenedor", "215"],
+        ["Cajas acondicionadas al fondo no declaradas", "15"],
+        ["Mercancía hallada en las 15 cajas", "300 relojes inteligentes (smartwatches)"],
+        ["Valor unitario de referencia en aforo", "USD 30"]
+      ],
+      "paper": {
+        "issuer": "ZONA DE RECONOCIMIENTO FÍSICO · DEPÓSITO PACÍFICO SUR (SIMULADO)",
+        "issuerAddress": "Av. Néstor Gambetta Km 14.2, Callao · aforo@deposito-pacifico.example",
+        "counterparty": "Distribuciones Pacífico Norte S.A.C.",
+        "number": "ACT-AFO-1804",
+        "date": "10/12/2026",
+        "slots": {
+          "0": "pkgs"
+        },
+        "noise": {
+          "manifest": "118-2026-03118",
+          "bl": "PMTL-SZ-1804",
+          "container": "PMTU2094118",
+          "seal": "CN-662910",
+          "gross": "2,480 kg",
+          "tare": "2,250 kg",
+          "net": "2,310 kg",
+          "plate": "A7T-810",
+          "timeIn": "09:10",
+          "timeOut": "EN INMOVILIZACIÓN"
+        }
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Parámetros tributarios y cambiarios del día de aforo",
+      "kind": "generic",
+      "text": "Indicadores de referencia aplicables al expediente (valores didácticos del escenario):\n- Unidad Impositiva Tributaria (UIT) vigente del supuesto: S/ 5,500.\n- Tipo de cambio referencial aplicable: S/ 3.70 por USD 1.00.",
+      "paper": {
+        "issuer": "Tabla de parámetros de control",
+        "number": "PAR-UIT-TC",
+        "date": "10/12/2026"
+      }
+    },
+    {
+      "title": "Extracto normativo · Ley N.° 28008 y D. Leg. 1053",
+      "kind": "generic",
+      "text": "- Ley N.° 28008 (Ley de los Delitos Aduaneros):\n  · Arts. 1 y 2 (Contrabando): ingresar, extraer o sustraer mercancías eludiendo o burlando el control aduanero (incluye ocultar o no declarar mercancías en los medios de transporte o bultos) cuando su valor sea superior a cuatro (4) UIT; si no supera 4 UIT constituye infracción administrativa vinculada al contrabando.\n  · Art. 4 (Defraudación de Rentas de Aduana): mediante trámite aduanero, valiéndose de engaño, ardid o astucia sobre el valor, origen o tributos declarados, dejar de pagar total o parcialmente tributos.\n  · Art. 6 (Receptación aduanera): adquirir o recibir en donación, prenda o almacenaje mercancía de procedencia ilícita aduanera.\n- D. Leg. 1053, art. 200: sanción de comiso de las mercancías no declaradas detectadas en control.\n(Referencia didáctica sujeta a revisión normativa especializada).",
+      "paper": {
+        "issuer": "Compendio Legal Aduanero",
+        "number": "LEY-28008",
+        "date": "2026"
+      }
+    },
+    {
+      "title": "Correo urgente de Jefatura de Operaciones",
+      "kind": "email",
+      "text": "Con levante pendiente e intervención de reconocimiento físico en curso queda prohibido gestionar retiro total o parcial de bultos del recinto. Preservar copia del acta preliminar y coordinar la diligencia con el despachador autorizado en zona de aforo.",
+      "paper": {
+        "issuer": "jefatura@agencia-aduanas-sim.example",
+        "counterparty": "auxiliar-aforo@agencia-aduanas-sim.example",
+        "date": "10/12/2026 11:45",
+        "number": "URGENTE: Actuación ante acta ACT-AFO-1804"
+      }
+    }
+  ],
+  "closingNote": "Mercancía oculta no declarada = 300 × USD 30 = USD 9,000 → × S/ 3.70 = S/ 33,300, cifra que supera el umbral penal de 4 UIT (4 × 5,500 = S/ 22,000): configura Delito de Contrabando (Ley N.° 28008, arts. 1–2) y comiso (LGA art. 200). No se autoriza retiro: se coordina la diligencia de reconocimiento."
+}

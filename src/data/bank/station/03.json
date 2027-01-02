@@ -1,0 +1,142 @@
+{
+  "id": "03",
+  "brief": "Revisa los documentos de embarque recibidos de Comercial Marítima S.A.C. y confirma los datos de la ficha previa a numeración.",
+  "event": "Un practicante del equipo consulta si en la casilla de origen debe ponerse Países Bajos por el puerto de salida del B/L.",
+  "docs": [
+    {
+      "title": "Commercial Invoice HMB-714",
+      "kind": "invoice",
+      "rows": [
+        ["Quantity", "18 DOZEN"],
+        ["Invoice Total (CIF Callao)", "16,450.00"],
+        ["Country of Origin", "GERMANY (ALEMANIA)"],
+        [
+          "Description",
+          "Industrial stainless-steel ball valves DN50, 18 dozen"
+        ]
+      ],
+      "paper": {
+        "template": 3,
+        "issuer": "RHEIN ARMATUREN EXPORT GMBH",
+        "issuerAddress": "Industriestrasse 44, 45127 Essen, Germany",
+        "issuerContact": "Tel: +49-201-555-0148 · export@rhein-armaturen.example",
+        "counterparty": "Comercial Marítima S.A.C.",
+        "counterpartyAddress": "Av. Faucett 3110, Callao, Peru · compras@comercial-maritima.example",
+        "number": "HMB-714",
+        "date": "14/11/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "qty",
+          "1": "total",
+          "2": "origin",
+          "3": "description"
+        },
+        "noise": {
+          "incoterm": "CIF CALLAO (INCOTERMS® 2020)",
+          "marks": "COM-MAR / CALLAO / MADE IN GERMANY",
+          "unitPrice": "913.89 / DOZ",
+          "paymentTerms": "NET 30 DAYS BY WIRE",
+          "bank": "EUROPA HANDELSBANK AG · FRANKFURT · SWIFT: EUHBDEFFXXX · IBAN: DE00500105170000441900",
+          "totalInWords": "US DOLLARS SIXTEEN THOUSAND FOUR HUNDRED FIFTY AND 00/100 CIF CALLAO ONLY."
+        }
+      }
+    },
+    {
+      "title": "Bill of Lading RTM-9920",
+      "kind": "bl",
+      "rows": [
+        ["Port of Loading", "ROTTERDAM, NETHERLANDS"],
+        ["Gross Weight", "1.440 MT"],
+        ["Freight & Charges", "FREIGHT PREPAID"]
+      ],
+      "paper": {
+        "issuer": "NORTH SEA CONTAINER LINE B.V.",
+        "issuerAddress": "Wilhelminakade 90, Rotterdam · bl-desk@northsea-line.example",
+        "counterparty": "COMERCIAL MARÍTIMA S.A.C. · CALLAO, PERU",
+        "notifyParty": "COMERCIAL MARÍTIMA S.A.C.",
+        "number": "RTM-9920",
+        "date": "19/11/2026",
+        "status": "issued",
+        "placeOfIssue": "ROTTERDAM · 19/11/2026",
+        "slots": {
+          "0": "pol",
+          "1": "gross",
+          "2": "freight"
+        },
+        "noise": {
+          "shipper": "RHEIN ARMATUREN EXPORT GMBH · ESSEN, GERMANY",
+          "bookingNo": "NSCL-77129",
+          "vessel": "M.V. MAAS EXPRESS / V.092S",
+          "pod": "CALLAO, PERU",
+          "pkgs": "12 WOODEN CASES",
+          "description": "STAINLESS STEEL INDUSTRIAL BALL VALVES",
+          "cbm": "3.600 CBM",
+          "container": "NSCU2048910 / SEAL NL-330184",
+          "onBoard": "19/11/2026"
+        }
+      }
+    },
+    {
+      "title": "Packing List PL-714-A (14/11/2026)",
+      "kind": "packing",
+      "rows": [
+        ["Total Quantity", "216 PCS"],
+        ["Gross Weight", "1,440 KG"],
+        ["Net Weight", "1,296 KG"]
+      ],
+      "paper": {
+        "issuer": "RHEIN ARMATUREN EXPORT GMBH",
+        "issuerAddress": "Industriestrasse 44, Essen, Germany · dispatch@rhein-armaturen.example",
+        "counterparty": "Comercial Marítima S.A.C.",
+        "number": "PL-714-A",
+        "date": "14/11/2026",
+        "slots": {
+          "1": "gross",
+          "2": "net"
+        },
+        "items": [
+          {
+            "cartons": "001–009 (9 CASES)",
+            "description": "Stainless steel ball valves DN50",
+            "qtyPerCarton": "24",
+            "qty": "216 PCS",
+            "nw": "1,296",
+            "gw": "1,440",
+            "dimensions": "80×60×55",
+            "cbm": "2.38"
+          }
+        ],
+        "noise": {
+          "marks": "COM-MAR / HMB-714 / CALLAO",
+          "container": "NSCU2048910 / NL-330184",
+          "totalCartons": "9 CASES (PRE-STOWAGE)",
+          "totalCbm": "2.38 CBM"
+        }
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo almacén exportador · dispatch@rhein-armaturen.example",
+      "kind": "email",
+      "text": "Dear Import Operations,\nAttached final stowage sheet PL-714-B dated 18/11/2026 issued prior to Rotterdam gate-in: the same 216 valves were repacked into 12 export cases of 18 units each for weight distribution. Total net weight remains 1,296 kg and total gross weight is 1.440 metric tons.\nRegards,\nDispatch Office — Essen Plant.",
+      "paper": {
+        "issuer": "dispatch@rhein-armaturen.example",
+        "counterparty": "compras@comercial-maritima.example",
+        "date": "18/11/2026 15:20",
+        "number": "Final stowage sheet PL-714-B (12 cases × 18 pcs)"
+      }
+    },
+    {
+      "title": "Nota de desglose comercial del proveedor",
+      "kind": "generic",
+      "text": "Referencia factura HMB-714 (CIF Callao USD 16,450.00):\n- Valor mercancía ex-planta / FOB puerto europeo: USD 15,000.00\n- Flete marítimo prepagado Róterdam–Callao: USD 1,320.00\n- Prima de seguro internacional: USD 130.00\nPlanta de fabricación: Essen, Alemania (salida marítima vía puerto de Róterdam). Operación bajo trato arancelario general (sin solicitud de preferencia).",
+      "paper": {
+        "issuer": "RHEIN ARMATUREN EXPORT GMBH",
+        "number": "BRK-714",
+        "date": "18/11/2026"
+      }
+    }
+  ],
+  "closingNote": "18 docenas equivalen a 216 unidades y 1.440 t métricas equivalen a 1,440 kg: todos los valores del borrador inicial ya están conciliados con el reempaque del 18/11/2026. El país de origen (Alemania, fabricación) no se altera por el país de embarque (Países Bajos)."
+}

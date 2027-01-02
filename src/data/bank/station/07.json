@@ -1,0 +1,81 @@
+{
+  "id": "07",
+  "brief": "Revisa la carpeta sanitaria de Bioinsumos Perú S.A.C. (diciembre 2026), registra el lote del embarque y define si pasa a numeración.",
+  "event": "El importador reenvía por correo copia de un permiso fitosanitario tramitado el trimestre pasado para agilizar el despacho.",
+  "docs": [
+    {
+      "title": "Commercial Invoice & Packing USB-904",
+      "kind": "invoice",
+      "rows": [
+        [
+          "Description",
+          "Tomato seeds for sowing (Solanum lycopersicum)"
+        ],
+        ["Country of Origin & Dispatch", "UNITED STATES"],
+        ["Seed Lot Number", "BN-26-04"],
+        ["Quantity", "50 BAGS"]
+      ],
+      "paper": {
+        "template": 1,
+        "issuer": "CALIFORNIA SEED GENETICS INC.",
+        "issuerAddress": "1420 Valley Ag Parkway, Salinas, CA 93901, USA",
+        "issuerContact": "Tel: +1-831-555-0194 · export@cal-seedgenetics.example",
+        "counterparty": "Bioinsumos Perú S.A.C.",
+        "counterpartyAddress": "Av. La Molina 890, Lima, Peru · logistica@bioinsumos-pe.example",
+        "number": "USB-904",
+        "date": "02/12/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "description",
+          "1": "origin",
+          "3": "qty"
+        },
+        "noise": {
+          "incoterm": "CIP CALLAO (INCOTERMS® 2020)",
+          "marks": "BIOINSUMOS / LOT BN-26-04",
+          "unitPrice": "240.00",
+          "amount": "12,000.00",
+          "paymentTerms": "WIRE TRANSFER",
+          "totalInWords": "US DOLLARS TWELVE THOUSAND AND 00/100 ONLY."
+        }
+      }
+    },
+    {
+      "title": "Consulta de expedientes VUCE · Componente Mercancías Restringidas",
+      "kind": "generic",
+      "rows": [
+        ["Orden VUCE VU-00214 (lote BN-26-04)", "En evaluación técnica SENASA (sin documento resolutivo emitido)"],
+        ["Documento AU-991 adjuntado por cliente", "Estado en sistema: UTILIZADO / AGOTADO"]
+      ],
+      "paper": {
+        "issuer": "Módulo de consulta VUCE Simulada",
+        "counterparty": "Bioinsumos Perú S.A.C.",
+        "number": "VUCE-QRY-2612",
+        "date": "07/12/2026"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Detalle histórico del documento PFI N.° AU-991",
+      "kind": "generic",
+      "text": "Registro PFI N.° AU-991 (identificador ficticio):\n- Titular: Bioinsumos Perú S.A.C.\n- Producto: Semillas de Solanum lycopersicum · Lote autorizado: BN-25-11\n- Cantidad autorizada y descargada: 40 sacos (DAM anterior cancelada en septiembre 2026; saldo disponible: 0 sacos).",
+      "paper": {
+        "issuer": "Archivo VUCE · SENASA",
+        "number": "AU-991",
+        "date": "15/08/2026"
+      }
+    },
+    {
+      "title": "Extracto normativo · Control fitosanitario SENASA / DESPA-PE.00.06",
+      "kind": "generic",
+      "text": "- R.D. 009-2024-MIDAGRI-SENASA-DSV, ampliada por R.D. 010-2026-MIDAGRI-SENASA-DSV (vigencia 360 días desde el 10/03/2026): requisitos fitosanitarios de importación para semillas de tomate originarias de EE. UU.\n- El Permiso Fitosanitario de Importación (PFI) debe encontrarse emitido antes del embarque y corresponder al envío; el número de solicitud u orden en trámite en VUCE no sustituye al documento resolutivo para numerar mercancía restringida (DESPA-PE.00.06). El Reporte de Inspección y Verificación (RIV) es una actuación posterior en punto de ingreso.\n(Referencia didáctica sujeta a verificación vigente en VUCE/SENASA).",
+      "paper": {
+        "issuer": "Compendio Mercancías Restringidas",
+        "number": "SENASA-PFI",
+        "date": "2026"
+      }
+    }
+  ],
+  "closingNote": "No procede numerar sin documento de control vigente: el PFI AU-991 se agotó en el lote BN-25-11 y la solicitud VU-00214 sigue en evaluación. Corresponde retener el expediente del lote BN-26-04 y escalar la incidencia al especialista autorizado."
+}

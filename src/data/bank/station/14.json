@@ -1,0 +1,66 @@
+{
+  "id": "14",
+  "brief": "Calcula la configuración de paletizado para el despacho de almacén de Operador Costa S.A.C. con las especificaciones técnicas adjuntas.",
+  "event": "Recepción del centro de distribución pide confirmar cuántos espacios de rack debe reservar para hoy.",
+  "docs": [
+    {
+      "title": "Orden de despacho y empaque ORD-350",
+      "kind": "packing",
+      "rows": [
+        ["Total de cajas del lote", "350 cajas"],
+        ["Dimensiones exteriores por caja (L × A × H)", "400 × 300 × 250 mm"],
+        ["Peso bruto por caja", "18 kg"]
+      ],
+      "paper": {
+        "issuer": "PLANTA DE ENVASADO OPERADOR COSTA S.A.C.",
+        "issuerAddress": "Panamericana Sur Km 38, Punta Hermosa · almacen@operador-costa.example",
+        "counterparty": "Centro de Distribución Callao",
+        "number": "ORD-350",
+        "date": "06/12/2026",
+        "noise": {
+          "marks": "OP-COSTA / FRAGIL / VERTICAL",
+          "container": "DESPACHO EN RACK ESTÁNDAR"
+        }
+      }
+    },
+    {
+      "title": "Ficha técnica de parihuela estándar",
+      "kind": "generic",
+      "rows": [
+        ["Superficie de base (L × A)", "1,200 × 1,000 mm"],
+        ["Altura propia de la parihuela", "150 mm"],
+        ["Tara de la parihuela de madera", "25 kg"],
+        ["Peso bruto máximo admisible por unidad de carga", "1,000 kg"]
+      ],
+      "paper": {
+        "issuer": "Ingeniería de Almacenes · Operador Costa S.A.C.",
+        "number": "SPEC-PAL-1210",
+        "date": "2026"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Plano de mosaico por nivel · Calidad",
+      "kind": "generic",
+      "text": "Estándar obligatorio de apilamiento para caja 400 × 300 × 250 mm sobre base 1,200 × 1,000 mm:\n- Mosaico autorizado: 10 cajas por cama/capa, sin voladizo fuera de la parihuela.\n- Orientación obligatoria: flechas hacia arriba (altura de caja = 250 mm verticales; prohibido voltear cajas de costado).",
+      "paper": {
+        "issuer": "Aseguramiento de Calidad · Operador Costa S.A.C.",
+        "number": "QA-MOS-10",
+        "date": "2026"
+      }
+    },
+    {
+      "title": "Correo Jefatura de Centro de Distribución · cd-callao@operador-costa.example",
+      "kind": "email",
+      "text": "Recuerden al armar la carga que los nichos de estantería asignados admiten un gálibo total máximo de 1,350 mm medidos desde el piso (madera de parihuela + camas de cajas) y carga bruta total máxima de 1,000 kg por ubicación (mercancía + tara de parihuela). El saldo final puede ingresar en un pallet parcial.",
+      "paper": {
+        "issuer": "cd-callao@operador-costa.example",
+        "counterparty": "almacen@operador-costa.example",
+        "date": "06/12/2026 07:50",
+        "number": "Límites de rack para recepción lote ORD-350"
+      }
+    }
+  ],
+  "closingNote": "Límite por altura: floor((1,350 − 150) / 250) = 4 capas → 40 cajas por pallet completo. Límite por peso: floor((1,000 − 25) / 18) = 54 cajas → manda la altura (40 cajas). Peso bruto pallet completo = 40 × 18 + 25 = 745 kg. Pallets totales = ceil(350 / 40) = 9 pallets."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "06",
+  "brief": "Define el régimen aduanero y el identificador técnico que corresponden al despacho del equipo de TecnoFeria Perú S.A.C.",
+  "event": "El coordinador comercial del cliente pregunta por correo si conviene declararlo como importación común para ahorrar trámites.",
+  "docs": [
+    {
+      "title": "Convenio de cesión de uso EXP-45",
+      "kind": "generic",
+      "rows": [
+        ["Modalidad contractual", "Cesión gratuita de uso sin transferencia de propiedad"],
+        ["Finalidad y plazo en el país", "Demostración en feria industrial durante 45 días"],
+        ["Obligación al vencimiento", "Devolución al propietario en el exterior"]
+      ],
+      "paper": {
+        "issuer": "AUTOMATION SYSTEMS EUROPE S.A. · legal@automation-eu.example",
+        "counterparty": "TecnoFeria Perú S.A.C.",
+        "number": "EXP-45-2026",
+        "date": "22/11/2026",
+        "stamps": ["CONTRATO FIRMADO"]
+      }
+    },
+    {
+      "title": "Ficha técnica del activo",
+      "kind": "generic",
+      "rows": [
+        ["Número de serie grabado en chasis", "EQ-2207"],
+        ["Intervención o modificación en el país", "Ninguna"],
+        ["Valor en aduana referencial", "USD 35,000"]
+      ],
+      "paper": {
+        "issuer": "Automation Systems Europe S.A. — Technical Spec",
+        "counterparty": "TecnoFeria Perú S.A.C.",
+        "number": "SPEC-EQ2207",
+        "date": "22/11/2026"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo área legal y garantías · TecnoFeria Perú",
+      "kind": "email",
+      "text": "Confirmamos que la máquina serie EQ-2207 se encuentra comprendida en el listado oficial de mercancías elegibles por su código arancelario y que el banco del cliente emitirá la carta fianza por los derechos e impuestos suspendidos más interés compensatorio. Durante los 45 días solo operará en stand de exhibición, sin fabricar lotes comerciales ni someterse a reparación.",
+      "paper": {
+        "issuer": "operaciones@tecnoferia-pe.example",
+        "counterparty": "regimenes@agencia-aduanas-sim.example",
+        "date": "01/12/2026 11:05",
+        "number": "Elegibilidad y garantía bancaria — Equipo EQ-2207"
+      }
+    },
+    {
+      "title": "Extracto D. Leg. 1053 · Regímenes aduaneros",
+      "kind": "generic",
+      "text": "- Art. 49 · Importación para el consumo: ingreso definitivo de mercancías para su libre disposición previo pago o garantía de tributos.\n- Art. 53 · Admisión temporal para reexportación en el mismo estado: ingreso con suspensión del pago de derechos e impuestos de mercancías identificables destinadas a cumplir un fin determinado en un lugar específico y ser reexportadas sin modificación (salvo depreciación normal).\n- Art. 68 · Admisión temporal para perfeccionamiento activo: ingreso de insumos o bienes para ser sometidos a transformación, elaboración o reparación y luego exportados.\n- Art. 88 · Depósito aduanero: almacenamiento bajo control aduanero sin pago de tributos hasta su destinación.",
+      "paper": {
+        "issuer": "Ley General de Aduanas · D. Leg. 1053",
+        "number": "LGA-REG",
+        "date": "2026"
+      }
+    }
+  ],
+  "closingNote": "Art. 53 de la LGA (D. Leg. 1053) y DESPA-PG.04: al tratarse de un bien identificable (serie EQ-2207) que ingresa por plazo determinado para exhibición y retorna sin sufrir modificación, corresponde Admisión temporal para reexportación en el mismo estado."
+}

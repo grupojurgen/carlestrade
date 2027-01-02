@@ -1,0 +1,94 @@
+{
+  "id": "02",
+  "brief": "Completa la hoja de valoración del despacho de Mecánica Andina S.A.C. con los comprobantes de compra, flete y correos recibidos.",
+  "event": "El área de seguros reenvía la respuesta del corredor sobre la consulta de póliza de esta orden.",
+  "docs": [
+    {
+      "title": "Commercial Invoice NB-2041",
+      "kind": "invoice",
+      "rows": [
+        ["Invoice Total (FOB Ningbo)", "18,400.00"],
+        ["HS Code Reference", "8482.10.00.00"],
+        ["Description", "Deep-groove steel ball bearings, complete assemblies"]
+      ],
+      "paper": {
+        "template": 2,
+        "issuer": "NINGBO PRECISION BEARING WORKS CO., LTD.",
+        "issuerAddress": "No. 77 Zhenhai Industrial Zone, Ningbo 315200, China",
+        "issuerContact": "Tel: +86-574-5520-3310 · export@nb-precisionbearing.example",
+        "counterparty": "Mecánica Andina S.A.C.",
+        "counterpartyAddress": "Av. Colonial 1920, Cercado de Lima, Peru · importaciones@mecanica-andina.example",
+        "number": "NB-2041",
+        "date": "26/11/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "total",
+          "2": "description"
+        },
+        "noise": {
+          "incoterm": "FOB NINGBO (INCOTERMS® 2020)",
+          "origin": "CHINA",
+          "marks": "MEC-AND / CALLAO / 01-40",
+          "qty": "4,000 PCS",
+          "unitPrice": "4.60",
+          "paymentTerms": "T/T 100% NET 15 DAYS",
+          "totalInWords": "US DOLLARS EIGHTEEN THOUSAND FOUR HUNDRED AND 00/100 FOB NINGBO ONLY."
+        }
+      }
+    },
+    {
+      "title": "Liquidación de transporte FL-889",
+      "kind": "generic",
+      "rows": [
+        ["Flete internacional marítimo (Ningbo – Callao)", "USD 1,180"],
+        ["Flete terrestre interno (Callao – Planta Lima)", "USD 360"]
+      ],
+      "paper": {
+        "issuer": "Andean Cargo Forwarders S.A.C. · facturacion@andean-cargo.example",
+        "counterparty": "Mecánica Andina S.A.C.",
+        "number": "FL-889",
+        "date": "05/12/2026",
+        "stamps": ["FACTURADO"]
+      }
+    },
+    {
+      "title": "Pre-borrador de trabajo",
+      "kind": "generic",
+      "rows": [
+        ["Seguro consignado", "USD 0"],
+        ["Ajustes Art. 8 declarados", "Ninguno"]
+      ],
+      "paper": {
+        "issuer": "Mesa de pre-liquidación · Agencia Simulada",
+        "counterparty": "Mecánica Andina S.A.C.",
+        "number": "PRE-02",
+        "date": "06/12/2026",
+        "stamps": ["EN REVISIÓN"]
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo del corredor de seguros · broker@pacifico-riesgos.example",
+      "kind": "email",
+      "text": "Estimados Mecánica Andina,\nRevisado nuestro registro de aplicaciones de noviembre/diciembre y consultada su póliza anual, confirmamos que el embarque de factura NB-2041 (Ningbo–Callao) no fue incluido en declaración de aplicación flotante ni cuenta con certificado individual contratado.\nSaludos,\nEjecutivo de Cuentas — Corredores Pacífico Riesgos.",
+      "paper": {
+        "issuer": "broker@pacifico-riesgos.example",
+        "counterparty": "importaciones@mecanica-andina.example",
+        "date": "06/12/2026 10:12",
+        "number": "Consulta de cobertura embarque NB-2041"
+      }
+    },
+    {
+      "title": "Consulta de tabla referencial de seguro (extracto didáctico)",
+      "kind": "generic",
+      "text": "Extracto didáctico de Tabla de Porcentajes Promedio de Seguro (no constituye tabla oficial verificada):\n- Partida 84.81: 1.00% sobre valor FOB\n- Partida 84.82: 1.50% sobre valor FOB\n- Partida 84.83: 1.00% sobre valor FOB\nBase aplicable cuando la mercancía no se encuentra asegurada: valor FOB sin ajustes en este supuesto (Procedimiento DESPA-PE.01.10a v7, sección D.2).",
+      "paper": {
+        "issuer": "Base interna de consulta arancelaria",
+        "number": "REF-TPPS-84",
+        "date": "06/12/2026"
+      }
+    }
+  ],
+  "closingNote": "DESPA-PE.01.10a v7 (apartado D.2): verificada la ausencia efectiva de cobertura, se aplica el porcentaje de tabla correspondiente a la partida 84.82 (1.50% didáctico sobre FOB USD 18,400 = USD 276). El transporte terrestre posterior a la descarga facturado por separado (USD 360) no integra el valor en aduana."
+}

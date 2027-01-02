@@ -1,0 +1,79 @@
+{
+  "id": "04",
+  "brief": "Asigna la subpartida nacional (10 dígitos) y el fundamento legal a cada una de las dos referencias del despacho de CicloAndes Import S.A.C.",
+  "event": "El área comercial reenvía la factura donde el proveedor agrupa ambos ítems bajo el rótulo comercial de repuestos.",
+  "docs": [
+    {
+      "title": "Commercial Invoice CA-408",
+      "kind": "invoice",
+      "rows": [
+        [
+          "Item A (SKU MT-290)",
+          "29\" Bicycle parts kit — full set packed in individual carton"
+        ],
+        [
+          "Item B (SKU LED-B2)",
+          "Bicycle accessories — rechargeable LED headlamp & taillight set"
+        ],
+        [
+          "Packing Condition",
+          "Each SKU packed and invoiced in separate export cartons (not put up as a retail set)"
+        ]
+      ],
+      "paper": {
+        "template": 2,
+        "issuer": "KUNSHAN VELO INDUSTRIAL CO., LTD.",
+        "issuerAddress": "No. 88 Changjiang South Rd., Kunshan, Jiangsu 215300, China",
+        "issuerContact": "Tel: +86-512-5519-4020 · export@kunshan-velo.example",
+        "counterparty": "CicloAndes Import S.A.C.",
+        "counterpartyAddress": "Av. La Marina 1420, San Miguel, Lima, Peru · comex@cicloandes.example",
+        "number": "CA-408",
+        "date": "25/11/2026",
+        "currency": "USD",
+        "noise": {
+          "incoterm": "FOB SHANGHAI (INCOTERMS® 2020)",
+          "origin": "CHINA",
+          "marks": "CICLOANDES / CALLAO",
+          "qty": "SEE SKU BREAKDOWN",
+          "unitPrice": "PER SCHEDULE",
+          "amount": "18,900.00",
+          "paymentTerms": "T/T WIRE TRANSFER",
+          "totalInWords": "US DOLLARS EIGHTEEN THOUSAND NINE HUNDRED AND 00/100 ONLY."
+        }
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Ficha de ingeniería · SKU MT-290",
+      "kind": "generic",
+      "text": "Modelo MT-290: bicicleta de montaña de aluminio aro 29\" de propulsión a pedales (sin motor). Para reducir volumen de flete se despacha desmontada dentro de cada caja individual conteniendo el 100% de sus componentes para armar una unidad funcional: cuadro, horquilla, dos ruedas completas, sistema de frenos, transmisión, manubrio, pedales y sillín.",
+      "paper": {
+        "issuer": "Kunshan Velo Engineering Dept.",
+        "number": "TDS-MT290",
+        "date": "20/11/2026"
+      }
+    },
+    {
+      "title": "Ficha de ingeniería · SKU LED-B2",
+      "kind": "generic",
+      "text": "Modelo LED-B2: juego de alumbrado eléctrico recargable (faro delantero y luz de señalización trasera) con abrazaderas específicas para manubrio y tubo de asiento de bicicleta. Se embarca en cajas propias e independientes de las cajas del SKU MT-290.",
+      "paper": {
+        "issuer": "Kunshan Velo Engineering Dept.",
+        "number": "TDS-LEDB2",
+        "date": "20/11/2026"
+      }
+    },
+    {
+      "title": "Extracto del Arancel de Aduanas 2022 (D.S. 404-2021-EF)",
+      "kind": "generic",
+      "text": "Extracto didáctico resumido · D.S. 404-2021-EF:\n- Nota 2 f) de la Sección XVII: no se consideran partes o accesorios de material de transporte las máquinas, aparatos o material eléctrico del Capítulo 85, aunque sean identificables como destinados a dichos vehículos.\n- 87.12 / 8712.00.00.00: Bicicletas y demás velocípedos (incluidos los triciclos de reparto), sin motor.\n- 87.14: Partes y accesorios de los vehículos de las partidas 87.11 a 87.13 (8714.91 cuadros/horquillas; 8714.95 sillines; 8714.96 pedales; 8714.99 los demás).\n- 85.12: Aparatos eléctricos de alumbrado o señalización visual de los tipos utilizados en velocípedos o vehículos automóviles:\n  · 8512.10.00.00: Aparatos de alumbrado o señalización visual de los tipos utilizados en bicicletas.\n  · 8512.20: Los demás aparatos de alumbrado o señalización visual.\n- 4011.50.00.00: Neumáticos nuevos de caucho de los tipos utilizados en bicicletas.\n- Reglas Generales de Interpretación (RGI): RGI 1 (textos de partidas y Notas de Sección o Capítulo); RGI 2a (artículo completo o terminado presentado desmontado o sin armar); RGI 3b (mezclas o surtidos acondicionados para la venta al por menor); RGI 6 (clasificación en subpartidas del mismo nivel).",
+      "paper": {
+        "issuer": "Compendio Arancelario · D.S. 404-2021-EF",
+        "number": "AR-XVII-85",
+        "date": "2026"
+      }
+    }
+  ],
+  "closingNote": "Referencia A → 8712.00.00.00 por RGI 1 y 2a (bicicleta completa presentada desmontada, no repuestos de 87.14). Referencia B → 8512.10.00.00 por Nota 2 f) de la Sección XVII y RGI 1 y 6 (excluida de 87.14 por ser aparato eléctrico del cap. 85; no forma surtido 3b al presentarse separada)."
+}

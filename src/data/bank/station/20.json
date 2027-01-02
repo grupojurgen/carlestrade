@@ -1,0 +1,81 @@
+{
+  "id": "20",
+  "brief": "Revisa la documentación comercial y sectorial remitida por Moda Urbana Import S.A.C. y completa la ficha de control previo a numeración.",
+  "event": "El importador escribe: «Las zapatillas son calidad espejo y la NSO del perfume ya funcionó antes; numera todo junto».",
+  "docs": [
+    {
+      "title": "Commercial Invoice MU-712",
+      "kind": "invoice",
+      "rows": [
+        [
+          "Item 1 — Athletic Footwear",
+          "600 pairs · 9,000.00 · bearing identical registered trademark logo"
+        ],
+        ["Item 2 — Cosmetics / Fragrances", "400 units Eau de Parfum 100 ml · 4,000.00"],
+        ["Total Invoice Value", "13,000.00"]
+      ],
+      "paper": {
+        "template": 2,
+        "issuer": "GUANGZHOU URBANWEAR & BEAUTY TRADING CO., LTD.",
+        "issuerAddress": "Room 1108, Baiyun Trade Plaza, Guangzhou 510405, China",
+        "issuerContact": "Tel: +86-20-5512-7740 · sales@gz-urbanwear.example",
+        "counterparty": "Moda Urbana Import S.A.C.",
+        "counterpartyAddress": "Jr. Gamarra 1140, Galería Norte Of. 404, La Victoria, Lima · compras@modaurbana-pe.example",
+        "number": "MU-712",
+        "date": "29/11/2026",
+        "currency": "USD",
+        "slots": {
+          "2": "total"
+        },
+        "noise": {
+          "incoterm": "FOB GUANGZHOU (INCOTERMS® 2020)",
+          "origin": "CHINA",
+          "marks": "MODA URBANA / LIMA",
+          "description": "See commercial items breakdown below",
+          "qty": "1,000 UNITS TOTAL",
+          "unitPrice": "MIXED",
+          "paymentTerms": "100% T/T ADVANCE",
+          "bank": "PEARL RIVER COMMERCIAL BANK · SWIFT: PRCBGCNGXXX",
+          "totalInWords": "US DOLLARS THIRTEEN THOUSAND AND 00/100 FOB GUANGZHOU ONLY."
+        }
+      }
+    },
+    {
+      "title": "Copia de documento sanitario adjuntado por el cliente",
+      "kind": "generic",
+      "rows": [
+        ["Código NSO consignado (NSOC48112-24PE)", "Crema corporal hidratante de almendras · 250 ml (no coincide con Eau de Parfum de factura)"],
+        ["Empresa titular / importador autorizado en NSO", "Cosmética del Sur S.A.C. (RUC distinto al de Moda Urbana Import S.A.C.)"]
+      ],
+      "paper": {
+        "issuer": "Copia simple remitida por Moda Urbana Import S.A.C.",
+        "number": "NSOC48112-24PE",
+        "date": "05/12/2026"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Cadena de correo con el proveedor · sales@gz-urbanwear.example",
+      "kind": "email",
+      "text": "Hi Purchasing,\nConfirming packing details for Invoice MU-712:\n- 600 pairs sneakers: produced in Grade AAA 1:1 mirror specification with stitched emblem as requested; as agreed in chat, our factory has no authorization or brand license certificate from the trademark owner.\n- 400 pcs perfume boxes: standard neutral export cartons.\nRegards,\nSales Team — Guangzhou Urbanwear.",
+      "paper": {
+        "issuer": "sales@gz-urbanwear.example",
+        "counterparty": "compras@modaurbana-pe.example",
+        "date": "30/11/2026 08:55",
+        "number": "RE: Brand authorization certificate & packing MU-712"
+      }
+    },
+    {
+      "title": "Directorio de competencias en frontera y mercancías restringidas",
+      "kind": "generic",
+      "text": "Resumen de competencias legales para control aduanero:\n- D. Leg. N.° 1092 (Medidas en Frontera): faculta la suspensión del levante ante mercancía presuntamente pirata o con marca falsificada, con comunicación a INDECOPI como autoridad nacional competente en propiedad intelectual.\n- Decisión 833 CAN / Control de productos cosméticos (perfumes, lociones, maquillaje): requieren Notificación Sanitaria Obligatoria (NSO) vigente tramitada ante DIGEMID que corresponda específicamente al producto y habilite al importador (o acogimiento formal registrado).\n- DIGESA: competente en alimentos y bebidas industrializados, juguetes y útiles de escritorio.\n- SENASA: competente en productos e insumos agrarios, pecuarios y fitosanitarios.\n- SUCAMEC: competente en armas, municiones, explosivos y pirotécnicos.\n(Referencia didáctica sujeta a verificación normativa especializada).",
+      "paper": {
+        "issuer": "Matriz de Control Aduanero y Sectorial",
+        "number": "MAT-CTRL-20",
+        "date": "2026"
+      }
+    }
+  ],
+  "closingNote": "Las 600 zapatillas sin licencia de marca están sujetas a medidas en frontera con intervención de INDECOPI (D. Leg. 1092), y los 400 perfumes carecen de NSO válida ante DIGEMID (una NSO de otro producto y otro titular no ampara el despacho). Corresponde retener la orden y escalar ambas incidencias."
+}

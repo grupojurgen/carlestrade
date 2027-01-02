@@ -1,0 +1,91 @@
+{
+  "id": "16",
+  "brief": "Verifica la procedencia del trato preferencial solicitado en la carpeta de Importaciones Pacífico S.A.C. y determina la tasa y el derecho Ad Valorem.",
+  "event": "El ejecutivo comercial del proveedor en Cartagena escribe indicando que al facturar desde Colombia la carga debería ingresar libre de arancel.",
+  "docs": [
+    {
+      "title": "Commercial Invoice CTG-616",
+      "kind": "invoice",
+      "rows": [
+        ["Description", "Reusable polypropylene tableware plates"],
+        ["HS Code Reference", "3924.10.90.00"],
+        ["Invoicing Seller", "COMERCIALIZADORA CARIBE S.A.S. (Cartagena, Colombia)"],
+        ["Country of Origin (Manufacture)", "INDIA"],
+        ["Port of Loading", "CARTAGENA, COLOMBIA"],
+        ["Customs Value (CIF Callao)", "24,000.00"]
+      ],
+      "paper": {
+        "template": 2,
+        "issuer": "COMERCIALIZADORA CARIBE S.A.S.",
+        "issuerAddress": "Zona Franca Mamonal Bodega 14, Cartagena, Colombia",
+        "issuerContact": "Tel: +57-605-555-0182 · exportaciones@caribe-sas.example",
+        "counterparty": "Importaciones Pacífico S.A.C.",
+        "counterpartyAddress": "Av. Elmer Faucett 2290, Callao, Peru · aduanas@imp-pacifico.example",
+        "number": "CTG-616",
+        "date": "01/12/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "description",
+          "3": "origin",
+          "5": "total"
+        },
+        "noise": {
+          "incoterm": "CIF CALLAO (INCOTERMS® 2020)",
+          "marks": "IMP-PAC / CALLAO / MADE IN INDIA",
+          "qty": "6,000 SETS",
+          "unitPrice": "4.00",
+          "paymentTerms": "NET 30 DAYS",
+          "bank": "BANCO MERCANTIL DEL CARIBE · SWIFT: BMCACOBBXXX",
+          "totalInWords": "US DOLLARS TWENTY-FOUR THOUSAND AND 00/100 CIF CALLAO ONLY."
+        }
+      }
+    },
+    {
+      "title": "Hoja de instrucción preliminar del cliente",
+      "kind": "generic",
+      "rows": [
+        ["Acuerdo comercial marcado en borrador", "Comunidad Andina (CAN)"],
+        ["Porcentaje de liberación solicitado", "100%"]
+      ],
+      "paper": {
+        "issuer": "Compras · Importaciones Pacífico S.A.C.",
+        "number": "INS-616",
+        "date": "05/12/2026"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Correo de trazabilidad y autorización del cliente",
+      "kind": "email",
+      "text": "Estimada agencia,\nConsultado el proveedor en Zona Franca Cartagena, nos precisan que los platos fueron inyectados y empacados en planta de Mumbai (India); en Cartagena únicamente permanecieron en depósito logístico para reexpedición regional sin proceso productivo, por lo que no cuentan con Certificado de Origen CAN. De no aplicar liberación, procedan a liquidar con arancel general para no demorar el despacho.",
+      "paper": {
+        "issuer": "aduanas@imp-pacifico.example",
+        "counterparty": "liquidaciones@agencia-aduanas-sim.example",
+        "date": "06/12/2026 11:15",
+        "number": "Aclaración de trazabilidad embarque CTG-616"
+      }
+    },
+    {
+      "title": "Alcance de cálculo de la ficha",
+      "kind": "generic",
+      "text": "Nota operativa de mesa: consignar en la ficha el porcentaje de preferencia aplicable y el monto resultante de derecho Ad Valorem sobre el valor en aduana de USD 24,000.00 (no incluir IGV, IPM ni percepción en este registro).",
+      "paper": {
+        "issuer": "Mesa de Revisión Arancelaria",
+        "number": "ALC-16",
+        "date": "06/12/2026"
+      }
+    },
+    {
+      "title": "Extracto D.S. 404-2021-EF y Decisión 416 CAN",
+      "kind": "generic",
+      "text": "- Subpartida 3924.10.90.00 (demás vajillas y artículos de mesa o cocina de plástico): Ad Valorem general = 6% (Arancel de Aduanas D.S. 404-2021-EF, p. 130).\n- Decisión 416 de la Comunidad Andina: el beneficio del Programa de Liberación exige que la mercancía califique como originaria de un País Miembro conforme a sus criterios de origen y se sustente con Certificado de Origen válido; el simple almacenamiento, fraccionamiento o reexpedición comercial desde un País Miembro no confiere origen andino.",
+      "paper": {
+        "issuer": "Compendio Origen y Arancel",
+        "number": "CAN-DEC416",
+        "date": "2026"
+      }
+    }
+  ],
+  "closingNote": "La procedencia comercial desde Cartagena (Colombia) no convierte en originaria de la CAN a una mercancía fabricada en India sin transformación ni certificado válido (Decisión 416). Preferencia aplicable = 0%; Ad Valorem general = 6% × USD 24,000 = USD 1,440."
+}

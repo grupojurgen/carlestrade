@@ -4,6 +4,7 @@
   "title": "Liquidación con dos series",
   "client": "Importadora del Sur",
   "difficulty": "Avanzado",
+  "numberingDate": "2026-12-10",
   "brief": "Audita la liquidación de dos series para una importación numerada el 10/12/2026. El sistema anterior conserva parámetros de otro periodo.",
   "docs": [
     {

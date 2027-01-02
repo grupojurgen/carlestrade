@@ -1,0 +1,123 @@
+{
+  "id": "17",
+  "brief": "Revisa la carpeta de importación de ElectroImport Perú S.A.C. (numeración prevista 2026), completa la ficha de control y define si pasa a numeración.",
+  "event": "El cliente insiste por teléfono: «Todos declaran así, numéralo hoy porque ya corren los días de almacenaje».",
+  "docs": [
+    {
+      "title": "Commercial Invoice INV-904",
+      "kind": "invoice",
+      "rows": [
+        ["Delivery Terms", "FOB Shanghai"],
+        ["Invoice Total", "10,000.00"],
+        ["Quantity", "2,000 PCS"],
+        [
+          "Description",
+          "Wireless Bluetooth Headphones Model BT-904, 2,000 pcs"
+        ],
+        ["HS Code Reference", "8518.30.00.00"],
+        ["Country of Origin", "CHINA"]
+      ],
+      "paper": {
+        "template": 3,
+        "issuer": "SHENZHEN AUDIO TECH CO., LTD.",
+        "issuerAddress": "Unit 904, Qianhai Electronics Park, Nanshan, Shenzhen 518052, China",
+        "issuerContact": "Tel: +86-755-5504-8820 · billing@sz-audiotech.example",
+        "counterparty": "ElectroImport Perú S.A.C.",
+        "counterpartyAddress": "Jr. Paruro 845, Of. 302, Cercado de Lima, Peru · gerencia@electroimport-pe.example",
+        "number": "INV-904",
+        "date": "18/11/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "incoterm",
+          "1": "total",
+          "2": "qty",
+          "3": "description",
+          "5": "origin"
+        },
+        "noise": {
+          "marks": "EI-PERU / BT-904 / CALLAO",
+          "unitPrice": "5.00",
+          "paymentTerms": "T/T WIRE TRANSFER PRIOR TO SHIPMENT",
+          "bank": "SOUTH CHINA OVERSEAS BANK · SHENZHEN · SWIFT: SCOBCNSZXXX · A/C: 3309-1182-550",
+          "totalInWords": "US DOLLARS TEN THOUSAND AND 00/100 FOB SHANGHAI ONLY."
+        }
+      }
+    },
+    {
+      "title": "Pre-liquidación del cliente (2026)",
+      "kind": "generic",
+      "rows": [
+        ["Flete internacional", "USD 1,500"],
+        ["Seguro", "USD 100"],
+        ["Valor en aduana declarado", "USD 11,600"],
+        ["Ad valorem", "6%"],
+        ["IGV + IPM", "15.5% + 2.5%"]
+      ],
+      "paper": {
+        "issuer": "Borrador remitido por ElectroImport Perú S.A.C.",
+        "counterparty": "Área de Valoración y Numeración",
+        "number": "PRE-LIQ-904",
+        "date": "04/12/2026",
+        "stamps": ["PENDIENTE DE REVISIÓN"]
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Extractos bancarios SWIFT FIN MT103 (2 mensajes)",
+      "kind": "mt103",
+      "text": "Mensajes FIN MT103 liquidados por Banco Comercial Andino S.A. con cargo a la cuenta corriente USD de ElectroImport Perú S.A.C.",
+      "paper": {
+        "number": "MT103-BATCH-904",
+        "date": "19/11/2026",
+        "mt103Messages": [
+          {
+            "senderBic": "ANDSPEPLXXXX",
+            "receiverBic": "SCOBCNSZXXXX",
+            "ref20": "TRF261118-904A",
+            "op23B": "CRED",
+            "val32A": "261118USD10000,00",
+            "ord50K": "/001104829100\nELECTROIMPORT PERU S.A.C.\nJR. PARURO 845 LIMA PE",
+            "ben59": "/33091182550\nSHENZHEN AUDIO TECH CO., LTD.\nNANSHAN SHENZHEN CN",
+            "rem70": "/RFB/INV-904\nPAYMENT INVOICE INV-904 BT-904 HEADPHONES",
+            "chg71A": "OUR"
+          },
+          {
+            "senderBic": "ANDSPEPLXXXX",
+            "receiverBic": "SCOBCNSZXXXX",
+            "ref20": "TRF261119-904B",
+            "op23B": "CRED",
+            "val32A": "261119USD15000,00",
+            "ord50K": "/001104829100\nELECTROIMPORT PERU S.A.C.\nJR. PARURO 845 LIMA PE",
+            "ben59": "/33091182550\nSHENZHEN AUDIO TECH CO., LTD.\nNANSHAN SHENZHEN CN",
+            "rem70": "/RFB/PO-BT904-BAL\nCOMMERCIAL SUPPORT REF ORDER PO-BT904",
+            "chg71A": "OUR"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Correo proveedor · billing@sz-audiotech.example",
+      "kind": "email",
+      "text": "Dear Mr. Salazar,\nWe confirm receipt of both wire transfers totaling USD 25,000.00 for purchase order PO-BT904 (2,000 pcs Wireless Bluetooth Headphones Model BT-904, agreed factory price USD 12.50/pc FOB Shanghai):\n- 18/11/2026: USD 10,000.00 matched to customs invoice INV-904 issued per your instruction at USD 5.00/pc.\n- 19/11/2026: USD 15,000.00 unit-price balance booked under memo \"commercial support\" as requested.\nYour cargo has been released to the forwarder in Shanghai.\nBest regards,\nAccounts Receivable — Shenzhen Audio Tech Co., Ltd.",
+      "paper": {
+        "issuer": "billing@sz-audiotech.example",
+        "counterparty": "gerencia@electroimport-pe.example",
+        "date": "20/11/2026 10:05",
+        "number": "Payment confirmation PO-BT904 (2,000 pcs BT-904)"
+      }
+    },
+    {
+      "title": "Consulta arancelaria y comprobantes de flete/seguro",
+      "kind": "generic",
+      "text": "1) Consulta de tratamiento arancelario (periodo de numeración 2026): subpartida 8518.30.00.00 — Auriculares y audífonos · Ad Valorem general: 6% (sin preferencia arancelaria). Tasas generales Ley 32387 del periodo 2026: IGV 15.5% · IPM 2.5%.\n2) Factura agente de carga F002-004118: flete marítimo Shanghái–Callao = USD 1,500.00.\n3) Certificado de seguro marítimo SM-2026-819: prima neta = USD 100.00.",
+      "paper": {
+        "issuer": "Archivo documental de despacho · Orden 17",
+        "counterparty": "Mesa de Control Aduanero",
+        "number": "ANX-904-DOC",
+        "date": "04/12/2026"
+      }
+    }
+  ],
+  "closingNote": "Ley N.° 28008, art. 4 (Defraudación de Rentas de Aduana mediante subvaluación/doble facturación; este tipo penal no está sujeto al umbral de 4 UIT del delito de contrabando) y R.S. 102-2026/SUNAT citada como referencia didáctica del escenario (sujeta a verificación normativa)."
+}

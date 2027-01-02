@@ -4,22 +4,26 @@ import {
   type ValuationBreakdown,
   type ValuationCalcInput,
 } from '../../core/valuation';
+import { defaultTaxYear, ratesFor } from '../../core/rates';
 import { taxRates } from '../../data';
 import { esc } from '../../ui/escape';
 
-const DEFAULT_CALC: ValuationCalcInput = {
-  fob: 20000,
-  freight: 1400,
-  insurance: 100,
-  adjustments: 0,
-  adValoremRate: 6,
-  iscRate: 0,
-  antidumping: 0,
-  taxYear: taxRates.defaultYear,
-  perceptionRate: 3.5,
-  sunatRounding: true,
-  roundPerceptionToInt: false,
-};
+/** Valores de partida; el año de numeración es el de la fecha actual. */
+function defaultCalc(): ValuationCalcInput {
+  return {
+    fob: 20000,
+    freight: 1400,
+    insurance: 100,
+    adjustments: 0,
+    adValoremRate: 6,
+    iscRate: 0,
+    antidumping: 0,
+    taxYear: defaultTaxYear(),
+    perceptionRate: 3.5,
+    sunatRounding: true,
+    roundPerceptionToInt: false,
+  };
+}
 
 const PRESETS: Record<string, ValuationCalcInput> = {
   reca: {
@@ -48,10 +52,9 @@ const PRESETS: Record<string, ValuationCalcInput> = {
     sunatRounding: true,
     roundPerceptionToInt: true,
   },
-  default: { ...DEFAULT_CALC },
 };
 
-let calcState: ValuationCalcInput = { ...DEFAULT_CALC };
+let calcState: ValuationCalcInput = defaultCalc();
 
 export function renderCascadeBody(res: ValuationBreakdown): string {
   const showExactDiff = (amount: number, exact: number) =>
@@ -104,6 +107,7 @@ export function renderCascadeBody(res: ValuationBreakdown): string {
 export function renderValuationCalculator(): string {
   const res = calculateCustomsTaxes(calcState, taxRates);
   const years = Object.keys(taxRates.years).map(Number).sort();
+  const today = ratesFor(new Date());
 
   return `
     <section class="card val-presets">
@@ -152,7 +156,7 @@ export function renderValuationCalculator(): string {
               ${years
                 .map((y) => {
                   const r = taxRates.years[String(y)];
-                  return `<option value="${y}" ${calcState.taxYear === y ? 'selected' : ''}>${y} (IGV ${r.igv}% + IPM ${r.ipm}%)</option>`;
+                  return `<option value="${y}" ${calcState.taxYear === y ? 'selected' : ''}>${y} (IGV ${r.igv}% + IPM ${r.ipm}%)${today.verified && today.year === y ? ' · vigente hoy' : ''}</option>`;
                 })
                 .join('')}
             </select>
@@ -243,7 +247,7 @@ export function applyCalculatorPreset(
   presetKey: string,
   rerender: () => void,
 ): boolean {
-  const preset = PRESETS[presetKey];
+  const preset = presetKey === 'default' ? defaultCalc() : PRESETS[presetKey];
   if (!preset) return false;
   calcState = { ...preset };
   rerender();

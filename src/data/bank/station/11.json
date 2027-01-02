@@ -1,0 +1,112 @@
+{
+  "id": "11",
+  "brief": "Examina el juego documental de Exportadora Andina S.A.C. frente a las condiciones del crédito documentario y define si puede presentarse como conforme.",
+  "event": "Tesorería de Exportadora Andina consulta si se ingresan hoy mismo los originales por ventanilla del banco avisador.",
+  "docs": [
+    {
+      "title": "Crédito documentario SWIFT MT700 · LC-27-4410",
+      "kind": "generic",
+      "rows": [
+        [":32B: Importe máximo del crédito", "USD 20,000 (sin cláusula ABOUT / ±)"],
+        [":44C: Fecha límite de embarque", "15/06/2027"],
+        [":44F: Puerto de descarga", "HAMBURG, GERMANY"],
+        [":40E: Reglas aplicables", "UCP LATEST VERSION (UCP 600)"]
+      ],
+      "paper": {
+        "issuer": "HANSEATIC TRADE BANK AG · HAMBURG (lc-ops@hanseatic-bank.example)",
+        "counterparty": "Exportadora Andina S.A.C.",
+        "number": "LC-27-4410",
+        "date": "20/05/2027",
+        "stamps": ["MT700 ADVISED"]
+      }
+    },
+    {
+      "title": "Bill of Lading CLL-HMB-772",
+      "kind": "bl",
+      "rows": [
+        ["Shipped on Board Date", "17/06/2027"],
+        ["Port of Discharge", "HAMBURG, GERMANY"]
+      ],
+      "paper": {
+        "issuer": "ATLANTIC CONTAINER SHIPPING LTD. · bl@atlantic-shipping.example",
+        "counterparty": "TO THE ORDER OF HANSEATIC TRADE BANK AG",
+        "notifyParty": "NORDHANDEL IMPORT GMBH · HAMBURG",
+        "number": "CLL-HMB-772",
+        "date": "17/06/2027",
+        "status": "issued",
+        "placeOfIssue": "CALLAO · 17/06/2027",
+        "slots": {
+          "0": "onBoard",
+          "1": "pod"
+        },
+        "noise": {
+          "shipper": "EXPORTADORA ANDINA S.A.C. · LIMA, PERU",
+          "bookingNo": "ACS-270611",
+          "vessel": "M.V. ELBE EXPRESS / V.305N",
+          "pol": "CALLAO, PERU",
+          "pkgs": "400 CARTONS",
+          "description": "PROCESSED ANDEAN QUINOA GRAIN IN RETAIL PACKS",
+          "gross": "8,400 KG",
+          "cbm": "14.200 CBM",
+          "container": "ACSU2089411 / SEAL PE-901420",
+          "freightTerms": "FREIGHT PREPAID"
+        }
+      }
+    },
+    {
+      "title": "Commercial Invoice EA-027-119",
+      "kind": "invoice",
+      "rows": [
+        ["Total Invoice Amount", "20,500.00"]
+      ],
+      "paper": {
+        "template": 1,
+        "issuer": "EXPORTADORA ANDINA S.A.C.",
+        "issuerAddress": "Av. República de Panamá 3420, San Isidro, Lima, Peru",
+        "issuerContact": "Tel: +51-1-555-0140 · comex@exportadora-andina.example",
+        "counterparty": "Nordhandel Import GmbH · Hamburg, Germany",
+        "number": "EA-027-119",
+        "date": "17/06/2027",
+        "currency": "USD",
+        "slots": {
+          "0": "total"
+        },
+        "noise": {
+          "incoterm": "CIF HAMBURG (INCOTERMS® 2020)",
+          "origin": "PERU",
+          "marks": "NORDHANDEL / HAMBURG / LC-27-4410",
+          "description": "Organic White Quinoa Grain, 400 cartons",
+          "qty": "8,000 KG",
+          "unitPrice": "2.5625",
+          "paymentTerms": "IRREVOCABLE DOCUMENTARY CREDIT LC-27-4410",
+          "bank": "BANCO COMERCIAL ANDINO S.A. · SWIFT: ANDSPEPLXXX",
+          "totalInWords": "US DOLLARS TWENTY THOUSAND FIVE HUNDRED AND 00/100 ONLY."
+        }
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Carta de remesa y estado de enmiendas · Banco Avisador",
+      "kind": "email",
+      "text": "Referencia LC-27-4410:\n1. En el expediente del crédito no consta ninguna enmienda (MT707) emitida ni aceptada, ni cláusulas de tolerancia adicional sobre el campo :32B:.\n2. El borrador de carta de remesa preparado por tesorería solicita al banco honrar/negociar el giro por el total facturado de USD 20,500.00 (fecha de presentación propuesta: 21/06/2027).",
+      "paper": {
+        "issuer": "comex-documentario@banco-andino.example",
+        "counterparty": "tesoreria@exportadora-andina.example",
+        "date": "21/06/2027 09:30",
+        "number": "Revisión previa de remesa bajo LC-27-4410"
+      }
+    },
+    {
+      "title": "Extracto UCP 600 (ICC) y política interna de cumplimiento",
+      "kind": "generic",
+      "text": "- Art. 14 / Art. 16 UCP 600: los documentos deben cumplir en apariencia los términos del crédito; cualquier presentación discrepante faculta al banco a rechazar el pago y deja al beneficiario sujeto a dispensa (waiver) del ordenante.\n- Art. 18(b) UCP 600: un banco puede aceptar una factura emitida por importe superior al permitido por el crédito siempre que no honre ni negocie por encima del monto del crédito.\n- Art. 20(a)(ii) UCP 600: la fecha de la anotación 'Shipped on Board' se considera la fecha de embarque.\n- Directiva de cumplimiento: prohibido alterar fechas o documentos emitidos por terceros.",
+      "paper": {
+        "issuer": "Referencia UCP 600 · Cámara de Comercio Internacional",
+        "number": "UCP600-REF",
+        "date": "2027"
+      }
+    }
+  ],
+  "closingNote": "Concurren dos discrepancias: embarque tardío por 2 días (17/06 frente al límite 15/06, art. 20 UCP 600) y cobro solicitado por USD 500 encima del máximo autorizado de USD 20,000. Corresponde retener la presentación como conforme y gestionar enmienda o instrucción de cobro con waiver del ordenante."
+}

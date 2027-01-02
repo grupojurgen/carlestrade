@@ -1,0 +1,50 @@
+{
+  "id": "10",
+  "brief": "Elabora la cotización de exportación CIF solicitada por Andes Trading S.A.C. respetando los parámetros financieros de gerencia.",
+  "event": "Gerencia comercial pide confirmar el precio unitario por kilo antes de enviar la oferta formal al comprador.",
+  "docs": [
+    {
+      "title": "Hoja de costos de exportación COT-510",
+      "kind": "generic",
+      "rows": [
+        ["Costo de producto + logística origen hasta FOB", "USD 12,400"],
+        ["Flete marítimo internacional cotizado", "USD 1,500"],
+        ["Prima fija de seguro marítimo internacional", "USD 100"],
+        ["Acarreo en país de destino (puerto destino → almacén comprador)", "USD 300"]
+      ],
+      "paper": {
+        "issuer": "Área de Costos y Logística · Andes Trading S.A.C.",
+        "number": "COT-510",
+        "date": "03/12/2026"
+      }
+    },
+    {
+      "title": "Solicitud de cotización del comprador exterior",
+      "kind": "email",
+      "rows": [
+        ["Volumen requerido", "2,000 kg"],
+        ["Regla requerida", "CIF puerto de destino convenido (Incoterms® 2020)"]
+      ],
+      "paper": {
+        "issuer": "purchasing@nordic-foods.example",
+        "counterparty": "ventas-exterior@andes-trading.example",
+        "date": "02/12/2026 14:10",
+        "number": "RFQ — 2,000 kg CIF destination port"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Memorando de Gerencia Financiera · Política de precios exportación",
+      "kind": "email",
+      "text": "Para toda oferta de exportación del cuarto trimestre:\n1. El margen bruto objetivo de la operación debe representar exactamente el 20% del precio de venta cotizado bajo el Incoterm pactado [(Precio Venta − Costo Incoterm) / Precio Venta = 20%].\n2. La prima de seguro de USD 100.00 es tarifa plana cerrada con la aseguradora para esta operación y cubre las cláusulas exigidas.\n3. No incluir costos que por regla Incoterms® 2020 correspondan al comprador en destino.",
+      "paper": {
+        "issuer": "finanzas@andes-trading.example",
+        "counterparty": "ventas-exterior@andes-trading.example",
+        "date": "03/12/2026 09:00",
+        "number": "Directiva de margen bruto sobre ventas — Q4"
+      }
+    }
+  ],
+  "closingNote": "Bajo CIF (Incoterms® 2020) el vendedor asume costos hasta flete y seguro al puerto de destino (12,400 + 1,500 + 100 = USD 14,000), excluyendo el transporte interno posterior en destino (USD 300). Con margen del 20% sobre venta: Precio CIF = 14,000 / (1 − 0.20) = USD 17,500 (USD 8.75/kg)."
+}

@@ -1,0 +1,83 @@
+{
+  "id": "09",
+  "brief": "Completa y transmite la matriz de instrucciones de embarque del despacho reefer de Agrofrío Export con la documentación recibida en bandeja.",
+  "event": "Operaciones portuarias avisa que en 15 minutos cierra la recepción documental de la nave reefer.",
+  "docs": [
+    {
+      "title": "Orden de compra OC-319 (14/11/2026)",
+      "kind": "generic",
+      "rows": [
+        ["Producto", "Mango congelado IQF en cubos"],
+        ["Destino", "Valencia"],
+        ["Temperatura contractual", "-18 °C"]
+      ],
+      "paper": {
+        "issuer": "IBERFRUTA IMPORT S.L. · compras@iberfruta-es.example",
+        "counterparty": "Agrofrío Export S.A.C. · Paita / Sullana",
+        "number": "OC-319",
+        "date": "14/11/2026",
+        "stamps": ["CONTRATO BASE"]
+      }
+    },
+    {
+      "title": "Booking Confirmation BKG-7740 (18/11/2026)",
+      "kind": "bl",
+      "rows": [
+        ["No. of Pkgs", "500"],
+        ["Cargo Net Weight", "10,000 kg"],
+        ["Cargo Gross Weight", "10,600 kg"],
+        ["Port of Discharge", "Valencia"]
+      ],
+      "paper": {
+        "issuer": "ATLANTIC REEFER LINES LTD. · booking@atlantic-reefer.example",
+        "counterparty": "AGROFRÍO EXPORT S.A.C.",
+        "number": "BKG-7740",
+        "date": "18/11/2026",
+        "status": "draft",
+        "placeOfIssue": "LIMA · 18/11/2026",
+        "slots": {
+          "0": "pkgs",
+          "3": "pod",
+          "2": "gross"
+        },
+        "noise": {
+          "shipper": "AGROFRÍO EXPORT S.A.C. · ZONA INDUSTRIAL SULLANA, PIURA",
+          "bookingNo": "BKG-7740",
+          "vessel": "M.V. CAP SAN LORENZO / V.412N",
+          "pol": "PAITA, PERU",
+          "placeOfDelivery": "PORT TERMINAL CY",
+          "description": "FROZEN MANGO CHUNKS IQF · REEFER 40'RH SET -12 C (PRELIMINARY)",
+          "cbm": "26.500 CBM",
+          "container": "ARLU9401182 (40'RH) / TARE 4,480 KG",
+          "freightTerms": "FREIGHT PREPAID",
+          "onBoard": "PENDING CUT-OFF 30/11/2026"
+        }
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Reporte de cámara PL-AF-1129.pdf (Planta Sullana)",
+      "kind": "email",
+      "text": "Adjunto detalle cerrado de cámara frigorífica tras consolidación del turno:\n- Cajas cargadas: 480 cajas de cartón corrugado × 20.0 kg de fruta neta c/u.\n- Peso de envase vacío (cartón + bolsa interior): 1.2 kg por caja.\n- Estiba: 10 pallets de madera tratada NIMF-15 de 25.0 kg cada uno.\n- Nota de balanza de planta: la tara del contenedor reefer 40'RH (4,480 kg) se declara por separado en el certificado VGM.",
+      "paper": {
+        "issuer": "despacho-planta@agrofrio-export.example",
+        "counterparty": "documentacion@agencia-aduanas-sim.example",
+        "date": "29/11/2026 18:35",
+        "number": "Cierre de cámara y paletizado lote mango IQF — BKG-7740"
+      }
+    },
+    {
+      "title": "Correo Gerencia Comercial · Agrofrío Export",
+      "kind": "email",
+      "text": "Buenos días,\nEl comprador en España cerró recepción en su plataforma frigorífica de Andalucía; confirmar descarga en el puerto de Algeciras bajo el mismo booking BKG-7740 y mantener estrictamente el set-point pactado en la orden de compra (-18 °C, ventilación cerrada).\nSaludos,\nJ. Mendoza — Gerencia Comercial, Agrofrío Export S.A.C.",
+      "paper": {
+        "issuer": "comercial@agrofrio-export.example",
+        "counterparty": "documentacion@agencia-aduanas-sim.example",
+        "date": "30/11/2026 08:12",
+        "number": "Instrucción de puerto receptor y temperatura — BKG-7740"
+      }
+    }
+  ],
+  "closingNote": "Prevalecen los registros operativos emitidos el 29/11 y 30/11 sobre la reserva preliminar del 18/11. Peso bruto de la mercancía embalada (fruta + cajas + pallets = 10,426 kg) distinto del VGM SOLAS (que recién adiciona la tara del contenedor)."
+}

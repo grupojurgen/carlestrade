@@ -1,24 +1,72 @@
+import { useLegacyStimuli } from '../../core/stimuli';
 import type { BankCase } from '../../data/schemas/bank';
 import { esc } from '../../ui/escape';
+import {
+  printActivePaper,
+  renderBankPaperStage,
+  renderPaperToolbarHtml,
+} from '../../ui/papers';
 
-function paperKind(title: string): { cls: string; heading: string; stamp: string } {
+export function paperKind(title: string): {
+  cls: string;
+  heading: string;
+  stamp: string;
+} {
   if (/factura|invoice/i.test(title)) {
-    return { cls: 'paper-invoice', heading: 'FACTURA COMERCIAL / INVOICE', stamp: 'COMERCIAL' };
+    return {
+      cls: 'paper-invoice',
+      heading: 'FACTURA COMERCIAL / INVOICE',
+      stamp: 'COMERCIAL',
+    };
   }
   if (/b\/l|booking|embarque|guía|awb/i.test(title)) {
-    return { cls: 'paper-bl', heading: 'DOCUMENTO DE TRANSPORTE', stamp: 'TRANSPORTE' };
+    return {
+      cls: 'paper-bl',
+      heading: 'DOCUMENTO DE TRANSPORTE',
+      stamp: 'TRANSPORTE',
+    };
   }
   if (/packing|empaque|bultos/i.test(title)) {
-    return { cls: 'paper-packing', heading: 'PACKING LIST / EMPAQUE', stamp: 'CARGA' };
+    return {
+      cls: 'paper-packing',
+      heading: 'PACKING LIST / EMPAQUE',
+      stamp: 'CARGA',
+    };
   }
   if (/declaración|sistema de despacho|liquidación|borrador/i.test(title)) {
-    return { cls: 'paper-dam', heading: 'BORRADOR / DESPACHO ADUANERO', stamp: 'ADUANA' };
+    return {
+      cls: 'paper-dam',
+      heading: 'BORRADOR / DESPACHO ADUANERO',
+      stamp: 'ADUANA',
+    };
   }
-  if (/crédito documentario|swift/i.test(title)) {
-    return { cls: 'paper-swift', heading: 'SWIFT MT700 · CRÉDITO DOCUMENTARIO', stamp: 'BANCA' };
+  if (/mt\s*103|transferencia swift|giro swift/i.test(title)) {
+    return {
+      cls: 'paper-mt103',
+      heading: 'SWIFT FIN MT103 · TRANSFERENCIA INTERNACIONAL',
+      stamp: 'SWIFT',
+    };
+  }
+  if (/mt\s*700|crédito documentario|carta de crédito/i.test(title)) {
+    return {
+      cls: 'paper-swift',
+      heading: 'SWIFT MT700 · CRÉDITO DOCUMENTARIO',
+      stamp: 'BANCA',
+    };
+  }
+  if (/swift/i.test(title)) {
+    return {
+      cls: 'paper-swift',
+      heading: 'MENSAJE SWIFT · OPERACIÓN BANCARIA',
+      stamp: 'SWIFT',
+    };
   }
   if (/vuce|senasa|nso|sanitaria|permiso/i.test(title)) {
-    return { cls: 'paper-vuce', heading: 'CONTROL SECTORIAL / VUCE', stamp: 'SECTORIAL' };
+    return {
+      cls: 'paper-vuce',
+      heading: 'CONTROL SECTORIAL / VUCE',
+      stamp: 'SECTORIAL',
+    };
   }
   return { cls: 'paper-generic', heading: title.toUpperCase(), stamp: 'SOPORTE' };
 }
@@ -31,6 +79,10 @@ export function renderBankDocument(
 ): string {
   const d = c.docs[docIndex];
   if (!d) return '';
+  const legacy = useLegacyStimuli();
+  if (!legacy) {
+    return renderBankPaperStage(c, docIndex, marks, interactive);
+  }
   const meta = paperKind(d.title);
 
   return `
@@ -93,6 +145,7 @@ export function openExpandedDocumentModal(
   marks: ReadonlySet<string>,
 ): void {
   document.getElementById(EXPAND_MODAL_ID)?.remove();
+  const legacy = useLegacyStimuli();
   const backdrop = document.createElement('div');
   backdrop.id = EXPAND_MODAL_ID;
   backdrop.className = 'modal-backdrop';
@@ -109,6 +162,7 @@ export function openExpandedDocumentModal(
           <button type="button" class="pill-btn" data-doc-close aria-label="Cerrar vista ampliada">✕ Cerrar</button>
         </div>
       </div>
+      ${!legacy ? renderPaperToolbarHtml(`ORD-${c.id} · DOC ${docIndex + 1}/${c.docs.length}`) : ''}
       ${renderBankDocument(c, docIndex, marks, false)}
     </div>
   `;
@@ -120,7 +174,11 @@ export function openExpandedDocumentModal(
     if (t === backdrop || t.closest('[data-doc-close]')) {
       backdrop.remove();
     } else if (t.closest('[data-doc-print]')) {
-      window.print();
+      if (!legacy) {
+        printActivePaper(backdrop.querySelector<HTMLElement>('.ppr-stage'));
+      } else {
+        window.print();
+      }
     }
   });
 }

@@ -1,0 +1,97 @@
+{
+  "id": "13",
+  "brief": "Calcula el flete, seguro y valor en aduana de cada serie para el despacho consolidado de Global Machinery S.A.C.",
+  "event": "El área de numeración pide el desglose por serie A y B para cerrar el Formato B de la declaración.",
+  "docs": [
+    {
+      "title": "Commercial Invoice · Line A (GM-813A)",
+      "kind": "invoice",
+      "rows": [
+        ["Line A FOB Value", "18,000.00"],
+        ["Line A Gross Weight", "600 KG"]
+      ],
+      "paper": {
+        "template": 1,
+        "issuer": "OSAKA INDUSTRIAL EQUIPMENTS CO., LTD.",
+        "issuerAddress": "2-4-11 Minato-ku, Osaka 552-0007, Japan",
+        "issuerContact": "Tel: +81-6-5550-1820 · export@osaka-equipments.example",
+        "counterparty": "Global Machinery S.A.C.",
+        "counterpartyAddress": "Av. Industrial 540, Ate, Lima, Peru · comex@global-machinery.example",
+        "number": "GM-813A",
+        "date": "27/11/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "total"
+        },
+        "noise": {
+          "incoterm": "FOB OSAKA (INCOTERMS® 2020)",
+          "origin": "JAPAN",
+          "marks": "GM-PERU / SERIE A",
+          "description": "Electronic CNC Control Modules (Serie A)",
+          "qty": "12 UNITS",
+          "unitPrice": "1,500.00",
+          "totalInWords": "US DOLLARS EIGHTEEN THOUSAND AND 00/100 FOB OSAKA ONLY."
+        }
+      }
+    },
+    {
+      "title": "Commercial Invoice · Line B (GM-813B)",
+      "kind": "invoice",
+      "rows": [
+        ["Line B FOB Value", "12,000.00"],
+        ["Line B Gross Weight", "900 KG"]
+      ],
+      "paper": {
+        "template": 1,
+        "issuer": "OSAKA INDUSTRIAL EQUIPMENTS CO., LTD.",
+        "issuerAddress": "2-4-11 Minato-ku, Osaka 552-0007, Japan",
+        "issuerContact": "Tel: +81-6-5550-1820 · export@osaka-equipments.example",
+        "counterparty": "Global Machinery S.A.C.",
+        "counterpartyAddress": "Av. Industrial 540, Ate, Lima, Peru · comex@global-machinery.example",
+        "number": "GM-813B",
+        "date": "27/11/2026",
+        "currency": "USD",
+        "slots": {
+          "0": "total"
+        },
+        "noise": {
+          "incoterm": "FOB OSAKA (INCOTERMS® 2020)",
+          "origin": "JAPAN",
+          "marks": "GM-PERU / SERIE B",
+          "description": "Cast-Iron Mounting Frames for CNC Units (Serie B)",
+          "qty": "12 SETS",
+          "unitPrice": "1,000.00",
+          "totalInWords": "US DOLLARS TWELVE THOUSAND AND 00/100 FOB OSAKA ONLY."
+        }
+      }
+    },
+    {
+      "title": "Comprobantes conjuntos de flete y seguro",
+      "kind": "generic",
+      "rows": [
+        ["Flete internacional total facturado", "USD 2,400"],
+        ["Prima total de seguro internacional", "USD 300"]
+      ],
+      "paper": {
+        "issuer": "TransPacific Freight & Marine Insurance",
+        "counterparty": "Global Machinery S.A.C.",
+        "number": "CONSOL-813",
+        "date": "02/12/2026"
+      }
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Condiciones de tarifario de flete y póliza de seguro",
+      "kind": "email",
+      "text": "Adjuntamos sustento contractual de ambos servicios para las series A y B:\n- Contrato de transporte N.° TP-991: flete liquidado exclusivamente en función de la tarifa por kilogramo de peso bruto del embarque consolidado.\n- Certificado de seguro marítimo N.° CSM-442: prima liquidada como tasa porcentual uniforme sobre el valor FOB asegurado de cada serie.\nNo existen adiciones ni deducciones del Art. 8 en este despacho.",
+      "paper": {
+        "issuer": "pricing@transpacific-freight.example",
+        "counterparty": "comex@global-machinery.example",
+        "date": "03/12/2026 10:15",
+        "number": "Sustento de bases de facturación flete y prima — Embarque 813"
+      }
+    }
+  ],
+  "closingNote": "Peso bruto total = 600 + 900 = 1,500 kg → Flete A = (600/1,500) × 2,400 = USD 960; Flete B = USD 1,440. FOB total = 18,000 + 12,000 = USD 30,000 → Seguro A = (18,000/30,000) × 300 = USD 180; Seguro B = USD 120. VA Serie A = 19,140; VA Serie B = 13,560."
+}

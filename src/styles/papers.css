@@ -1,0 +1,535 @@
+/* ==========================================================================
+   Hojas documentales A4 y plantillas aduaneras (Banco + Studio)
+   Activo bajo html.ui-station e impresión aislada body.ct-printing-paper
+   ========================================================================== */
+
+html.ui-station .ppr-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  background: #D4D9DF;
+  border-bottom: 1px solid #B5BCC4;
+  font-size: 11.5px;
+  color: #111418;
+  flex-shrink: 0;
+}
+
+html.ui-station .ppr-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #9AA2AC;
+  background: #FFFFFF;
+}
+
+html.ui-station .ppr-zoom-btn {
+  height: 22px;
+  min-height: 22px;
+  padding: 0 8px;
+  border: none;
+  border-right: 1px solid #C3C9D0;
+  border-radius: 0;
+  background: transparent;
+  color: #111418;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html.ui-station .ppr-zoom-btn:last-child {
+  border-right: none;
+}
+
+html.ui-station .ppr-zoom-btn.active {
+  background: #14532D;
+  color: #FFFFFF;
+}
+
+html.ui-station .ppr-stage {
+  --ppr-zoom: 1;
+  width: 100%;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+html.ui-station .ppr-stage[data-zoom='125'] {
+  --ppr-zoom: 1.25;
+}
+
+html.ui-station .ppr-stage[data-zoom='150'] {
+  --ppr-zoom: 1.5;
+}
+
+/* Hoja A4: proporción fija 210:297, fondo blanco, tinta negra, bordes 1px, sin radios */
+html.ui-station .a4-sheet,
+body.ct-printing-paper .a4-sheet {
+  position: relative;
+  width: calc(740px * var(--ppr-zoom, 1));
+  min-width: calc(640px * var(--ppr-zoom, 1));
+  min-height: calc(1046px * var(--ppr-zoom, 1));
+  aspect-ratio: 210 / 297;
+  height: auto;
+  background: #FFFFFF;
+  color: #111418;
+  border: 1px solid #111418;
+  border-radius: 0;
+  padding: calc(22px * var(--ppr-zoom, 1)) calc(26px * var(--ppr-zoom, 1));
+  font-family: var(--font-sans);
+  font-size: calc(11.5px * var(--ppr-zoom, 1));
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--ppr-zoom, 1));
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+html.ui-station .a4-sheet.a4-auto-height,
+body.ct-printing-paper .a4-sheet.a4-auto-height {
+  aspect-ratio: auto;
+  min-height: calc(760px * var(--ppr-zoom, 1));
+}
+
+/* Marca de agua fija: diagonal sutil + pie impreso, no tapa datos */
+.a4-watermark-diag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(15px * var(--ppr-zoom, 1));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(17, 20, 24, 0.065);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.a4-watermark-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid #111418;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(9.5px * var(--ppr-zoom, 1));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #343A40;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.a4-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--ppr-zoom, 1));
+  flex: 1;
+}
+
+/* Sellos inclinados CSS sobrios que no tapan datos */
+.a4-stamp-float {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  transform: rotate(-7deg);
+  border: 1.5px solid rgba(20, 83, 45, 0.65);
+  color: rgba(20, 83, 45, 0.8);
+  padding: 2px 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(10px * var(--ppr-zoom, 1));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  background: transparent;
+  z-index: 3;
+}
+
+.a4-stamp-float.is-draft {
+  border-color: rgba(146, 89, 10, 0.72);
+  color: rgba(146, 89, 10, 0.85);
+}
+
+.a4-diag-status {
+  position: absolute;
+  top: 26%;
+  right: 8%;
+  transform: rotate(-18deg);
+  border: 1.5px dashed rgba(17, 20, 24, 0.22);
+  color: rgba(17, 20, 24, 0.24);
+  padding: 4px 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(14px * var(--ppr-zoom, 1));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Membretes de Factura Comercial (3 variantes distintas) */
+.inv-head-v1 {
+  text-align: center;
+  border-bottom: 2px double #111418;
+  padding-bottom: 6px;
+}
+
+.inv-head-v1 .inv-co {
+  font-size: calc(15px * var(--ppr-zoom, 1));
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.inv-head-v1 .inv-docname {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 12px;
+  border: 1px solid #111418;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.inv-head-v2 {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  border: 1px solid #111418;
+}
+
+.inv-head-v2 > div:first-child {
+  padding: 6px 8px;
+  border-right: 1px solid #111418;
+}
+
+.inv-head-v2 .inv-box-title {
+  background: #111418;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.inv-head-v3 {
+  border-top: 3px solid #111418;
+  border-bottom: 1px solid #111418;
+  padding: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.inv-head-v3 .inv-co {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(13.5px * var(--ppr-zoom, 1));
+  font-weight: 700;
+}
+
+/* Cuadrículas y celdas de documentos */
+.ppr-grid {
+  display: grid;
+  border: 1px solid #111418;
+  border-collapse: collapse;
+}
+
+.ppr-grid-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ppr-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ppr-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ppr-cell {
+  padding: 4px 6px;
+  border-right: 1px solid #111418;
+  border-bottom: 1px solid #111418;
+  min-width: 0;
+}
+
+.ppr-grid-2 > .ppr-cell:nth-child(2n),
+.ppr-grid-3 > .ppr-cell:nth-child(3n),
+.ppr-grid-4 > .ppr-cell:nth-child(4n),
+.ppr-cell.no-r {
+  border-right: none;
+}
+
+.ppr-cell.span-2 {
+  grid-column: span 2;
+}
+
+.ppr-cell.span-3 {
+  grid-column: span 3;
+}
+
+.ppr-cell.span-4 {
+  grid-column: 1 / -1;
+  border-right: none;
+}
+
+.ppr-k {
+  display: block;
+  font-size: calc(8.5px * var(--ppr-zoom, 1));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4A525C;
+  margin-bottom: 1px;
+}
+
+.ppr-v {
+  font-size: calc(11px * var(--ppr-zoom, 1));
+  color: #111418;
+  word-break: break-word;
+}
+
+/* Tablas documentales de borde 1px */
+.ppr-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #111418;
+  font-size: calc(10.5px * var(--ppr-zoom, 1));
+}
+
+.ppr-table th,
+.ppr-table td {
+  border: 1px solid #111418;
+  padding: 3px 6px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.ppr-table th {
+  background: #F3F4F6;
+  font-size: calc(9px * var(--ppr-zoom, 1));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ppr-table td.num,
+.ppr-table th.num {
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botón de fila evaluada marcable dentro de cualquier casilla del documento */
+.ppr-mark-btn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 4px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #111418;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ppr-mark-btn:hover {
+  background: #F1F5F2;
+  border-color: #9AA2AC;
+}
+
+.ppr-mark-btn.is-marked,
+.bank-paper-row.ppr-mark-btn.is-marked {
+  background: #FAF3E6 !important;
+  border-color: #92590A !important;
+  border-left: 3px solid #92590A !important;
+}
+
+.ppr-mark-k {
+  font-size: calc(9px * var(--ppr-zoom, 1));
+  font-weight: 600;
+  color: #4A525C;
+}
+
+.ppr-mark-v {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #111418;
+}
+
+/* Cláusula marítima B/L en 7.5px y endoso */
+.bl-clause {
+  font-size: calc(7.5px * var(--ppr-zoom, 1));
+  line-height: 1.25;
+  color: #343A40;
+  text-align: justify;
+  border: 1px solid #111418;
+  padding: 4px 6px;
+}
+
+.bl-endorse {
+  border: 1px dashed #111418;
+  padding: 4px 6px;
+  min-height: calc(38px * var(--ppr-zoom, 1));
+  font-size: calc(8.5px * var(--ppr-zoom, 1));
+  color: #4A525C;
+}
+
+/* Bloque SWIFT MT103 monoespaciado */
+.mt103-block {
+  border: 1px solid #111418;
+  background: #FAFAFA;
+  padding: 8px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: calc(10.5px * var(--ppr-zoom, 1));
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.mt103-head {
+  border-bottom: 1px solid #111418;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* DAM Simulada (Formatos A, B y C) — Banda azul sobria sin logo */
+.dam-band {
+  background: #1B365D;
+  color: #FFFFFF;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #111418;
+}
+
+.dam-band-title {
+  font-weight: 700;
+  font-size: calc(12px * var(--ppr-zoom, 1));
+  letter-spacing: 0.04em;
+}
+
+.dam-band-fmt {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(11px * var(--ppr-zoom, 1));
+  font-weight: 700;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.dam-sec-bar {
+  background: #E9ECEF;
+  border: 1px solid #111418;
+  border-bottom: none;
+  padding: 2px 6px;
+  font-size: calc(9.5px * var(--ppr-zoom, 1));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dam-empty {
+  color: #868E96;
+  font-style: italic;
+  font-size: calc(9.5px * var(--ppr-zoom, 1));
+}
+
+/* Modal ampliado en modo estación */
+html.ui-station .modal-card.modal-wide {
+  max-width: min(1160px, 96vw);
+  width: auto;
+  border-radius: 2px;
+  background: #DFE3E8;
+  padding: 10px;
+}
+
+@media (max-width: 760px) {
+  html.ui-station .ppr-mark-btn {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  html.ui-station .ppr-zoom-btn {
+    min-height: 36px;
+    padding: 0 10px;
+  }
+}
+
+/* ===== Impresión aislada A4: solo la hoja activa, sin fondo ni controles ===== */
+#ct-print-stage {
+  display: none;
+}
+
+@media print {
+  body.ct-printing-paper {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.ct-printing-paper > *:not(#ct-print-stage) {
+    display: none !important;
+  }
+
+  body.ct-printing-paper #ct-print-stage {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF !important;
+  }
+
+  body.ct-printing-paper #ct-print-stage .a4-sheet {
+    --ppr-zoom: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 272mm !important;
+    border: 1px solid #000000 !important;
+    padding: 8mm 10mm !important;
+    page-break-after: always;
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.ct-printing-paper #ct-print-stage .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  body.ct-printing-paper #ct-print-stage .ppr-toolbar,
+  body.ct-printing-paper #ct-print-stage button[data-st-action],
+  body.ct-printing-paper #ct-print-stage button[data-doc-print],
+  body.ct-printing-paper #ct-print-stage button[data-doc-close] {
+    display: none !important;
+  }
+}
